@@ -1,0 +1,9 @@
+font/package/
+font/*.tgz
+shots/
+log.txt
+*.py[co]
+t0.py
+t1.py
+test.py
+/index.html

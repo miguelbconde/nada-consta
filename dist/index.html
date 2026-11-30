@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Nada Consta">
+<title>Nada Consta — Protótipo 2: Térreo e Calçada</title>
+<style>
+@font-face{font-family:"VT";src:url(data:font/woff2;base64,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) format("woff2");font-display:block}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none}
+#wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);--u:2px}
+#c{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:none}
+#ov{position:absolute;inset:0;font-family:"VT",monospace;font-size:calc(var(--u)*8.5);line-height:1.05;color:#000;pointer-events:none}
+#ov>*{pointer-events:auto}
+.hide{display:none!important}
+#catch{position:absolute;inset:0;cursor:pointer}
+.box{position:absolute;left:50%;transform:translateX(-50%);background:#fff;max-width:74%;min-width:30%;padding:calc(var(--u)*4) calc(var(--u)*6);
+ border:calc(var(--u)*1.5) solid #AA0000;box-shadow:0 0 0 calc(var(--u)*1) #000,inset 0 0 0 calc(var(--u)*1) #fff,inset 0 0 0 calc(var(--u)*2) #0000AA}
+.box .who{font-size:.95em;margin-bottom:calc(var(--u)*2);letter-spacing:.04em}
+.box .more{position:absolute;right:calc(var(--u)*3);bottom:calc(var(--u)*1);font-size:.8em;color:#AA0000;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+#choices{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--u)*34);width:84%;background:#fff;padding:calc(var(--u)*3);
+ border:calc(var(--u)*1.5) solid #0000AA;box-shadow:0 0 0 calc(var(--u)*1) #000}
+#choices .t{color:#0000AA;margin:0 0 calc(var(--u)*2) calc(var(--u)*2)}
+#choices button{display:block;width:100%;text-align:left;font:inherit;background:#fff;color:#000;border:0;padding:calc(var(--u)*1.5) calc(var(--u)*3);cursor:pointer}
+#choices button:hover,#choices button:focus{background:#0000AA;color:#fff;outline:none}
+#choices button i{font-style:normal;color:#AA00AA}
+#choices button:hover i{color:#FFFF55}
+.full{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#title{background:#0000AA;color:#fff}
+#title h1{font-family:"VT",monospace;font-weight:normal;margin:0;font-size:calc(var(--u)*30);color:#FFFF55;letter-spacing:.06em;text-shadow:calc(var(--u)*2) calc(var(--u)*2) 0 #AA0000,calc(var(--u)*4) calc(var(--u)*4) 0 #000}
+#title .sub{color:#55FFFF;margin:calc(var(--u)*2) 0 calc(var(--u)*10)}
+#title .small{position:absolute;bottom:calc(var(--u)*5);font-size:.7em;color:#AAAAAA;width:90%}
+.btn{font:inherit;background:#AAAAAA;color:#000;border:0;margin:calc(var(--u)*2);padding:calc(var(--u)*2) calc(var(--u)*8);cursor:pointer;
+ box-shadow:inset calc(var(--u)*-1) calc(var(--u)*-1) 0 #555,inset calc(var(--u)*1) calc(var(--u)*1) 0 #fff}
+.btn:hover,.btn:focus{background:#FFFF55;outline:none}
+#arq{background:#000;color:#fff}
+#arq .stamp{font-size:calc(var(--u)*22);color:#FF5555;border:calc(var(--u)*3) solid #FF5555;padding:0 calc(var(--u)*6);transform:rotate(-6deg);margin-bottom:calc(var(--u)*8);letter-spacing:.05em}
+#arq .why{max-width:78%;margin-bottom:calc(var(--u)*6)}
+#arq .cnt{color:#FFFF55;margin-bottom:calc(var(--u)*6)}
+#inv,#menu{position:absolute;left:8%;right:8%;top:8%;bottom:20%;background:#AAAAAA;padding:calc(var(--u)*4);
+ box-shadow:0 0 0 calc(var(--u)*1) #000,inset calc(var(--u)*-1.5) calc(var(--u)*-1.5) 0 #555,inset calc(var(--u)*1.5) calc(var(--u)*1.5) 0 #fff;display:flex;flex-direction:column}
+#inv h2,#menu h2{font-weight:normal;margin:0 0 calc(var(--u)*3);font-size:1em;color:#0000AA;text-align:center}
+#items{display:flex;flex-wrap:wrap;gap:calc(var(--u)*3);justify-content:center}
+#items div{width:calc(var(--u)*34);background:#fff;padding:calc(var(--u)*2);text-align:center;font-size:.7em;cursor:pointer;box-shadow:0 0 0 calc(var(--u)*.7) #555}
+#items div.on{background:#FFFF55;box-shadow:0 0 0 calc(var(--u)*1) #AA0000}
+#items img{width:calc(var(--u)*20);height:calc(var(--u)*20);image-rendering:pixelated;display:block;margin:0 auto calc(var(--u)*1)}
+#idesc{flex:1;background:#fff;margin:calc(var(--u)*3) 0;padding:calc(var(--u)*3);font-size:.85em;overflow:auto}
+#inv .row,#menu .row{display:flex;justify-content:center;flex-wrap:wrap}
+#menu .col{display:flex;flex-direction:column;align-items:center;flex:1;justify-content:center}
+#menu p{font-size:.8em;margin:calc(var(--u)*2) calc(var(--u)*6);text-align:center}
+#end{background:#000;color:#fff;padding:0 10%}
+#end h1{font-weight:normal;color:#FFFF55;font-size:calc(var(--u)*20);margin:0 0 calc(var(--u)*6)}
+#end p{margin:0 0 calc(var(--u)*4)}
+#end .cnt{color:#55FFFF}
+#rot{position:fixed;left:0;right:0;top:0;padding:8px;text-align:center;font-family:"VT",monospace;font-size:20px;color:#FFFF55;background:#0000AA;display:none;z-index:9}
+@media (orientation:portrait){#rot{display:block}}
+</style>
+</head>
+<body>
+<div id="rot">Gire o aparelho para jogar na horizontal ↻</div>
+<div id="wrap">
+ <canvas id="c" width="1280" height="720"></canvas>
+ <div id="ov">
+  <div id="catch" class="hide"></div>
+  <div id="tb" class="box hide"><div class="who"></div><div class="txt"></div><div class="more">▼</div></div>
+  <div id="choices" class="hide"></div>
+  <div id="inv" class="hide"><h2>PASTA DE DOCUMENTOS</h2><div id="items"></div><div id="idesc"></div>
+   <div class="row"><button class="btn" id="iuse">Usar</button><button class="btn" id="iclose">Fechar</button></div></div>
+  <div id="menu" class="hide"><h2>MENU</h2><div class="col">
+   <button class="btn" id="msnd">Som: ligado</button>
+   <button class="btn" id="mmus">Música: AdLib</button>
+   <button class="btn" id="mrst">Recomeçar do início</button>
+   <p>O jogo salva sozinho a cada ação.<br>Toque no chão para andar. No computador, o botão direito troca a ação; no celular, segure o dedo na tela.</p>
+   <button class="btn" id="mclose">Voltar ao jogo</button></div></div>
+  <div id="arq" class="full hide"><div class="stamp">PROCESSO ARQUIVADO</div><div class="why"></div><div class="cnt"></div>
+   <div><button class="btn" id="arec">RECORRER</button><button class="btn" id="arst">Recomeçar</button></div></div>
+  <div id="end" class="full hide"></div>
+  <div id="title" class="full">
+   <h1>NADA CONSTA</h1>
+   <div class="sub">uma aventura burocrática · Protótipo nº 2: Térreo e Calçada</div>
+   <button class="btn" id="tnew">Abrir novo processo</button>
+   <button class="btn hide" id="tcont">Continuar processo</button>
+   <div class="small">© 2026 · Todos os direitos reservados, indeferidos e arquivados.</div>
+  </div>
+ </div>
+</div>
+<script>
+"use strict";
+// ================= PALETA EGA =================
+const PAL=['#000000','#0000AA','#00AA00','#00AAAA','#AA0000','#AA00AA','#AA5500','#AAAAAA','#555555','#5555FF','#55FF55','#55FFFF','#FF5555','#FF55FF','#FFFF55','#FFFFFF'];
+const RGB=PAL.map(h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
+const W=320,H=180;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const buf=document.createElement('canvas');buf.width=W;buf.height=H;const b=buf.getContext('2d');
+function r(x,y,w,h,c){b.fillStyle=PAL[c];b.fillRect(x|0,y|0,w|0,h|0);}
+
+// ---------- fonte 3x5 para letreiros ----------
+const F3={A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',H:'101101111101101',
+ I:'111010010010111',J:'001001001101010',L:'100100100100111',M:'101111111101101',N:'110101101101101',O:'010101101101010',P:'110101110100100',R:'110101110101101',
+ S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',X:'101101010101101','0':'111101101101111','1':'010110010010111','2':'110001010100111',
+ '3':'110001010001110','4':'101101111001001','5':'111100110001110','6':'011100111101111','7':'111001010010010','8':'111101111101111','9':'111101111001110','-':'000000111000000'};
+function txtWith(pf,s,x,y,c){[...s].forEach((ch,k)=>{const g=F3[ch];if(!g)return;for(let i=0;i<15;i++)if(g[i]==='1')pf(x+k*4+i%3,y+Math.floor(i/3),c);});}
+
+// ---------- montagem dos cenários (pixel a pixel) ----------
+let IDX=new Uint8Array(W*H);
+function P(x,y,c){if(x>=0&&y>=0&&x<W&&y<H)IDX[y*W+x]=c;}
+function RB(x,y,w,h,c){for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)P(i,j,c);}
+function DB(x,y,w,h,c1,c2){for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)P(i,j,((i+j)&1)?c2:c1);}
+const txtB=(s,x,y,c)=>txtWith(P,s,x,y,c);
+const txtD=(s,x,y,c)=>txtWith((x2,y2,c2)=>r(x2,y2,1,1,c2),s,x,y,c);
+function ellB(cx,cy,rx,ry,fn){for(let j=-ry;j<=ry;j++)for(let i=-rx;i<=rx;i++){const d=(i*i)/(rx*rx)+(j*j)/(ry*ry);if(d<=1)P(cx+i,cy+j,fn(i,j,d));}}
+let rnd=12345;function rand(){rnd=(rnd*1103515245+12345)&0x7fffffff;return rnd/0x7fffffff;}
+
+function buildRecepcao(){
+ RB(0,0,W,H,0);
+ RB(0,10,W,8,7);for(let x=0;x<W;x+=20)RB(x,10,1,8,8);RB(0,17,W,1,8);
+ for(const lx of [28,108,188,268]){RB(lx,11,36,3,15);RB(lx-1,14,38,1,11);}
+ DB(0,18,W,52,7,15);RB(0,69,W,1,8);DB(0,70,W,21,3,10);RB(0,70,W,1,2);RB(0,91,W,2,8);
+ const rows=[92,98,105,113,122,132,143,151];
+ for(let y=93;y<150;y++){let row=0;while(y>=rows[row+1])row++;const t=(y-92)/58,sc=0.7+0.6*t;
+  for(let x=0;x<W;x++){const u=(x-160)/sc+1000,col=Math.floor(u/22);let c=((col+row)&1)?7:(((x+y)&1)?7:15);
+   if(y===rows[row]||(u%22)<1/sc)c=8;if(rand()<0.03)c=8;P(x,y,c);}}
+ // porta da rua
+ RB(4,30,36,62,8);DB(7,33,30,58,11,9);RB(21,33,2,58,8);RB(9,38,5,5,14);RB(15,36,2,2,14);RB(16,60,3,2,7);RB(25,60,3,2,7);
+ RB(10,24,24,5,2);RB(12,26,14,1,15);RB(27,25,2,3,15);RB(29,26,2,1,15);
+ // quadro de avisos
+ RB(48,34,30,24,6);DB(50,36,26,20,6,14);RB(52,38,7,8,15);RB(53,40,5,1,8);RB(53,42,4,1,8);RB(61,37,6,6,15);RB(62,39,4,1,4);
+ RB(52,48,9,6,11);RB(66,45,8,8,10);RB(67,47,6,1,2);RB(67,49,5,1,2);RB(69,44,2,1,4);
+ // cartaz art. 331
+ RB(116,34,20,24,4);RB(117,35,18,22,15);RB(118,36,16,3,4);RB(118,42,16,1,0);RB(118,45,14,1,0);RB(118,48,16,1,0);RB(118,51,10,1,0);RB(119,54,9,1,1);RB(128,53,2,1,1);
+ // porta da escada
+ RB(180,38,26,54,8);RB(182,40,22,52,6);RB(184,58,18,1,0);RB(184,66,18,2,7);RB(181,32,24,5,4);for(let i=0;i<9;i++)RB(183+i*2,34,1,1,15);
+ // bebedouro
+ RB(211,52,10,12,9);RB(212,53,2,9,11);RB(213,51,6,1,1);RB(210,64,12,36,15);RB(219,64,3,36,7);RB(213,70,2,2,1);RB(217,70,2,2,4);RB(212,76,8,2,8);
+ RB(223,64,3,16,7);RB(223,64,3,2,15);RB(210,100,12,2,8);
+ // totem
+ RB(86,58,18,50,8);RB(87,59,16,1,7);RB(89,62,12,11,1);RB(93,64,4,4,14);RB(94,65,2,2,2);RB(90,70,10,1,11);
+ RB(92,79,6,1,0);RB(93,80,4,2,15);RB(89,86,12,3,7);RB(90,87,2,1,4);RB(93,87,2,1,2);RB(96,87,2,1,1);RB(84,107,22,3,0);
+ // longarina
+ for(let i=0;i<5;i++){const sx=110+i*12;RB(sx,92,10,9,1);RB(sx+1,93,8,1,9);RB(sx,101,10,3,9);RB(sx,104,10,1,1);}
+ RB(124,95,1,6,0);RB(125,97,2,1,0);RB(110,105,62,2,8);RB(112,107,1,8,8);RB(170,107,1,8,8);RB(140,107,1,8,8);
+ // painel de senhas e placa do guichê
+ RB(250,10,1,2,8);RB(282,10,1,2,8);RB(240,12,52,14,8);RB(241,13,50,12,0);
+ RB(296,14,18,10,1);RB(297,15,16,8,9);RB(304,16,2,6,15);RB(303,17,1,1,15);
+ // área dos servidores
+ RB(228,30,91,46,7);DB(228,30,91,20,7,8);RB(266,52,14,12,7);RB(268,54,10,8,1);RB(271,64,4,3,8);RB(262,72,13,2,8);
+ RB(286,40,26,30,6);RB(288,42,22,1,0);RB(288,52,22,1,0);RB(290,44,3,8,4);RB(294,45,3,7,1);RB(298,44,3,8,14);RB(291,54,4,8,2);RB(296,54,3,8,15);
+}
+function buildCalcada(){
+ RB(0,0,W,H,0);
+ // céu de manhã
+ RB(0,10,W,10,9);DB(0,20,W,8,9,11);RB(0,28,W,50,11);
+ RB(192,24,22,3,15);RB(197,22,12,2,15);RB(282,40,26,3,15);RB(288,38,14,2,15);
+ // prédio de escritórios
+ RB(176,32,40,70,7);RB(176,32,40,1,8);for(let y=36;y<98;y+=8)for(let x=180;x<212;x+=8)RB(x,y,4,5,8);
+ // sobrado colonial com figueira no telhado
+ RB(214,42,38,4,4);RB(216,46,34,56,14);for(const x of [220,231,242]){RB(x,52,6,10,1);RB(x+1,51,4,1,1);RB(x,62,6,1,7);}
+ RB(222,80,6,22,6);RB(240,80,6,22,6);RB(232,30,12,9,2);RB(234,28,8,2,10);RB(230,34,4,4,2);RB(237,39,1,4,6);
+ // torre espelhada
+ RB(252,16,68,86,3);for(let x=252;x<320;x+=7)RB(x,16,1,86,1);for(let y=16;y<102;y+=6)RB(252,y,68,1,1);DB(254,18,22,40,3,11);
+ // fachada do Detran
+ DB(0,14,176,78,7,15);RB(0,14,176,2,8);RB(174,14,2,86,8);
+ for(const y of [20,38])for(let x=6;x<168;x+=22){RB(x,y,14,12,8);DB(x+1,y+1,12,10,1,9);RB(x+7,y+1,1,10,8);}
+ DB(139,21,12,10,2,10);
+ RB(52,54,72,9,1);RB(52,54,72,1,9);txtB('DE RAN - CEN RO',58,56,15);
+ RB(68,64,44,36,8);DB(70,66,19,34,11,9);DB(91,66,19,34,11,9);RB(89,66,2,34,8);RB(86,82,2,4,7);RB(92,82,2,4,7);
+ DB(0,92,68,8,8,7);DB(112,92,64,8,8,7);
+ // banca de jornal
+ RB(238,54,64,6,2);RB(238,54,64,1,10);txtB('BANCA',260,55,15);RB(240,60,60,50,2);RB(248,64,44,26,0);
+ [12,14,9,13,10].forEach((c,k)=>{RB(241,62+k*9,6,7,c);RB(242,63+k*9,4,1,15);});[5,11,4,14,1].forEach((c,k)=>{RB(293,62+k*9,6,7,c);RB(294,64+k*9,4,1,15);});
+ RB(246,90,48,3,7);RB(256,86,28,4,15);RB(256,87,28,1,8);RB(256,89,28,1,8);
+ RB(258,96,24,8,14);txtB('MEGA',262,97,4);
+ // orelhão
+ RB(309,76,2,32,8);RB(306,107,8,2,8);
+ ellB(310,70,8,9,(i,j)=>(j>2&&Math.abs(i)<6)?6:14);RB(307,72,6,6,8);RB(308,73,1,4,0);
+ // calçada portuguesa em ondas
+ for(let y=100;y<136;y++)for(let x=0;x<W;x++){const v=y+3*Math.sin(x/9+y/40);P(x,y,(Math.floor(v/5)&1)?8:15);}
+ RB(0,136,W,2,7);RB(0,136,W,1,15);DB(0,138,W,12,8,0);for(let x=4;x<W;x+=20)RB(x,145,10,1,14);
+ // bueiro
+ ellB(184,126,10,4,(i,j,d)=>d>0.7?8:((i+30)%3===0?8:0));
+ // câmera lambe-lambe
+ RB(199,98,1,14,6);RB(203,98,1,15,6);RB(207,98,1,14,6);RB(197,84,14,14,6);RB(197,84,14,1,14);RB(193,88,4,6,0);RB(194,89,2,4,7);RB(211,84,4,16,0);
+ RB(214,96,20,13,15);RB(214,96,20,1,4);txtB('FOTO',216,98,4);txtB('3X4',217,104,0);RB(223,109,1,3,6);
+}
+function bake(fn){IDX=new Uint8Array(W*H);fn();const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),im=g.createImageData(W,H);
+ for(let i=0;i<W*H;i++){const q=RGB[IDX[i]];im.data[i*4]=q[0];im.data[i*4+1]=q[1];im.data[i*4+2]=q[2];im.data[i*4+3]=255;}g.putImageData(im,0,0);return c;}
+function layer(draw){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');draw((x,y,w,h,k)=>{g.fillStyle=PAL[k];g.fillRect(x,y,w,h);});return c;}
+const fgRecep=()=>layer(f=>{
+ for(let y=30;y<74;y++)for(let x=229;x<318;x++)if((x+y*2)%5===0)f(x,y,1,1,11);
+ f(228,28,91,2,8);f(228,30,1,44,8);f(318,30,1,44,8);f(272,30,1,44,8);
+ for(let i=0;i<5;i++)for(let j=0;j<2;j++)f(255+i*2,60+j*2,1,1,8);
+ f(226,74,94,3,7);f(226,74,94,1,15);
+ for(let y=77;y<108;y++)for(let x=228;x<318;x++)f(x,y,1,1,(x%9===0)?4:(((x+y)&1)&&x%9===1?4:6));
+ f(228,108,90,4,8);f(298,77,1,31,0);f(312,88,4,2,14);f(300,80,16,1,0);f(300,104,16,1,0);
+ f(232,62,6,12,4);f(232,61,6,2,0);f(238,64,1,6,0);f(233,66,4,4,15);f(234,67,2,1,4);});
+const fgCalc=()=>layer(f=>{
+ // Chevette marrom 1987
+ f(228,143,78,1,0);f(230,130,74,9,6);f(228,132,78,6,6);f(242,119,44,12,6);f(244,118,40,1,8);
+ f(245,121,18,8,11);f(266,121,17,8,11);f(263,121,3,8,6);f(246,122,4,2,15);f(230,131,74,1,12);
+ f(226,135,6,2,7);f(300,135,6,2,7);f(302,131,3,2,14);f(227,131,2,2,4);f(268,122,4,4,15);f(269,123,2,1,4);
+ for(const wx of [242,290])for(let j=-5;j<=5;j++)for(let i=-5;i<=5;i++){const d=i*i+j*j;if(d<=25)f(wx+i,140+j,1,1,d<=4?7:0);}});
+const ROOMS={recepcao:{yMin:116,yMax:148},calcada:{yMin:112,yMax:134}};
+
+// ---------- sete segmentos ----------
+const SEG={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abcdfg','N':'efabc','P':'abfge','-':'g'};
+function seg(ch,x,y,c){const s=SEG[ch]||'';const w=5,h=9,m=4;
+ if(s.includes('a'))r(x,y,w,1,c);if(s.includes('g'))r(x,y+m,w,1,c);if(s.includes('d'))r(x,y+h-1,w,1,c);
+ if(s.includes('f'))r(x,y,1,m+1,c);if(s.includes('b'))r(x+w-1,y,1,m+1,c);if(s.includes('e'))r(x,y+m,1,h-m,c);if(s.includes('c'))r(x+w-1,y+m,1,h-m,c);}
+
+// ---------- ícones 12x12 ----------
+const PIX={
+look:["............","............","....0000....","..00ffff00..",".0ff1111ff0.","0ff110011ff0","0ff110011ff0",".0ff1111ff0.","..00ffff00..","....0000....","............","............"],
+take:["....0.0.....","...0c0c0.0..","...0c0c00c0.",".0.0c0c0cc0.","0c00cccccc0.","0cc0ccccc0..",".0cccccccc0.","..0ccccccc0.","..0cccccc0..","...0ccccc0..","...0ccccc0..","....00000..."],
+talk:["..00000000..",".0ffffffff0.","0ffffffffff0","0ff0ff0ff0f0","0ffffffffff0",".0ffffffff0.","..0000ff00..","......0f0...",".......00...","............","............","............"],
+walk:["............","............","......0000..","......0880..","......0880..",".....08880..","..00088880..",".08888888800","088888888880","000000000000","............","............"]};
+function drawPix(g,name,ox,oy,s){const p=PIX[name];for(let y=0;y<12;y++)for(let x=0;x<12;x++){const ch=p[y][x];if(ch==='.')continue;g.fillStyle=PAL[parseInt(ch,16)];g.fillRect(ox+x*s,oy+y*s,s,s);}}
+function icon(g,id,ox,oy,s){const f=(x,y,w,h,c)=>{g.fillStyle=PAL[c];g.fillRect(ox+x*s,oy+y*s,w*s,h*s);};
+ if(PIX[id])return drawPix(g,id,ox,oy,s);
+ switch(id){
+ case 'inv':case 'pasta':f(1,2,4,1,1);f(0,3,12,8,1);f(1,4,10,6,9);f(2,5,3,1,11);f(7,3,1,8,0);break;
+ case 'menu':f(1,1,10,10,1);f(3,1,6,4,7);f(6,2,2,2,1);f(3,6,6,5,15);f(4,8,4,1,8);break;
+ case 'senhaN':case 'senhaP':f(1,2,10,8,8);f(2,3,8,6,id==='senhaN'?15:14);f(3,4,2,1,0);f(6,4,3,1,0);f(3,6,6,1,8);f(3,7,4,1,8);break;
+ case 'copo':case 'cafe':f(3,3,7,1,7);f(3,4,7,3,15);f(4,7,5,3,15);f(4,10,5,1,7);f(9,4,1,3,7);if(id==='cafe'){f(4,4,5,1,6);f(4,5,5,1,6);f(5,1,1,1,7);f(7,0,1,2,7);}break;
+ case 'nota100':f(0,3,12,7,8);f(1,4,10,5,11);f(2,5,2,3,3);f(6,5,4,1,1);f(6,7,3,1,1);f(9,4,1,5,9);break;
+ case 'pamonha':f(2,3,8,7,2);f(3,4,6,5,10);f(5,1,2,3,2);f(3,6,6,1,6);f(4,5,1,1,14);f(7,7,1,1,14);break;
+ case 'troco':f(1,1,9,5,10);f(2,2,7,3,2);f(1,7,4,4,14);f(2,6,2,1,14);f(5,8,4,3,7);f(7,5,4,4,14);f(8,6,2,2,6);break;
+ case 'jornal':f(1,2,10,9,15);f(1,2,10,1,8);f(11,2,1,9,8);f(2,3,8,2,0);f(2,6,4,1,8);f(2,8,4,1,8);f(7,6,3,3,8);break;
+ case 'foto':f(1,1,10,10,15);f(2,2,8,8,8);f(3,3,6,6,7);f(4,5,4,3,15);f(4,5,4,1,0);break;
+ case 'requerimento':f(2,1,8,10,15);f(2,1,8,1,8);f(9,1,1,10,8);f(3,3,6,1,0);f(3,5,5,1,8);f(3,7,3,1,8);f(6,7,3,3,4);break;
+ case 'cartao':f(0,3,12,7,15);f(0,3,12,1,8);f(11,3,1,7,8);f(1,5,3,3,4);f(5,5,6,1,0);f(5,7,5,1,8);break;
+ case 'cracha':f(5,0,2,3,8);f(2,2,8,10,14);f(3,3,6,1,4);f(4,5,4,4,15);f(3,10,6,1,0);break;
+ }}
+
+// ================= ESTADO =================
+const START=()=>({room:'recepcao',x:100,y:138,face:1,inv:['pasta','nota100'],sel:null,verb:'look',pac:5,arq:0,arqSeen:[],min:482,
+ f:{senhaN:false,copo:false,valdirAway:false,swapped:false,called:false,lookUp:false,done:false,waits:0,valdirWarn:0,
+    visitCalc:false,arlQuest:false,jornal:false,foto:false,reqDone:false,cracha:false,orelhao:0}});
+let S=START();
+const ITEMS={
+ pasta:{n:'Pasta de documentos',d:'Sua pasta plástica com elástico. Dentro: RG, CPF, a carteira de motorista que vence hoje, comprovante de residência, certidão de nascimento, três fotos 3x4 e a xerox autenticada de tudo isso. Você está preparado para tudo, exceto para o que vem aí.'},
+ nota100:{n:'Nota de cem reais',d:'A única nota da sua carteira. Ninguém, em toda a história do comércio brasileiro, jamais teve troco para ela.'},
+ senhaN:{n:'Senha N-847',d:'Papel térmico com o número N-847. Já começa a desbotar, como as suas expectativas.'},
+ copo:{n:'Copinho plástico',d:'Copo descartável de 180 ml. Nas repartições públicas, é a unidade básica de convivência.'},
+ cafe:{n:'Copo de café',d:'Café da garrafa da Dona Marlene. Preto, fervendo, com um aroma que lembra óleo de motor e saudade.'},
+ senhaP:{n:'Senha P-003',d:'Senha preferencial, amarelada, emitida em 1987. O papel é tão antigo que tem cheiro de mimeógrafo.'},
+ pamonha:{n:'Pamonha doce',d:'Pamonha de milho verde, ainda morna, amarrada na palha. Na calçada do Detran, vale mais que dinheiro.'},
+ troco:{n:'Troco',d:'Noventa e dois reais: algumas notas e uma quantidade constrangedora de moedas de cinco centavos.'},
+ jornal:{n:'Jornal de hoje',d:'Manchete: "DETRAN PROMETE SISTEMA NOVO PARA 1988". Você confere a data no alto da página. É a de hoje. Você confere de novo. Continua sendo a de hoje.'},
+ foto:{n:'Foto de prova de vida',d:'Foto lambe-lambe em preto e branco: a fachada do Detran e o jornal de hoje flutuando sozinho no ar. Você não aparece. Tecnicamente, é uma prova de morte.'},
+ requerimento:{n:'Requerimento protocolado',d:'REQUERIMENTO DE BAIXA DE ÓBITO, preenchido à mão em letra de forma, com carimbo, rubrica e a foto grampeada. Protocolo nº 1987/000847.'},
+ cartao:{n:'Cartão do Seu Arlindo',d:'"ARLINDO — DESPACHANTE. Agilidade, regularização, exumação de processos. Atendo em vida e após." Um pistolão. Vale uma vez.'},
+ cracha:{n:'Crachá de visitante',d:'Crachá plastificado. VISITANTE. Nome: José K. Cândido. Categoria: FALECIDO. Validade: até as 17h.'}};
+const ARQ={
+ furto:'Tentativa de subtração de senha preferencial de idoso, em flagrante, diante da segurança terceirizada. O requerente foi encaminhado à calçada, onde os despachantes o receberam como a um filho pródigo.',
+ peculato:'Peculato de café. O requerente consumiu bem público de uso exclusivo de servidor, em quantidade estimada de 180 ml. Instaurado processo administrativo, com previsão de julgamento em 2041.',
+ desacato:'Desacato a funcionário público (Art. 331 do Código Penal). Testemunhas relatam que o requerente gritou "EU EXIJO". Ninguém, em 31 anos de repartição, havia exigido nada.',
+ invasao:'Ingresso não autorizado em área restrita da administração. O requerente foi visto do lado de dentro do balcão, onde nenhum cidadão jamais esteve, a não ser em lendas e em reportagens do Fantástico.',
+ surto:'O requerente afrouxou a gravata, subiu numa cadeira de plástico azul e fez um discurso de quarenta minutos sobre o contrato social. Foi aplaudido por ninguém e retirado do recinto. Dica: o bebedouro acalma.',
+ devolucao:'Apropriação indébita de café de servidor, seguida de devolução irônica à própria servidora. A ironia, no serviço público, é crime de mão própria.',
+ corrupcao:'Tentativa de corrupção ativa contra despachante, que não é servidor público, o que tornou a acusação juridicamente criativa. Seu Arlindo, ofendido, registrou a queixa com um carimbo que ninguém sabe de onde veio.',
+ periodico:'Subtração de periódico em via pública. O jornal foi recuperado. A manchete do dia, aliás, tratava do aumento dos furtos no Centro.',
+ chevette:'Tentativa de arrombamento de veículo que, segundo o sistema, também não existe. Dois inexistentes e um flagrante: a doutrina ainda discute se houve crime.',
+ faixa:'Travessia de pedestre fora da faixa (Art. 254 do Código de Trânsito). O requerente foi autuado por um agente do próprio Detran, que saiu do prédio pela primeira vez em anos só para isso.'};
+const TOTAL_ARQ=40,PROTO_ARQ=Object.keys(ARQ).length;
+
+// ================= ÁUDIO =================
+let ac=null,master,musG,sfxG,soundOn=true,pcMode=false,musicStarted=false,loops=0;
+function initAudio(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+ master=ac.createGain();master.gain.value=0.7;master.connect(ac.destination);musG=ac.createGain();musG.gain.value=0.22;musG.connect(master);sfxG=ac.createGain();sfxG.gain.value=0.5;sfxG.connect(master);}
+function mtof(m){return 440*Math.pow(2,(m-69)/12);}
+function env(g,t,v,d){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.012);g.gain.exponentialRampToValueAtTime(v*0.45,t+Math.min(0.25,d*0.5));g.gain.exponentialRampToValueAtTime(0.0001,t+d);}
+function fm(t,f,d,v,ratio,idx,dest,det){if(!ac)return;const c=ac.createOscillator(),m=ac.createOscillator(),mg=ac.createGain(),g=ac.createGain();
+ c.frequency.value=f;m.frequency.value=f*ratio;c.detune.value=det||0;m.detune.value=det||0;mg.gain.setValueAtTime(f*idx,t);mg.gain.exponentialRampToValueAtTime(f*idx*0.15+0.01,t+d);
+ m.connect(mg);mg.connect(c.frequency);c.connect(g);g.connect(dest);env(g,t,v,d);c.start(t);m.start(t);c.stop(t+d+0.05);m.stop(t+d+0.05);}
+function sq(t,f,d,v,dest,type,det){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.value=f;o.detune.value=det||0;o.connect(g);g.connect(dest);
+ g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+d*0.9);g.gain.linearRampToValueAtTime(0.0001,t+d);o.start(t);o.stop(t+d+0.02);}
+function noise(t,d,v,freq,q){if(!ac)return;const n=Math.floor(ac.sampleRate*d),bf=ac.createBuffer(1,n,ac.sampleRate),a=bf.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;
+ const s=ac.createBufferSource();s.buffer=bf;const fl=ac.createBiquadFilter();fl.type='bandpass';fl.frequency.value=freq;fl.Q.value=q||1;const g=ac.createGain();
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(fl);fl.connect(g);g.connect(sfxG);s.start(t);}
+const SFX={
+ plim(){const t=ac.currentTime;if(pcMode){sq(t,1318,.12,.08,sfxG);sq(t+.15,988,.25,.08,sfxG);}else{fm(t,1318,.5,.3,3.5,1.2,sfxG);fm(t+.18,988,.9,.3,3.5,1.2,sfxG);}},
+ printer(){const t=ac.currentTime;for(let i=0;i<14;i++)noise(t+i*0.045,0.03,0.35,2500+Math.random()*800,3);sq(t,110,.65,.03,sfxG,'sawtooth');},
+ stamp(){const t=ac.currentTime;sq(t,90,.12,.4,sfxG,'sine');noise(t,0.09,0.6,400,0.7);},
+ type(){const t=ac.currentTime;for(let i=0;i<10;i++)noise(t+i*0.08+Math.random()*0.03,0.02,0.25,3500,4);},
+ arq(){const t=ac.currentTime;[392,370,349,262].forEach((f,i)=>sq(t+i*0.28,f,i===3?0.8:0.26,.07,sfxG,'square'));},
+ rumble(){const t=ac.currentTime;noise(t,1.6,0.6,60,0.5);sq(t,45,1.4,.25,sfxG,'sine');},
+ pac(){const t=ac.currentTime;sq(t,220,.08,.06,sfxG);sq(t+.09,175,.14,.06,sfxG);},
+ good(){const t=ac.currentTime;[523,659,784].forEach((f,i)=>pcMode?sq(t+i*.08,f,.1,.06,sfxG):fm(t+i*.08,f,.35,.18,1,1.5,sfxG));},
+ giggle(){const t=ac.currentTime;[880,988,880,1046].forEach((f,i)=>sq(t+i*.06,f,.05,.05,sfxG));},
+ door(){const t=ac.currentTime;noise(t,0.25,0.4,300,0.8);sq(t+0.05,140,.12,.08,sfxG,'triangle');},
+ flash(){const t=ac.currentTime;noise(t,0.04,0.8,5000,1);sq(t,1800,.05,.06,sfxG,'square');noise(t+0.06,0.4,0.15,8000,2);},
+ alarm(){const t=ac.currentTime;for(let i=0;i<6;i++){sq(t+i*0.2,1500,.1,.06,sfxG);sq(t+i*0.2+.1,1100,.1,.06,sfxG);}},
+ whistle(){const t=ac.currentTime;sq(t,2600,.35,.05,sfxG,'sine');sq(t+.4,2600,.6,.05,sfxG,'sine');},
+ ring(){const t=ac.currentTime;for(let i=0;i<8;i++)sq(t+i*0.05,i%2?900:1100,.05,.03,sfxG);}};
+function sfx(n){if(ac&&soundOn)try{SFX[n]();}catch(e){}}
+// "Tema da espera": bossa de elevador que desafina a cada repetição
+const MEL=[[69,1],[67,.5],[65,.5],[67,1],[62,1],[64,1.5],[65,.5],[67,2],[69,1],[70,.5],[69,.5],[67,1],[65,1],[64,1],[62,1],[60,2],
+ [62,1],[64,.5],[65,.5],[67,1],[72,1],[70,1.5],[69,.5],[67,2],[65,1],[67,.5],[65,.5],[64,1],[62,1],[60,3],[0,1]];
+const ROOTS=[41,43,45,48,50,43,48,41],CH=[[57,60,64],[58,62,65],[60,64,67],[58,64,67],[57,60,65],[58,62,65],[58,64,67],[57,60,64]];
+const BEAT=60/104;let nextT=0,mi=0,mBeat=0;
+function schedMusic(){if(!ac||!soundOn||!musicStarted)return;const ahead=ac.currentTime+0.25;
+ while(nextT<ahead){const [n,d]=MEL[mi];const spread=Math.min(70,loops*9),det=()=>(Math.random()*2-1)*spread*0.5+loops*3;
+  if(n){if(pcMode)sq(nextT,mtof(n+12),d*BEAT*0.85,.045,musG,'square',det());else fm(nextT,mtof(n+12),d*BEAT*0.95,.32,2,1.1,musG,det());}
+  for(let bb=Math.ceil(mBeat*2)/2;bb<mBeat+d-0.001;bb+=0.5){const pos=bb%4,bar=Math.floor(bb/4)%8,tt=nextT+(bb-mBeat)*BEAT;
+   if(!pcMode){if(pos===0)fm(tt,mtof(ROOTS[bar]),BEAT*1.4,.5,1,0.8,musG,det());if(pos===1.5||pos===2)fm(tt,mtof(ROOTS[bar]+7),BEAT*0.45,.38,1,0.8,musG,det());
+    if(pos===0.5||pos===2.5)CH[bar].forEach(cn=>fm(tt,mtof(cn),BEAT*0.4,.09,1,2.5,musG,det()));}
+   else if(pos===0)sq(tt,mtof(ROOTS[bar]+12),BEAT*0.3,.03,musG,'square');}
+  nextT+=d*BEAT;mBeat+=d;mi++;if(mi>=MEL.length){mi=0;mBeat=0;loops++;}}}
+setInterval(schedMusic,60);
+function startMusic(){initAudio();if(!ac)return;if(ac.state==='suspended')ac.resume();if(!musicStarted){musicStarted=true;nextT=ac.currentTime+0.1;}}
+
+// ================= TEXTO E DIÁLOGO =================
+const $=id=>document.getElementById(id);
+const COL={J:['JOSÉ','#0000AA'],V:['VALDIR, O SEGURANÇA','#555555'],M:['DONA MARLENE','#AA00AA'],E:['SEU EXPEDITO','#AA5500'],T:['TOTEM','#000000'],
+ A:['SEU ARLINDO, DESPACHANTE','#00AA00'],Pm:['SEU NONATO, DA PAMONHA','#AA0000'],Bn:['BENÉ, DA BANCA','#00AAAA'],Ti:['SEU TIÃO, LAMBE-LAMBE','#5555FF'],N:null};
+const mk=w=>t=>({w,t});const N=mk('N'),J=mk('J'),V=mk('V'),M=mk('M'),E=mk('E'),T=mk('T'),A=mk('A'),Pm=mk('Pm'),Bn=mk('Bn'),Ti=mk('Ti');
+let advance=null;
+function say(lines){if(!Array.isArray(lines))lines=[lines];return new Promise(async res=>{
+ for(const l of lines){await new Promise(r2=>{
+  const tb=$('tb');const c=COL[l.w];const who=tb.querySelector('.who');who.textContent=c?c[0]:'';who.style.color=c?c[1]:'';who.style.display=c?'':'none';
+  tb.querySelector('.txt').textContent=c?'“'+l.t+'”':l.t;tb.style.top=c?'8%':'26%';tb.classList.remove('hide');$('catch').classList.remove('hide');
+  advance=()=>{tb.classList.add('hide');$('catch').classList.add('hide');advance=null;r2();};});}
+ res();});}
+$('catch').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(advance)advance();});
+function choose(opts,title){return new Promise(res=>{const el=$('choices');el.innerHTML='';
+ if(title){const t=document.createElement('div');t.className='t';t.textContent=title;el.appendChild(t);}
+ opts.forEach(o=>{const bt=document.createElement('button');bt.innerHTML=(o.tag?'<i>('+o.tag+')</i> ':'')+escapeHtml(o.t);
+  bt.addEventListener('click',e=>{e.stopPropagation();el.classList.add('hide');res(o);});el.appendChild(bt);});
+ el.classList.remove('hide');});}
+function escapeHtml(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+// ================= MOVIMENTO E TRANSIÇÕES =================
+let walk=null,walkT=0,fade=0,fadeTarget=0,fadeRes=null,flashT=0;
+function walkTo(x,y){const R=ROOMS[S.room];x=Math.max(10,Math.min(310,x));y=Math.max(R.yMin,Math.min(R.yMax,y));
+ if(walk&&walk.res)walk.res(false);return new Promise(res=>{walk={x,y,res};});}
+function fadeTo(v){return new Promise(res=>{if(fade===v)return res();fadeTarget=v;fadeRes=res;});}
+async function go(room,x,y){sfx('door');await fadeTo(1);S.room=room;S.x=x;S.y=y;walk=null;await fadeTo(0);
+ if(room==='calcada'&&!S.f.visitCalc){S.f.visitCalc=true;await say([N('A calçada do Detran: território livre onde despachantes, ambulantes e um fotógrafo lambe-lambe oferecem tudo o que o prédio promete e não entrega.'),
+  N('Ao fundo, o Centro do Rio acorda devagar. Do alto-falante de um carrinho, alguém anuncia pamonha.')]);}}
+const valdir={x:54,y:122,walking:false,frame:0};
+function syncDerived(){valdir.x=S.f.valdirAway?-40:54;valdir.walking=false;}
+
+// ================= AÇÕES =================
+let busy=false,token=0,snap=null;
+class Arquivado extends Error{}
+function hmm(){return N(['Isso não parece funcionar.','Você imagina a cena e desiste.','O regulamento não prevê esse uso.','Nada acontece. Como, aliás, em todo o resto do prédio.'][Math.floor(Math.random()*4)]);}
+function addItem(i){if(!S.inv.includes(i))S.inv.push(i);sfx('good');}
+function delItem(i){S.inv=S.inv.filter(x=>x!==i);if(S.sel===i){S.sel=null;S.verb='take';}}
+function hhmm(){const h=Math.floor(S.min/60),m=S.min%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+async function lose(n){S.pac=Math.max(0,S.pac-n);sfx('pac');flashPac=1.2;if(S.pac===0)await arquivar('surto');}
+function gain(n){S.pac=Math.min(5,S.pac+n);flashPac=1.2;}
+function arquivar(id){return new Promise((res,rej)=>{sfx('arq');sfx('stamp');
+ if(!S.arqSeen.includes(id)){S.arqSeen.push(id);S.arq++;}
+ const keep={arq:S.arq,arqSeen:S.arqSeen.slice()};
+ $('arq').querySelector('.why').textContent=ARQ[id];$('arq').querySelector('.cnt').textContent='Processos arquivados: '+S.arq+' de '+TOTAL_ARQ;
+ $('arq').classList.remove('hide');
+ $('arec').onclick=()=>{$('arq').classList.add('hide');S=JSON.parse(snap);S.arq=keep.arq;S.arqSeen=keep.arqSeen;syncDerived();save();rej(new Arquivado());};
+ $('arst').onclick=()=>{$('arq').classList.add('hide');S=START();S.arq=keep.arq;S.arqSeen=keep.arqSeen;syncDerived();save();rej(new Arquivado());};});}
+const tieWord=()=>['desfeita','quase uma bandeira branca','pendurada como uma promessa de campanha','frouxa','levemente torta','impecável'][S.pac];
+
+// ---------- hotspots ----------
+const HS=[
+ // ---- comum ----
+ {id:'jose',room:'*',n:'José (você)',rect:()=>[S.x-6,S.y-37,12,37],
+  look:()=>say(N('É você: José K. Cândido, contador, 44 anos. Terno cinza, bigode em dia, gravata '+tieWord()+'.')),
+  talk:()=>say(N('Você conversa consigo mesmo. Pela primeira vez hoje, é atendido de imediato.')),
+  take:()=>say(N('Você ajeita o paletó e se recompõe. Por fora, ao menos.')),
+  item:{cafe:async()=>{await say(N('Você leva aos lábios o café exclusivo dos servidores...'));await arquivar('peculato');},
+   copo:()=>say(N('O copo está vazio, como o saguão de esperança.')),
+   senhaN:()=>say(N('Você confere a sua senha. Ela continua sendo sua, o que já é alguma coisa.')),
+   senhaP:()=>say(N('P-003. Você se sente, de repente, um pouco mais velho. E um pouco mais culpado.')),
+   pamonha:()=>say(N('Você pensa em comer a pamonha. Mas, nesta calçada, pamonha não é comida: é moeda.')),
+   foto:()=>say(N('Você se procura na foto. Encontra o jornal, a fachada, a luz da manhã. Você, não.')),
+   cracha:()=>say(N('Você prende o crachá na lapela. VISITANTE. FALECIDO. Combina com a gravata.')),
+   pasta:()=>say(N('Você confere a pasta pela décima vez. Está tudo lá. Isso, aqui, não quer dizer nada.'))}},
+ // ---- RECEPÇÃO ----
+ {id:'valdir',room:'recepcao',n:'Valdir, o segurança',rect:()=>S.f.valdirAway?null:[valdir.x-8,valdir.y-43,16,43],walk:[80,126],
+  look:()=>say(N('Valdir, segurança terceirizado. Braços cruzados, rádio no cinto, crachá nenhum. Vigia o saguão com a gravidade de quem guarda um cofre suíço.')),
+  talk:talkValdir,
+  take:()=>say(N('Você não vai pegar o segurança. Aqui, quem pega é o segurança.')),
+  item:{cafe:cafeValdir,requerimento:crachaValdir,
+   senhaN:()=>say(V('N-847? Boa sorte, cidadão. Traz um lanche amanhã.')),
+   senhaP:()=>say(V('Isso é do Seu Expedito... Não, peraí. É? Olha, não vi nada.')),
+   pasta:()=>say(V('Documento é com a Marlene. Eu cuido da ordem. E da desordem também, se precisar.')),
+   copo:()=>say(V('Copo vazio pra mim? Isso é uma indireta, cidadão?')),
+   cartao:()=>say(V('Cartão do Arlindo? Isso aqui não é pistolão, cidadão. É propaganda.')),
+   foto:()=>say(V('Bonita foto. Do jornal. Cadê o senhor?')),
+   pamonha:()=>say(V('Em serviço eu não como, cidadão. Só café. E só às vezes.')),
+   nota100:()=>say(V('Guarda isso, cidadão. Ninguém tem troco, e eu tenho família.'))}},
+ {id:'rua',room:'recepcao',n:'Porta da rua',rect:()=>[4,30,36,62],walk:[30,124],exit:['calcada',90,114],
+  look:()=>say(N('Lá fora: o sol de segunda-feira e os despachantes da calçada, que oferecem "agilidade" em voz baixa, como quem vende relógio na Uruguaiana.'))},
+ {id:'quadro',room:'recepcao',n:'Quadro de avisos',rect:()=>[48,34,30,24],walk:[66,120],
+  look:()=>say([N('Quadro de avisos. Entre panfletos de autoescola e um "VENDE-SE CHEVETTE 1987, ÚNICO DONO, NUNCA LICENCIADO", há um papel verde-limão:'),
+   N('"AVISO AO TÉCNICO SILVA (SUPORTE DO SISTEMA): favor NÃO estacionar o veículo no telhado. — A Administração."'),N('Curioso. O prédio não tem garagem no telhado. Nem rampa. Nem escada até lá.')]),
+  take:()=>say(N('O aviso está preso com um grampo de 1987 que, a esta altura, já faz parte da estrutura do prédio.'))},
+ {id:'totem',room:'recepcao',n:'Totem de senhas',rect:()=>[86,58,18,52],walk:[96,122],
+  look:()=>say(N('Totem de autoatendimento, modelo 2009. A tela exibe o brasão do Governo do Estado de três gestões atrás, e um cursor que pisca com a pressa de um feriado.')),
+  take:useTotem,talk:()=>say([T('BEM-VINDO. TOQUE NA TELA PARA INICIAR.'),N('O totem não conversa. Ele apenas emite.')]),
+  item:{senhaN:()=>say(N('Você tenta devolver a senha. O totem não aceita devoluções. Nem reclamações. Nem o seu olhar.')),
+   pasta:()=>say(T('DOCUMENTO NÃO RECONHECIDO. O SENHOR TAMBÉM NÃO.')),
+   nota100:()=>say(T('ESTE TOTEM NÃO ACEITA DINHEIRO. NEM DÁ TROCO. NEM ESPERANÇA.')),
+   cafe:()=>say(N('Derramar café no totem resolveria seus problemas por exatos três segundos. Depois, criaria outros.'))}},
+ {id:'cartaz',room:'recepcao',n:'Cartaz',rect:()=>[116,34,20,24],walk:[128,120],
+  look:()=>say(N('"DESACATAR FUNCIONÁRIO PÚBLICO É CRIME — Art. 331 do Código Penal. Detenção de seis meses a dois anos." Embaixo, alguém escreveu a caneta: "e fazer esperar, é o quê?"')),
+  take:()=>say(N('Arrancar um cartaz sobre desacato seria, de certa forma, um desacato. Você preserva o equilíbrio do universo.'))},
+ {id:'expedito',room:'recepcao',n:'Seu Expedito',rect:()=>[142,80,18,38],walk:[174,126],
+  look:()=>S.f.swapped?say(N('Seu Expedito dorme abraçado à sua antiga senha, N-847. Parece satisfeito: agora tem futuro.')):
+   say([N('Um senhor de terno, imóvel como um monumento, dorme sentado. Na mão, uma senha amarelada pelo tempo: P-003.'),N('A poeira sobre o paletó dele já forma uma pequena paisagem, com relevo e microclima.')]),
+  talk:talkExpedito,take:takeExpedito,
+  item:{senhaN:swapSenha,
+   cafe:()=>say(N('Seu Expedito não toma café desde 1987. É possível que não tome mais nada.')),
+   pamonha:()=>say(E('...zzz... pamonha... no meu tempo era cruzeiro...')),
+   pasta:()=>say(N('Seu Expedito não precisa de documentos. A esta altura, ele é um documento.')),
+   copo:()=>say(E('...zzz... água não... só senha...'))}},
+ {id:'cadeiras',room:'recepcao',n:'Cadeiras de espera',rect:()=>[110,92,62,22],walk:[128,122],
+  look:()=>say(N('Longarina de cadeiras de plástico azul. Cinco lugares: quatro quebrados e um ocupado. É o retrato estatístico do serviço público.')),
+  take:async()=>{await say(N('Você se senta numa das cadeiras quebradas. Ela range como uma porta de porão. Passam-se quinze minutos que, segundo o relógio, foram dois.'));S.min+=15;await lose(1);
+   await say(N('Você se levanta antes de criar raízes.'));}},
+ {id:'escada',room:'recepcao',n:'Porta da escada',rect:()=>[180,32,26,60],walk:[193,118],
+  look:()=>say(N('Porta corta-fogo. Placa vermelha: "ACESSO RESTRITO A SERVIDORES". Pela janelinha, um brilho esverdeado pisca lá no alto da escada e some. Deve ser o reator do ar-condicionado. Deve ser.')),
+  take:escada,item:{cracha:escada}},
+ {id:'relogio',room:'recepcao',n:'Relógio de parede',rect:()=>[187,19,13,13],
+  look:()=>say(N(hhmm().replace(':','h')+'. Os ponteiros andam. O resto, não.'))},
+ {id:'bebedouro',room:'recepcao',n:'Bebedouro',rect:()=>[209,50,18,52],walk:[216,120],
+  look:()=>say(N('Bebedouro de galão, com porta-copos de plástico. A água tem o gosto exato de cano público.')),
+  take:async()=>{if(!S.f.copo){S.f.copo=true;addItem('copo');await say(N('Você pega um copinho plástico de 180 ml. Item essencial de qualquer repartição.'));}
+   else if(S.pac<5){gain(1);sfx('good');await say(N('Você bebe um gole de água gelada. Por um instante, a vida pública parece possível. (Paciência +1)'));}
+   else await say(N('Você não tem sede. Tem sede de justiça, mas o bebedouro não atende a essa demanda.'));},
+  item:{copo:async()=>{if(S.pac<5){gain(1);sfx('good');await say(N('Você enche o copo, bebe e devolve a alma ao corpo. (Paciência +1) O copo, porém, continua buscando um propósito maior.'));}else await say(N('Você enche o copo e o esvazia de volta. O copo continua buscando um propósito maior.'));},
+   cafe:()=>say(N('Misturar o café com a água do bebedouro seria inventar o café de repartição. Ele já existe.'))}},
+ {id:'garrafa',room:'recepcao',n:'Garrafa térmica',rect:()=>[230,60,10,15],walk:[236,120],
+  look:()=>say(N('Garrafa térmica vermelha com etiqueta: "CAFÉ — USO EXCLUSIVO DOS SERVIDORES. ASS.: MARLENE." Está do lado do público do vidro. Uma armadilha ou um descuido. Talvez as duas coisas.')),
+  take:()=>say(N('Levar a garrafa inteira seria peculato. Um copo, talvez, seja apenas pecado.')),
+  item:{copo:async()=>{delItem('copo');addItem('cafe');S.sel='cafe';S.verb='item';await say(N('Você serve um copo de café. Dona Marlene não levanta os olhos. Ela não levanta os olhos desde 1995.'));},
+   cafe:()=>say(N('O copo já está cheio. Ganância é coisa de quem tem senha preferencial.'))}},
+ {id:'marlene',room:'recepcao',n:'Dona Marlene',rect:()=>[244,38,30,36],walk:[258,120],
+  look:()=>say(N(S.f.done?'Dona Marlene voltou a olhar para o teclado. Mas você sabe o que viu: ela olhou.':'Dona Marlene, 31 anos de casa. Cabelo acaju, óculos na ponta do nariz, olhos fixos no teclado. Dizem que ela nunca olhou um cidadão no rosto. Dizem também que, no dia em que olhar, o prédio cai.')),
+  talk:talkMarlene,
+  take:()=>say(N('Você não pode levar a Dona Marlene. Ela é patrimônio imaterial.')),
+  item:{senhaN:talkMarlene,senhaP:talkMarlene,
+   pasta:()=>say(M('Documento só depois da senha.')),
+   requerimento:()=>say(M('Requerimento é com o segurança. Eu só emito óbitos.')),
+   foto:()=>say([M('Foto 3x4 é na sobreloja.'),N('Ela não olhou a foto. Ela nunca olha nada.')]),
+   cafe:async()=>{await say([N('Você oferece à Dona Marlene, através do vidro, o café dela mesma.'),N('Ela não levanta os olhos. Mas as narinas dela registram a afronta.')]);await arquivar('devolucao');}}},
+ {id:'painel',room:'recepcao',n:'Painel de chamada',rect:()=>[240,12,52,14],
+  look:()=>say(N(S.f.called?'SENHA P-003, GUICHÊ 1. Pela primeira vez em 39 anos, o painel concorda com alguém.':
+   S.inv.includes('senhaN')?'Senha chamada: N-012. A sua: N-847. No ritmo atual, você será atendido na Quaresma de 2029.':'Senha chamada: N-012. O número não se move. Talvez esteja pensando.'))},
+ {id:'portinhola',room:'recepcao',n:'Portinhola do balcão',rect:()=>[298,77,20,35],walk:[306,120],
+  look:()=>say(N('Uma portinhola com ferrolho no fim do balcão. Do outro lado começa o território soberano dos servidores.')),
+  take:async()=>{await say(N('Você levanta o ferrolho e cruza a fronteira...'));await arquivar('invasao');}},
+ // ---- CALÇADA ----
+ {id:'detran',room:'calcada',n:'Entrada do Detran',rect:()=>[68,64,44,36],walk:[90,114],exit:['recepcao',30,124],
+  look:()=>say(N('A entrada do Detran. Sobre a porta, em letras de metal: DE RAN - CEN RO. Faltam duas letras há anos, e ninguém pediu a segunda via.'))},
+ {id:'fachada',room:'calcada',n:'Fachada do Detran',rect:()=>[0,14,176,48],
+  look:()=>say(N('A fachada do Detran: dois andares de janelas basculantes e, no alto, uma janela que brilha verde mesmo com o sol batendo. Sobre o telhado, alguma coisa reflete a luz como metal.'))},
+ {id:'predios',room:'calcada',n:'Centro do Rio',rect:()=>[176,16,144,38],
+  look:()=>say(N('O Centro do Rio às oito e pouco: um prédio de escritórios, um sobrado colonial com uma figueira crescendo no telhado e uma torre espelhada que reflete tudo, menos você.'))},
+ {id:'carrinho',room:'calcada',n:'Carrinho de pamonha',rect:()=>[4,86,36,44],walk:[52,126],
+  look:()=>say(N('Bicicleta-carrinho com caixa de isopor e alto-falante. Da caixa sai vapor de milho; do alto-falante, em repetição eterna: "Olha a pamonha! Pamonha quentinha, de milho verde, feita hoje!"')),
+  take:()=>say(Pm('Opa, chefe! Mão no isopor, não. Pede que eu sirvo.')),talk:talkNonato,item:null},
+ {id:'nonato',room:'calcada',n:'Seu Nonato',rect:()=>[40,88,14,38],walk:[60,126],
+  look:()=>say(N('Seu Nonato, pamonheiro. Boné vermelho, camiseta de campanha de um vereador de 1996 e a serenidade de quem vende a mesma coisa todo dia há trinta anos.')),
+  talk:talkNonato,take:()=>say(N('Você não vai levar o pamonheiro. Ele tem rota.')),
+  item:{nota100:pagarPamonha,
+   troco:()=>say(Pm('Já tá pago, chefe. Quer outra? Aí são mais oito.')),
+   pamonha:()=>say(Pm('Devolução não, chefe. Pamonha é que nem processo: depois que sai, não volta.')),
+   jornal:()=>say(Pm('Jornal eu não leio, chefe. Notícia dá azia. Pamonha, não.'))}},
+ {id:'arlindo',room:'calcada',n:'Seu Arlindo',rect:()=>[126,62,46,56],walk:[118,124],
+  look:()=>say(N('Seu Arlindo, despachante. Camisa social de manga curta, caneta atrás da orelha, óculos escuros e o olhar de quem conhece cada gaveta do prédio. Atende sob um guarda-sol de praia, numa mesa dobrável, com um carimbo que ninguém sabe de onde veio.')),
+  talk:talkArlindo,take:()=>say(N('Seu Arlindo não sai da calçada. Dizem que ele não pode entrar no prédio. Dizem também que ele não quer.')),
+  item:{foto:fotoArlindo,
+   nota100:async()=>{await say([A('Doutor! Isso aqui é um estabelecimento sério!'),A('Nota de cem? Nem a corrupção tem troco pra isso!')]);await arquivar('corrupcao');},
+   troco:()=>say(A('Guarda o dinheiro, doutor. Meu serviço o senhor paga depois. Em vida, de preferência.')),
+   jornal:()=>say(A('Só o jornal não prova nada, doutor. Jornal está sempre vivo. Preciso do senhor junto, na foto do Tião.')),
+   pamonha:()=>say(A('Obrigado, doutor, mas eu tô de regime. Regime de urgência.')),
+   requerimento:()=>say(A('Isso é pro Valdir, doutor. Lá dentro. Vai, que o protocolo esfria.')),
+   cartao:()=>say(A('Esse é meu! Guarda, doutor. Um dia o senhor vai precisar.')),
+   senhaP:()=>say(A('P-003? Isso é do Expedito! Doutor... o senhor é dos meus.'))}},
+ {id:'tiao',room:'calcada',n:'Seu Tião',rect:()=>[180,78,13,40],walk:[176,124],
+  look:()=>say(N('Seu Tião, fotógrafo lambe-lambe. Chapéu-panamá, colete, bigode branco. Parece não ter envelhecido muito desde 1952. A sombra dele, você nota, é um pouco mais clara do que a dos outros.')),
+  talk:talkTiao,take:()=>say(Ti('Opa, moço. Retrato se tira, não se pega.')),
+  item:{pamonha:fotoTiao,
+   jornal:()=>say(Ti('O jornal é o cenário, moço. Falta o pagamento.')),
+   troco:()=>say(Ti('Dinheiro não, moço. Já peguei muito dinheiro que virou lembrança.')),
+   nota100:()=>say(Ti('Cem? Dinheiro não, moço. Daqui a pouco muda de nome de novo.')),
+   foto:()=>say(Ti('Reclamação não aceito. O retrato mostra o que existe.'))}},
+ {id:'camera',room:'calcada',n:'Câmera lambe-lambe',rect:()=>[193,82,42,30],walk:[204,122],
+  look:()=>say(N('Câmera-caixão de madeira, com fole de couro e um pano preto. Na placa: "FOTO 3X4 NA HORA — DESDE 1952". A madeira está quente, como se a câmera respirasse.')),
+  take:()=>say(Ti('Não mexe, moço. Ela tem gênio. E memória.')),item:null},
+ {id:'jornais',room:'calcada',n:'Pilha de jornais',rect:()=>[254,84,32,8],walk:[268,116],
+  look:()=>say(N('A pilha de jornais do dia, amarrada com barbante. Na primeira página, uma manchete que você não consegue ler daqui.')),
+  take:async()=>{if(S.f.jornal)return say(N('Você já tem o seu. Um jornal por dia é informação suficiente para qualquer cidadão.'));
+   await say([N('Você estica a mão para a pilha de jornais...'),Bn('PEGA LADRÃO!')]);await arquivar('periodico');}},
+ {id:'banca',room:'calcada',n:'Banca do Bené',rect:()=>[238,54,64,56],walk:[268,116],
+  look:()=>say(N('Banca de jornal: palavras cruzadas, álbuns de figurinhas, chips de celular, raspadinhas e, lá dentro, o Bené, que lê o próprio estoque para não ver o tempo passar.')),
+  talk:talkBene,take:()=>say(Bn('Pega não, doutor. Pede.')),
+  item:{troco:comprarJornal,
+   nota100:()=>say(Bn('Cem?! Doutor, isso aqui é uma banca, não é o Banco Central.')),
+   pamonha:()=>say(Bn('Troca não, doutor. Isso aqui é comércio, não é feira de escambo.')),
+   foto:()=>say(Bn('Ih. O senhor não saiu. Acontece muito com quem tira foto com o Tião. Ele diz que é a luz.'))}},
+ {id:'orelhao',room:'calcada',n:'Orelhão',rect:()=>[300,58,20,52],walk:[300,118],
+  look:()=>say(N('Um orelhão: o telefone público de concha amarela. Ninguém usa desde 2006, mas ele ainda dá linha. De vez em quando, toca sozinho.')),
+  take:async()=>{S.f.orelhao++;if(S.f.orelhao===1)await say([N('Você tira o fone do gancho. Do outro lado, estática e, muito ao longe, uma voz de mulher:'),
+   N('"...Detran, Coordenadoria de Assuntos Transcendentais, bom dia... o senhor está ligando do lado de cá ou do lado de lá?..."'),N('A ligação cai. O fone está gelado.')]);
+   else await say(N('Só estática. E um leve cheiro de vela.'));},
+  talk:()=>say(N('"Alô?" A estática responde em alguma língua que lembra muito a de um ofício.'))},
+ {id:'bueiro',room:'calcada',n:'Tampa de bueiro',rect:()=>[172,120,24,12],walk:[184,130],
+  look:()=>say(N('Tampa de ferro fundido com o brasão do Detran: "GALERIA TÉCNICA — ARQUIVO". Lá de baixo vem um som abafado e ritmado. Parece um carimbo. Parece muitos carimbos.')),
+  take:()=>say(N('A tampa está soldada. Por enquanto.')),
+  talk:()=>say([J('Tem alguém aí?'),N('O barulho de carimbo para. Depois de um longo silêncio, recomeça, mais devagar.')])},
+ {id:'chevette',room:'calcada',n:'Chevette marrom',rect:()=>[226,114,82,32],walk:[216,132],
+  look:()=>say(N('Um Chevette marrom, ano 1987, estacionado em cima da faixa. No para-brisa, uma multa amarelada de 1987 que ninguém tirou. Seria o carro do anúncio do quadro de avisos? "Único dono, nunca licenciado."')),
+  take:async()=>{await say(N('Você tenta abrir a porta do Chevette...'));sfx('alarm');await say(N('Um alarme de 1987 dispara: um apito agudo e monofônico, como um computador antigo em pânico.'));await arquivar('chevette');}},
+ {id:'rua',room:'calcada',n:'Rua',rect:()=>[0,136,320,14],walk:[160,134],
+  look:()=>say(N('A rua: ônibus, táxis, motoboys e um caminhão de mudança parado desde que você chegou. A faixa de pedestres fica a três quarteirões e, segundo dizem, também está em reforma.')),
+  take:async()=>{await say(N('Você põe um pé no asfalto. Lá longe, um apito.'));sfx('whistle');await arquivar('faixa');}}
+];
+const BY=Object.fromEntries(HS.map(h=>[h.id+(h.room==='calcada'&&h.id==='rua'?'2':''),h]));
+// o carrinho divide falas com o Seu Nonato; a câmera, com o Seu Tião
+BY.carrinho.item=BY.nonato.item;BY.camera.item=BY.tiao.item;BY.camera.talk=talkTiao;
+
+// ---------- roteiros: recepção ----------
+async function useTotem(){
+ await say(T('BEM-VINDO! SELECIONE O TIPO DE ATENDIMENTO.'));
+ const o=await choose([{id:'n',t:'Normal'},{id:'p',t:'Preferencial'},{id:'x',t:'Prioritário Especial Plus'},{id:'e',t:'Atendimento Espiritual (em breve)'},{id:'d',t:'Diretoria'},{id:'c',t:'Cancelar'}],'O totem acende:');
+ if(o.id==='n'){if(!S.f.senhaN&&!S.f.swapped&&!S.f.done){sfx('printer');S.f.senhaN=true;addItem('senhaN');S.min+=7;
+   await say(N('Com o ruído de uma impressora matricial em agonia, o totem imprime a sua senha: N-847.'));}
+  else if(S.f.done)await say(T('CPF COM ÓBITO REGISTRADO. SENHA NÃO DISPONÍVEL PARA FALECIDOS. PARA ATENDIMENTO ESPIRITUAL, AGUARDE 1987.'));
+  else await say(T('JÁ EXISTE SENHA EMITIDA PARA ESTE CPF. OU PARA ESTE ROSTO.'));}
+ else if(o.id==='p')await say([T('APROXIME DO LEITOR O DOCUMENTO QUE COMPROVE IDADE ACIMA DE 60 ANOS, GESTAÇÃO, LACTAÇÃO OU DEFICIÊNCIA.'),N('Você aproxima a pasta inteira. O totem lê, pensa e conclui:'),T('DOCUMENTO NÃO COMPROBATÓRIO. O SENHOR É JOVEM DEMAIS PARA SER ATENDIDO RÁPIDO.')]);
+ else if(o.id==='x')await say(T('OPÇÃO DISPONÍVEL APENAS PARA QUEM JÁ FOI ATENDIDO. PARA SER ATENDIDO, SELECIONE "NORMAL".'));
+ else if(o.id==='e')await say([T('SERVIÇO EM FASE DE IMPLANTAÇÃO. PREVISÃO DE INÍCIO: 1987.'),N('Você relê. Está escrito 1987 mesmo.')]);
+ else if(o.id==='d'){await say(T('DIGITE O CÓDIGO DE INDICAÇÃO DO SEU PADRINHO.'));sfx('giggle');await say(N('Você não tem padrinho. O totem emite um som que, num ser vivo, seria uma risadinha.'));}
+}
+async function talkValdir(){
+ await say(V(S.f.cracha?'Já tá com o crachá, seu falecido. Pode subir.':'Bom dia, cidadão. Crachá?'));
+ const asked=new Set();
+ while(true){
+  const opts=[{id:'cr',t:'Que crachá? Eu sou do público.'},{id:'seu',t:'E o seu crachá, cadê?'},{id:'como',t:'Como eu faço para ser atendido?'},
+   {id:'exp',t:'Aquele senhor dormindo ali está bem?'},{id:'turno',t:'Longo o seu turno, hein?'}].filter(o=>!asked.has(o.id));
+  if(S.f.done&&!S.f.cracha&&!asked.has('subir'))opts.unshift({id:'subir',t:'Preciso subir até a Direção, no último andar.'});
+  if(S.pac<=2)opts.push({id:'sabe',t:'Você sabe com quem está falando?!',tag:'perder a paciência'});
+  opts.push({id:'bye',t:'Nada, não. Obrigado.'});
+  const o=await choose(opts);asked.add(o.id);
+  if(o.id==='bye'){await say([J(o.t),V('Circulando, cidadão. Mas devagar, que o piso é escorregadio e o processo é lento.')]);return;}
+  await say(J(o.t));
+  if(o.id==='cr')await say(V('Público não tem crachá. É por isso que eu fico de olho no público.'));
+  if(o.id==='seu')await say([V('Eu não preciso de crachá. Todo mundo sabe que eu sou o Valdir.'),V('Isso, no fundo, é o crachá mais alto que existe.')]);
+  if(o.id==='como')await say([V('Pega a senha no totem e aguarda ser chamado. É simples.'),V('Eu tô aqui há onze anos e nunca vi ninguém ser chamado. Mas é simples.')]);
+  if(o.id==='exp')await say([V('O Seu Expedito? Tá ótimo. Tá aí desde antes de eu chegar. Desde antes de pintarem o prédio.'),V('Não mexe nele, não, que ele é preferencial. O único do recinto.')]);
+  if(o.id==='turno')await say([V('Onze horas em pé, sem um café.'),V('Café é só pra servidor. Terceirizado não é servidor. Terceirizado é paisagem.')]);
+  if(o.id==='subir')await say([V('Subir? Com que crachá?'),J('Eu não tenho crachá.'),V('Então não sobe. Crachá de visitante, só com requerimento protocolado. Requerimento, só com despachante.'),
+   V('Fala com o Arlindo, lá fora, debaixo do guarda-sol. Diz que fui eu que mandei, que ele cobra menos.'),V('Mentira. Cobra igual.')]);
+  if(o.id==='sabe'){await say(V('Sei, sim: com o cidadão que vai ser retirado do recinto se levantar a voz de novo.'));await lose(1);}
+ }}
+async function cafeValdir(){
+ if(S.f.done)return say(V('Não, obrigado. O último café da Marlene ainda tá fazendo efeito.'));
+ await say([V('Café? Isso aí é da garrafa da Dona Marlene...'),V('O senhor é servidor, por acaso?')]);
+ const o=await choose([{id:'baj',t:'Servidor, não. Mas é para quem serve a gente. Um homem que segura este saguão sozinho merece um café quente.',tag:'bajular'},
+  {id:'lei',t:'O Art. 37 da Constituição manda a administração ser impessoal. Então o café é de todos.',tag:'citar a lei'},
+  {id:'cart',t:'Eu sou contador do primo de um vereador. Pode aceitar.',tag:'dar carteirada'},{id:'no',t:'Deixa pra lá.'}]);
+ if(o.id==='no')return say(J('Deixa pra lá.'));
+ await say(J(o.t));
+ if(o.id==='lei'){await say(V('Tá me chamando de pessoal? Eu sou impessoal desde 2014, cidadão.'));return lose(1);}
+ if(o.id==='cart'){await say(V('Primo de vereador eu já barrei três hoje. Um deles era o próprio vereador.'));return lose(1);}
+ await say([V('...'),V('Onze anos. Onze anos e ninguém nunca me ofereceu um café.'),V('O senhor é um cidadão de bem.')]);
+ delItem('cafe');S.sel=null;S.verb='take';
+ await say([N('Valdir vira o copo num gole só.'),V('Opa.'),V('Esse café da Marlene é forte. Muito forte. Tem coisa nesse café que não é café.'),V('Segura o saguão aí pra mim, cidadão. Volto já.')]);
+ valdir.walking=true;await new Promise(res=>{valdir.done=res;});
+ S.f.valdirAway=true;S.min+=12;
+ await say(N('Valdir parte rumo ao banheiro dos servidores, com a pressa de uma emergência e a dignidade possível. O saguão, pela primeira vez em onze anos, está sem vigilância.'));}
+async function crachaValdir(){
+ delItem('requerimento');addItem('cracha');S.f.cracha=true;S.sel='cracha';S.verb='item';S.min+=9;
+ await say([V('Requerimento de Baixa de Óbito... carimbo do Arlindo... foto... cadê o senhor na foto?'),J('É uma longa história.'),
+  V('Tá em ordem. Aqui ninguém aparece em foto mesmo.'),N('Valdir tira de dentro da meia um crachá plastificado, preenche com uma caneta que não pega e sopra.'),
+  V('Crachá de visitante. Na categoria eu marquei "falecido", que é o que consta.'),V('Pode subir. O elevador tá em manutenção desde 87. Vai de escada.')]);}
+async function escada(){
+ if(S.f.cracha){await say([V('Pode passar, seu falecido.'),N('Valdir destranca a porta corta-fogo com uma chave que também tira de dentro da meia.'),
+   N('Atrás dela, a escada sobe na penumbra, iluminada por uma luz verde que vem de muito, muito alto.'),N('Você aperta a pasta contra o peito e começa a subir.')]);
+  S.min=575;S.f.ended=true;save();showEnd();return;}
+ if(!S.f.valdirAway)return say(V(S.f.done?'Somente funcionários. Ou visitante com crachá, cidadão.':'Somente funcionários, cidadão.'));
+ await say(N('Trancada. Mesmo sem segurança, a porta faz a segurança de si mesma.'));}
+async function talkExpedito(){
+ if(S.f.swapped)return say([E('...N-847... que número bonito...'),E('...agora sim... só mais umas décadas...')]);
+ await say([J('Seu Expedito? Bom dia...'),E('...zzz... P-zero-zero-três... já vão chamar...'),J('O senhor está esperando há muito tempo?'),
+  E('...desde que o sistema caiu... oitenta e sete... caiu com um barulhão... uma luz verde lá no telhado...'),E('...zzz...'),
+  N('Ele volta a dormir. Ou a algo parecido com dormir. O peito dele quase não se mexe.')]);}
+async function takeExpedito(){
+ if(S.f.swapped)return say(N('Você já fez o suficiente pelo Seu Expedito. E contra ele.'));
+ if(!S.f.valdirAway){
+  if(S.f.valdirWarn<1){S.f.valdirWarn++;await say([N('Você estica a mão em direção à senha do velhinho...'),V('Ô, ô, ô! Cidadão! Não mexe no preferencial!')]);return lose(1);}
+  await say([N('Você tenta de novo, mais rápido...'),V('AGORA CHEGA!')]);return arquivar('furto');}
+ await say(N('Arrancar a senha da mão de um idoso adormecido? Nem o Detran desceria tão baixo. Uma troca, talvez, seria mais... administrativa.'));}
+async function swapSenha(){
+ if(!S.f.valdirAway)return say([N('Você se aproxima do Seu Expedito com a sua senha na mão. Valdir pigarreia.'),V('Cidadão. Não mexe no Seu Expedito.')]);
+ delItem('senhaN');addItem('senhaP');S.f.swapped=true;S.sel='senhaP';S.verb='item';S.min+=16;
+ await say([N('Com a delicadeza de um despachante veterano, você troca a senha P-003 pela N-847.'),N('Seu Expedito aperta o papel novo e sorri, dormindo. Você não sabe se ganhou uma senha ou perdeu a alma. Provavelmente as duas coisas.')]);
+ sfx('plim');S.f.called=true;
+ await say([N('PLIM!'),N('O painel, que não se movia desde o governo Sarney, estremece: SENHA P-003, GUICHÊ 1.'),N('Talvez ele só estivesse esperando que alguém acordado segurasse a senha.')]);}
+async function talkMarlene(){
+ if(S.f.done)return say([M('Próximo.'),N('Para o sistema, você não está mais na fila. Nem em fila nenhuma.')]);
+ if(S.f.called)return finale();
+ if(!S.inv.includes('senhaN')){await say([M('Senha.'),J('Bom dia! Eu ainda não peguei senha, mas como a senhora está livre...'),M('Eu estou livre para quem tem senha.'),M('Totem.'),
+  N('Ela aponta o totem sem levantar os olhos, com a precisão de quem já apontou aquele totem um milhão de vezes.')]);return;}
+ const W8=[[M('Senha.'),J('N-847.'),M('Aguarde ser chamado.'),J('Mas não tem mais ninguém na fila!'),M('O senhor está vendo a fila. O sistema, não.')],
+  [M('Senha.'),J('Ainda é a N-847.'),M('Então ainda é para aguardar.')],
+  [M('Senha.'),J('N-847. A mesma de dez minutos atrás.'),M('Senhas não envelhecem, senhor. Pessoas, sim. Aguarde.')],
+  [M('...'),N('Dona Marlene não responde. Digita algo que pode ser um relatório, uma receita de bolo ou o seu atestado de óbito.')]];
+ sfx('type');await say(W8[Math.min(S.f.waits,3)]);S.f.waits++;S.min+=5;await lose(1);
+ const opts=[{id:'ok',t:'Tudo bem. Eu aguardo.'},{id:'olha',t:'A senhora poderia ao menos olhar para mim?'},{id:'rapido',t:'Existe algum jeito de ser atendido mais rápido?'}];
+ if(S.pac<=2)opts.push({id:'grita',t:'EU EXIJO SER ATENDIDO! AGORA!',tag:'perder a paciência'});
+ const o=await choose(opts);await say(J(o.t));
+ if(o.id==='olha')await say(M('Não posso. Se eu olhar para um, vou ter que olhar para todos.'));
+ if(o.id==='rapido')await say([M('Preferencial é mais rápido.'),J('E como é que eu viro preferencial?'),M('Envelhecendo, senhor. Aguarde.')]);
+ if(o.id==='grita'){await say(N('Ecoa pelo saguão um silêncio de repartição. Até o ar-condicionado para de pingar.'));await arquivar('desacato');}}
+async function finale(){
+ sfx('type');await say([M('Senha.'),J('P-003!'),M('P-003. Preferencial.'),M('O senhor tem mais de sessenta anos?')]);
+ while(true){const o=await choose([{id:'94',t:'Sim. Tenho noventa e quatro.',tag:'mentir'},{id:'dentro',t:'Por dentro, sim. Por fora, tenho 44.',tag:'filosofar'},
+   {id:'juro',t:'Não, mas esta senha é minha, eu juro.',tag:'chorar'},{id:'imp',t:'Isso importa?'}]);
+  await say(J(o.t));
+  if(o.id==='94'){await say([N('Ela não levanta os olhos para conferir.'),M('Ok.')]);break;}
+  if(o.id==='dentro'){await say(M('O sistema só considera o de dentro.'));break;}
+  if(o.id==='juro'){await say(M('Jurar não é documento. O senhor tem mais de sessenta anos?'));await lose(1);}
+  if(o.id==='imp')await say(M('Nada importa, senhor. Mas o campo é obrigatório. Tem mais de sessenta?'));}
+ await say([M('Serviço?'),J('Renovação da carteira de motorista. Vence hoje. Trouxe tudo: RG, CPF, comprovante de residência, foto 3x4, cópia autenticada...'),M('CPF.'),
+  J('Zero-zero-zero, ponto, quatro-quatro-sete...')]);
+ sfx('type');await say(N('Dona Marlene digita. Para. Digita de novo. Para.'));
+ sfx('rumble');S.f.lookUp=true;shake=1.6;
+ await say([N('E então, pela primeira vez em 31 anos, Dona Marlene levanta os olhos.'),N('Lá em cima, alguma coisa estala no concreto.'),
+  M('Consta óbito.'),J('...Como é que é?'),M('O senhor está morto. Desde 1987. Óbito registrado, carimbado e arquivado.'),
+  J('Mas eu estou aqui! Falando com a senhora!'),M('Isso é assunto para a Direção. Último andar.')]);
+ sfx('stamp');S.f.lookUp=false;
+ await say([M('Próximo.'),N('Ela volta a baixar os olhos. A conversa, para todos os efeitos legais, nunca aconteceu.')]);
+ S.f.done=true;S.min=555;delItem('senhaP');
+ S.f.valdirAway=false;syncDerived();sfx('door');
+ await say([N('A porta dos servidores bate. Valdir está de volta ao posto, com a expressão de quem viu coisas no banheiro.'),
+  N('Último andar. Direção. Entre você e ela: uma porta corta-fogo, um segurança e, você desconfia, todo o resto do prédio.')]);
+ save();}
+
+// ---------- roteiros: calçada ----------
+async function talkNonato(){
+ await say(Pm('Bom dia, chefe! Pamonha? Oito reais. Doce ou salgada.'));
+ const o=await choose([{id:'troco',t:'O senhor tem troco para cem?'},{id:'hoje',t:'É feita hoje mesmo?'},{id:'arl',t:'O senhor conhece o despachante ali?'},{id:'no',t:'Agora não, obrigado.'}]);
+ await say(J(o.t));
+ if(o.id==='troco')await say(Pm('Pra cem? Só se o senhor levar uma pamonha. Aí o troco vem junto, de brinde.'));
+ if(o.id==='hoje')await say(Pm('Hoje, chefe. Todo dia é hoje, aqui nessa calçada. A gravação é que é de 1987.'));
+ if(o.id==='arl')await say([Pm('O Arlindo? Todo mundo conhece. Ele resolve tudo, menos a vida dele.'),Pm('E o Tião, do retrato, só aceita pagamento em pamonha. Por isso eu gosto dele.')]);
+ if(o.id==='no')await say(Pm('Tô aqui, chefe. Sempre tô.'));}
+async function pagarPamonha(){
+ delItem('nota100');addItem('pamonha');addItem('troco');S.sel=null;S.verb='take';S.min+=4;
+ await say([J('Uma pamonha doce, por favor. Só tenho nota de cem.'),Pm('Cem! Faz tempo que eu não vejo uma dessas viva.'),
+  Pm('Ó o troco: noventa e dois. Uma de cinquenta, uma de vinte, uma de dez, uma de dois e o resto em moeda de cinco centavos, que eu juntei a semana inteira.'),
+  N('Seu bolso agora pesa como a vaquinha de aniversário de um escritório inteiro.')]);}
+async function talkBene(){
+ await say([Bn('Jornal, revista, figurinha, chip pré-pago, carregador, raspadinha, guarda-chuva...'),J('Quanto é o jornal de hoje?'),Bn('Cinco. Trocado, que aqui não tem maquininha.')]);
+ const o=await choose([{id:'man',t:'Qual é a manchete de hoje?'},{id:'tiao',t:'O senhor conhece o fotógrafo lambe-lambe?'},{id:'no',t:'Obrigado.'}]);
+ await say(J(o.t));
+ if(o.id==='man')await say([Bn('"Detran promete sistema novo para 1988."'),J('Mil novecentos e oitenta e oito?'),Bn('É a mesma manchete todo dia, doutor. Só muda a data em cima. O pessoal gosta, dá estabilidade.')]);
+ if(o.id==='tiao')await say([Bn('O Tião? Tá ali desde antes da banca. Desde antes de mim. Desde antes de ter calçada, se duvidar.'),Bn('Tira um retrato bom. Só que nem todo mundo sai.')]);
+ if(o.id==='no')await say(Bn('Volte sempre. Ou nunca. Aqui é igual.'));}
+async function comprarJornal(){
+ if(S.f.jornal)return say(Bn('Um jornal por cliente, doutor. Notícia demais faz mal.'));
+ S.f.jornal=true;addItem('jornal');S.min+=3;
+ await say([N('Você paga com moedinhas de cinco centavos, uma por uma, sob o olhar paciente do Bené.'),Bn('...noventa e oito, noventa e nove, cem. Cinco reais certinho.'),
+  Bn('O senhor é o primeiro que compra jornal em três anos. O pessoal hoje só lê a manchete por cima do ombro, no ônibus.')]);}
+async function talkTiao(){
+ await say([Ti('Retrato, moço? Três por quatro, documento, lembrança, prova de vida, prova de morte...'),J('Prova de morte?'),Ti('Tem gente que precisa das duas.')]);
+ const asked=new Set();
+ while(true){const opts=[{id:'preco',t:'Quanto custa uma foto?'},{id:'prova',t:'Preciso de uma foto minha segurando o jornal de hoje.'},{id:'desde',t:'O senhor está aqui desde 1952 mesmo?'}].filter(o=>!asked.has(o.id));
+  opts.push({id:'no',t:'Obrigado. Outra hora.'});const o=await choose(opts);asked.add(o.id);await say(J(o.t));
+  if(o.id==='no'){await say(Ti('Outra hora, moço. Hora é o que não falta por aqui.'));return;}
+  if(o.id==='preco')await say([Ti('Dinheiro eu não pego mais, moço. Dinheiro muda de nome toda hora: cruzeiro, cruzado, cruzado novo, cruzeiro de novo, cruzeiro real...'),
+   Ti('Eu aceito coisa que dura. Comida, por exemplo. Uma pamonha do Nonato paga um retrato.')]);
+  if(o.id==='prova')await say(Ti('Prova de vida, sei. Traz o jornal do dia e o pagamento, que eu faço na hora.'));
+  if(o.id==='desde')await say([Ti('Desde 52, na Praça Tiradentes. Vim pra cá em 87, na noite em que caiu aquela luz verde. Desde então, não envelheço muito.'),
+   Ti('O retrato também não. Retrato de lambe-lambe é que nem gente de repartição: não muda nunca.')]);}}
+async function fotoTiao(){
+ if(!S.inv.includes('jornal'))return say(Ti('A pamonha eu aceito, moço. Mas cadê o jornal da prova?'));
+ delItem('pamonha');S.min+=6;
+ await say([Ti('Pamonha doce! Moço de bom gosto.'),Ti('Fica ali, na frente da fachada. Segura o jornal na altura do peito.'),Ti('Não pisca. Não respira. Não existe.')]);
+ sfx('flash');flashT=0.25;
+ await say([N('PUF! Um clarão de magnésio, como nos retratos antigos.'),Ti('...Pronto. Revelado na hora, com a química da casa.'),
+  N('Seu Tião entrega a foto, ainda úmida, e franze a testa.'),Ti('Engraçado. O jornal saiu. O senhor, não.'),J('Deixa eu ver isso!'),
+  N('Na foto, em preto e branco, o jornal de hoje flutua sozinho diante da fachada do Detran, segurado por ninguém.'),Ti('Acontece, moço. Acontece cada vez mais, aqui nessa calçada.')]);
+ S.f.foto=true;addItem('foto');S.sel='foto';S.verb='item';}
+async function talkArlindo(){
+ if(S.f.reqDone){await say(A(S.f.cracha?'Vai com Deus, doutor. E com crachá, que é mais garantido.':'Leva o requerimento pro Valdir, doutor. Protocolo esfria.'));return;}
+ if(S.f.done&&!S.f.arlQuest){S.f.arlQuest=true;
+  await say([A('Ih, doutor. Tá com cara de quem descobriu que morreu.'),J('Como é que o senhor sabe?!'),A('Pela cor. Morto de repartição fica dessa cor de papel almaço.'),
+   A('Mas morte administrativa tem jeito. Pra subir até a Direção, o senhor precisa de crachá de visitante.'),
+   A('Crachá, só com requerimento protocolado. Requerimento de baixa de óbito, só com prova de vida.'),J('E o que é prova de vida?'),
+   A('Foto do senhor segurando o jornal do dia. Padrão internacional: é assim que se prova que um sequestrado está vivo.'),
+   A('O jornal é com o Bené, na banca. A foto é com o Seu Tião, no lambe-lambe. Volta aqui com a foto, que o resto é comigo.')]);return;}
+ if(S.f.arlQuest)await say(A('Cadê a prova de vida, doutor? Foto do senhor com o jornal de hoje. Bené vende, Tião fotografa.'));
+ else await say([A('Bom dia, doutor! Agilidade, regularização, segunda via, transferência, recurso, baixa de gravame, exumação de processo...'),J('Exumação?'),A('Força de expressão. Por enquanto.')]);
+ const asked=new Set();
+ while(true){const opts=[{id:'trab',t:'O senhor trabalha para o Detran?'},{id:'desde',t:'Desde quando o senhor trabalha aqui?'},{id:'ajuda',t:'O senhor pode me ajudar com a minha carteira?'}].filter(o=>!asked.has(o.id));
+  opts.push({id:'no',t:'Até logo.'});const o=await choose(opts);asked.add(o.id);await say(J(o.t));
+  if(o.id==='no'){await say(A('Até, doutor. O Arlindo tá sempre aqui. Chova ou faça sistema.'));return;}
+  if(o.id==='trab')await say([A('Eu trabalho APESAR do Detran, doutor. É diferente.'),A('O Detran é o rio. Eu sou a ponte. E ponte cobra pedágio.')]);
+  if(o.id==='desde')await say([A('Desde a queda do sistema, em 87. Naquela noite caiu tudo: o sistema, o telhado, a luz do quarteirão inteiro.'),
+   A('Deu um clarão verde que eu vi lá da Praça XV. No dia seguinte, metade dos processos tinha sumido, e a outra metade tinha gente viva dada como morta.'),
+   A('Ou o contrário. Eu fiquei aqui fora. Aqui fora as coisas caem menos.')]);
+  if(o.id==='ajuda')await say(S.f.done?[A('Foto com o jornal de hoje, doutor. Tião e Bené. Sem prova de vida, nem eu ressuscito ninguém.')]:
+   [A('Primeiro o senhor pega a senha e descobre qual é o seu problema.'),A('Todo mundo tem um problema lá dentro. Meu serviço começa depois do problema.')]);}}
+async function fotoArlindo(){
+ if(!S.f.done)return say([A('Foto bonita. Mas o senhor ainda nem sabe qual é o seu problema, doutor.'),A('Ninguém sabe, antes da senha. Volta depois.')]);
+ await say([A('Deixa eu ver...'),A('Doutor... o senhor não saiu na foto.'),J('Eu sei! E agora?!'),A('...'),A('O jornal saiu. A data tá certa. O jornal tá vivo.'),A('Serve.')]);
+ sfx('stamp');await new Promise(r2=>setTimeout(r2,250));sfx('stamp');await new Promise(r2=>setTimeout(r2,250));sfx('stamp');
+ delItem('foto');addItem('requerimento');addItem('cartao');S.f.reqDone=true;S.sel='requerimento';S.verb='item';S.min+=8;
+ await say([N('Seu Arlindo preenche o requerimento em letra de forma, grampeia a foto, carimba três vezes e rubrica com a caneta que tira de trás da orelha.'),
+  A('Leva isso pro Valdir, que ele te dá o crachá.'),
+  A('E fica com o meu cartão. Quando o senhor precisar de um pistolão, o Arlindo resolve. Uma vez. Na segunda, eu cobro.')]);}
+
+// ---------- despacho das ações ----------
+function rectOf(h){if(h.room!=='*'&&h.room!==S.room)return null;return h.rect();}
+function hitTest(x,y){for(const h of HS){const rc=rectOf(h);if(!rc)continue;if(x>=rc[0]&&x<rc[0]+rc[2]&&y>=rc[1]&&y<rc[1]+rc[3])return h;}return null;}
+HS.sort((a,c)=>{const ra=a.rect()||[0,0,999,999],rc=c.rect()||[0,0,999,999];return ra[2]*ra[3]-rc[2]*rc[3];});
+async function perform(h,verb,px,py){
+ const my=++token;snap=JSON.stringify(S);
+ if(!h){const R=ROOMS[S.room];await walkTo(px,py<R.yMin?R.yMin+4:py);return;}
+ if(h.exit&&verb!=='look'&&verb!=='item'){const ok=await walkTo(h.walk[0],h.walk[1]);if(!ok||my!==token)return;
+  busy=true;try{await go(...h.exit);}catch(e){}busy=false;save();return;}
+ if(h.walk&&verb!=='look'){const ok=await walkTo(h.walk[0],h.walk[1]);if(!ok||my!==token)return;}
+ const rc=h.rect();if(rc&&h.id!=='jose')S.face=(rc[0]+rc[2]/2)>=S.x?1:-1;
+ busy=true;
+ try{
+  if(verb==='item'){const fn=h.item&&h.item[S.sel];await (fn?fn():say(hmm()));}
+  else if(h[verb])await h[verb]();
+  else await say(N(verb==='talk'?'Você puxa conversa. A resposta é o silêncio institucional.':verb==='look'?'Nada de especial.':'Você não consegue fazer isso.'));
+ }catch(e){if(!(e instanceof Arquivado))console.error(e);}
+ busy=false;save();}
+
+// ================= INTERFACE: BARRA DE ÍCONES =================
+const SLOTS=['look','take','talk','item','inv','menu'];
+const VNAME={look:'Olhar',take:'Pegar/usar',talk:'Falar com'};
+let flashPac=0,shake=0,mouse=null,hover=null;
+function drawUI(t){
+ r(0,150,W,30,7);r(0,150,W,1,15);r(0,179,W,1,8);
+ SLOTS.forEach((s,i)=>{const x=4+i*30,y=152,on=(S.verb===s);
+  r(x,y,28,26,on?15:7);r(x,y,28,1,on?8:15);r(x,y,1,26,on?8:15);r(x+27,y,1,26,on?15:8);r(x,y+25,28,1,on?15:8);
+  if(on){r(x+1,y+1,26,1,4);r(x+1,y+24,26,1,4);}
+  if(s==='item'){if(S.sel)icon(b,S.sel,x+2,y+1,2);else for(let k=0;k<6;k++)r(x+6+k*3,y+12,1,1,8);}
+  else icon(b,s,x+2,y+1,2);});
+ for(let i=0;i<5;i++){const x=228+i*17,y=164,c=i<S.pac?((flashPac>0&&Math.floor(t*8)%2)?14:4):8;
+  r(x+2,y,4,2,c);r(x+3,y+2,2,1,c);r(x+2,y+3,4,6,c);r(x+3,y+9,2,2,c);if(i<S.pac)r(x+3,y+4,1,4,12);}
+}
+
+// ================= PERSONAGENS =================
+function drawJose(x,y,f,fr){
+ const lean=S.pac<=1?1:0,legs=[[-4,1],[-6,2],[-3,0]][fr];
+ r(x+legs[0],y-15,3,13,8);r(x+legs[1],y-15,3,13,8);r(x+legs[0]-1,y-2,4,2,0);r(x+legs[1],y-2,4,2,0);
+ r(x-5,y-27,10,13,8);r(x-5,y-27,1,13,0);
+ const open=5-S.pac;r(x-1,y-27,2+Math.min(open,2),3+Math.min(open,3),15);
+ const kx=x+(open>2?1:0),ky=y-27+Math.min(open,4);r(kx-1,ky,2,1,4);r(kx-1+(open>3?1:0),ky+1,1,7-Math.min(open,3),4);
+ r(x-7,y-26,2,10,8);r(x+5,y-26,2,10,8);r(x-7,y-16,2,2,12);r(x+5,y-16,2,2,12);
+ const hx=f>0?x+5:x-9;r(hx,y-19,4,7,1);r(hx+1,y-18,2,5,9);
+ if(S.inv.includes('cracha')){r(x-4,y-24,3,4,14);r(x-4,y-24,3,1,4);}
+ const hy=y-35+lean;r(x-3,hy,6,7,12);r(x-3,hy-2,6,2,0);r(f>0?x-3:x+2,hy,1,3,0);
+ r(f>0?x+1:x-2,hy+2,1,1,0);r(f>0?x+3:x-4,hy+3,1,1,12);r(f>0?x:x-3,hy+5,3,1,0);r(x-1,hy+7,2,1,12);
+}
+function drawValdir(x,y,fr,walking){
+ const lg=walking?[[-5,1],[-7,3],[-4,0]][fr]:[-5,1];
+ r(x+lg[0],y-17,4,15,0);r(x+lg[1],y-17,4,15,0);r(x+lg[0]-1,y-2,5,2,0);r(x+lg[1],y-2,5,2,0);
+ r(x-7,y-31,14,14,1);r(x-7,y-18,14,2,0);r(x+5,y-22,2,4,8);r(x-6,y-29,1,6,9);
+ if(walking){r(x-9,y-30,2,11,1);r(x+7,y-30,2,11,1);r(x-9,y-19,2,2,6);r(x+7,y-19,2,2,6);}
+ else{r(x-7,y-27,14,4,1);r(x-6,y-27,12,1,9);r(x-6,y-26,2,2,6);r(x+4,y-26,2,2,6);}
+ r(x-4,y-39,8,8,6);r(x-5,y-42,10,3,0);r(walking?x-7:x+3,y-40,4,1,0);r(x-2,y-36,1,1,15);r(x+1,y-36,1,1,15);r(x-2,y-33,4,1,0);
+}
+function drawExpedito(t){const x=151,s=104,sw=S.f.swapped;
+ r(x-5,s-15,10,13,7);r(x-5,s-15,1,13,8);r(x-1,s-15,2,3,15);r(x-4,s-2,3,10,7);r(x+1,s-2,3,10,7);r(x-5,s+8,4,2,0);r(x+1,s+8,4,2,0);
+ r(x-7,s-13,2,9,7);r(x+5,s-13,2,9,7);r(x+6,s-11,1,21,6);r(x+5,s-12,3,1,6);
+ r(x-2,s-6,4,3,sw?15:14);r(x-3,s-5,1,2,12);r(x+2,s-5,1,2,12);
+ r(x-3,s-21,6,7,12);r(x-3,s-22,6,2,15);r(x-4,s-20,1,3,15);r(x+3,s-20,1,3,15);r(x-2,s-17,2,1,8);r(x+1,s-17,2,1,8);r(x-1,s-15,2,1,7);
+ for(let i=0;i<3;i++){const ph=((t*0.5+i/3)%1),zx=x+5+ph*10,zy=s-24-ph*14;if(ph>0.85)continue;r(zx,zy,3,1,15);r(zx+1,zy+1,1,1,15);r(zx,zy+2,3,1,15);}
+ for(let i=0;i<6;i++)r(x-4+i*2,s-15+(i%2),1,1,8);
+}
+function drawMarlene(t){const x=258,up=S.f.lookUp,typing=!up&&Math.floor(t*6)%2;
+ r(x-8,58,16,18,5);r(x-8,58,16,1,13);r(x-1,58,2,3,6);
+ r(x+5,typing?64:65,8,2,5);r(x+12,typing?65:66,2,2,6);r(x-8,66,12,2,5);r(x+3,66,2,2,6);
+ const hy=up?45:47;r(x-4,hy,8,9,6);r(x-5,hy-3,10,4,4);r(x-2,hy-6,4,3,4);r(x-5,hy,1,5,4);r(x+4,hy,1,5,4);
+ if(up){r(x-3,hy+3,2,1,15);r(x+1,hy+3,2,1,15);r(x-2,hy+3,1,1,0);r(x+2,hy+3,1,1,0);r(x-4,hy+2,8,1,0);r(x-2,hy+6,4,1,0);}
+ else{r(x-3,hy+5,7,1,0);r(x-3,hy+6,2,1,15);r(x+1,hy+6,2,1,15);r(x-1,hy+8,3,1,4);}
+ for(let i=0;i<3;i++)r(269,55+i*2,2+((Math.floor(t*3)+i)%3)*2,1,10);
+}
+function drawArlindoSet(t){const x=142,y=118,px=x+14;
+ r(px,66,1,52,7);
+ for(let j=0;j<10;j++){const hw=Math.round(6+j*2.2);for(let i=-hw;i<=hw;i++)r(px+i,64+j,1,1,(Math.floor((i+40)/5)&1)?4:15);}
+ r(px-28,74,57,1,8);
+ r(x-7,y-24,14,12,14);r(x-7,y-24,1,12,6);r(x+2,y-24,4,5,15);r(x-1,y-24,2,1,4);r(x-1+(Math.floor(t)%7===0?1:0),y-23,1,6,4);
+ r(x-9,y-23,2,7,14);r(x+7,y-23,2,7,14);r(x-9,y-16,2,2,6);r(x+7,y-16,2,2,6);
+ r(x-4,y-33,8,9,6);r(x-4,y-30,1,3,7);r(x+3,y-30,1,3,7);r(x-4,y-30,8,2,0);r(x-2,y-30,1,1,8);r(x+2,y-30,1,1,8);r(x-2,y-27,4,1,0);r(x+4,y-33,1,4,1);
+ r(x-16,y-12,32,2,7);r(x-16,y-10,32,1,8);r(x-14,y-10,1,12,8);r(x+13,y-10,1,12,8);
+ r(x-12,y-14,8,2,15);r(x-11,y-15,6,1,15);r(x+3,y-15,3,3,4);r(x+4,y-16,1,1,0);
+ r(x-14,y-8,28,8,6);r(x-14,y-8,28,1,14);txtD('ARLINDO',x-13,y-6,15);
+}
+function drawTiao(t){const x=186,y=118;
+ r(x-3,y-14,2,12,7);r(x+1,y-14,2,12,7);r(x-4,y-2,3,2,0);r(x+1,y-2,3,2,0);
+ r(x-4,y-26,8,12,15);r(x-4,y-26,2,12,6);r(x+2,y-26,2,12,6);r(x-6,y-25,2,9,15);r(x+4,y-25,2,9,15);r(x-6,y-16,2,2,12);r(x+4,y-16,2,2,12);
+ r(x-3,y-33,6,7,12);r(x-5,y-35,10,2,15);r(x-3,y-38,6,3,15);r(x-3,y-36,6,1,0);r(x-1,y-28,4,1,15);r(x+1,y-31,1,1,0);
+ if(Math.sin(t*0.8)>0.985)for(let j=y-38;j<y;j+=2)r(x-6,j,13,1,11);
+}
+function drawNonato(t){
+ for(const wx of [12,34])for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const d=i*i+j*j;if(d<=16&&d>=9)r(wx+i,124+j,1,1,0);if(d<=1)r(wx+i,124+j,1,1,7);}
+ r(12,118,22,1,8);r(14,116,1,8,8);r(10,102,30,14,15);r(10,102,30,1,8);r(10,115,30,1,8);txtD('PAMONHA',12,106,4);
+ r(20,90,1,12,8);r(16,86,8,4,7);r(15,87,1,2,8);
+ if(Math.floor(t*2)%2){r(12,85,2,1,15);r(11,88,2,1,15);}
+ for(let i=0;i<3;i++){const ph=(t*0.7+i/3)%1;r(22+i*5,100-ph*10,1,1,15);}
+ const x=47,y=124;
+ r(x-3,y-14,2,12,6);r(x+1,y-14,2,12,6);r(x-4,y-2,3,2,0);r(x+1,y-2,3,2,0);r(x-4,y-16,8,5,1);
+ r(x-5,y-27,10,12,10);r(x-2,y-24,4,3,15);r(x-7,y-26,2,8,10);r(x+5,y-26,2,8,10);r(x-7,y-18,2,2,6);r(x+5,y-18,2,2,6);
+ r(x-3,y-34,6,7,6);r(x-4,y-36,8,2,4);r(x-7,y-35,4,1,4);r(x-2,y-31,1,1,0);r(x-2,y-29,3,1,0);
+}
+function drawBene(t){const blink=Math.floor(t*10)%40===0;
+ r(262,80,16,10,9);r(263,80,14,1,11);r(265,70,10,10,12);r(265,70,10,2,12);r(265,72,1,4,7);r(274,72,1,4,7);
+ r(266,74,3,2,blink?12:11);r(271,74,3,2,blink?12:11);r(266,74,8,1,0);r(268,78,4,1,4);
+ r(256,84,10,5,15);r(257,85,8,1,8);
+}
+function drawOrelhaoRing(t){if(Math.sin(t*0.45)>0.94){const k=Math.floor(t*12)%2;r(296,60+k,3,1,4);r(320-3,60+k,3,1,4);r(298,57,1,2,4);r(318,57,1,2,4);}}
+
+// ================= LAÇO PRINCIPAL =================
+let last=performance.now();
+const BG={},FG={};
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now/1000;
+ if(walk){const dx=walk.x-S.x,dy=walk.y-S.y,d=Math.hypot(dx,dy);
+  if(d<1.2){S.x=walk.x;S.y=walk.y;const w=walk;walk=null;w.res(true);}
+  else{const sp=50*dt;S.x+=dx/d*Math.min(sp,d);S.y+=dy/d*Math.min(sp*0.7,d);if(Math.abs(dx)>0.5)S.face=dx>0?1:-1;walkT+=dt;}}
+ const fr=walk?[1,0,2,0][Math.floor(walkT*7)%4]:0;
+ if(valdir.walking){valdir.x-=40*dt;valdir.frame=[1,0,2,0][Math.floor(t*7)%4];if(valdir.x<-20){valdir.walking=false;if(valdir.done){const d=valdir.done;valdir.done=null;d();}}}
+ if(fade!==fadeTarget){fade+=Math.sign(fadeTarget-fade)*dt*4;if(Math.abs(fade-fadeTarget)<0.05){fade=fadeTarget;if(fadeRes){const f=fadeRes;fadeRes=null;f();}}}
+ flashPac=Math.max(0,flashPac-dt);shake=Math.max(0,shake-dt);flashT=Math.max(0,flashT-dt);
+ b.drawImage(BG[S.room],0,0);
+ const actors=[{y:S.y,d:()=>drawJose(Math.round(S.x),Math.round(S.y),S.face,fr)}];
+ if(S.room==='recepcao'){
+  const gl=(Math.sin(t*0.7)>0.93)||(Math.sin(t*2.3+1)>0.985);r(188,46,10,10,gl?10:1);if(!gl)r(189,47,2,8,9);
+  const cx=193,cy=25;for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const dd=i*i+j*j;if(dd<=36)r(cx+i,cy+j,1,1,dd>25?0:15);}
+  const mm=S.min%60,hh=(S.min/60)%12;
+  for(let k=1;k<=4;k++)r(cx+Math.round(Math.sin(mm/60*6.283)*k),cy-Math.round(Math.cos(mm/60*6.283)*k),1,1,0);
+  for(let k=1;k<=3;k++)r(cx+Math.round(Math.sin(hh/12*6.283)*k),cy-Math.round(Math.cos(hh/12*6.283)*k),1,1,4);
+  const code=S.f.done?'----':S.f.called?'P003':'N012';const blink=S.f.called&&!S.f.done&&Math.floor(t*2)%2;if(!blink)[...code].forEach((ch,i)=>seg(ch,248+i*9,15,12));
+  drawMarlene(t);b.drawImage(FG.recepcao,0,0);drawExpedito(t);
+  if(!S.f.valdirAway||valdir.walking)actors.push({y:valdir.y,d:()=>drawValdir(Math.round(valdir.x),valdir.y,valdir.frame,valdir.walking)});
+ }else{
+  if(Math.sin(t*1.3)>0.9)r(139,21,12,10,10);
+  drawBene(t);drawOrelhaoRing(t);
+  actors.push({y:118,d:()=>drawArlindoSet(t)},{y:117,d:()=>drawTiao(t)},{y:125,d:()=>drawNonato(t)});
+ }
+ actors.sort((a,c)=>a.y-c.y).forEach(a=>a.d());
+ if(S.room==='calcada')b.drawImage(FG.calcada,0,0);
+ if(shake>0&&Math.random()<0.35)for(let y=10;y<150;y+=2)r(0,y,W,1,0);
+ if(flashT>0)r(0,10,W,140,15);
+ if(fade>0){const lv=Math.min(4,Math.floor(fade*5));if(lv>=4)r(0,10,W,140,0);else if(lv>0)for(let y=10;y<150;y++)for(let x=0;x<W;x++){if(((x&1)+((y&1)<<1))<lv)r(x,y,1,1,0);}}
+ r(0,0,W,10,15);r(0,9,W,1,0);drawUI(t);
+ if(mouse&&mouse.type==='mouse'&&!busy){const cx2=Math.round(mouse.x),cy2=Math.round(mouse.y);
+  if(cy2<150&&cy2>=10){const id=!hover?'walk':S.verb==='item'?S.sel:S.verb;if(id)icon(b,id,cx2-6,cy2-6,1);}
+  else{r(cx2,cy2,1,7,15);r(cx2+1,cy2+1,1,5,15);r(cx2+2,cy2+2,1,3,15);r(cx2+3,cy2+3,1,1,15);}}
+ ctx.imageSmoothingEnabled=false;const sx=shake>0?(Math.random()*8-4):0;ctx.fillStyle='#000';ctx.fillRect(0,0,1280,720);ctx.drawImage(buf,sx,0,1280,720);
+ ctx.font='40px VT, monospace';ctx.textBaseline='top';ctx.fillStyle='#000';
+ let left='NADA CONSTA';
+ if(mouse&&mouse.type==='mouse'&&!busy&&mouse.y>=10&&mouse.y<150)left=!hover?'Andar':(S.verb==='item'?'Usar '+ITEMS[S.sel].n.toLowerCase()+' com':VNAME[S.verb])+' '+(hover.id==='jose'?'você mesmo':hover.n);
+ ctx.fillText(left,10,0);
+ const mid='Arquivados: '+S.arq+' de '+TOTAL_ARQ;ctx.fillText(mid,780-ctx.measureText(mid).width/2,0);
+ ctx.fillText(hhmm(),1270-ctx.measureText(hhmm()).width,0);
+ ctx.fillText('PACIÊNCIA',912,612);
+ requestAnimationFrame(frame);}
+
+// ================= ENTRADA =================
+function toBuf(e){const rc=cv.getBoundingClientRect();return{x:(e.clientX-rc.left)/rc.width*W,y:(e.clientY-rc.top)/rc.height*H,type:e.pointerType};}
+let press=null;
+function cycleVerb(){const order=['look','take','talk'];if(S.sel)order.push('item');const i=order.indexOf(S.verb);S.verb=order[(i+1)%order.length];}
+cv.addEventListener('contextmenu',e=>{e.preventDefault();if(!busy)cycleVerb();});
+cv.addEventListener('pointermove',e=>{mouse=toBuf(e);hover=mouse.y>=10&&mouse.y<150?hitTest(mouse.x,mouse.y):null;if(press&&Math.hypot(e.clientX-press.cx,e.clientY-press.cy)>12){clearTimeout(press.tm);press=null;}});
+cv.addEventListener('pointerleave',()=>{mouse=null;hover=null;});
+cv.addEventListener('pointerdown',e=>{startMusic();if(e.button===2)return;mouse=toBuf(e);const p=mouse;
+ press={cx:e.clientX,cy:e.clientY,long:false,p};
+ if(e.pointerType!=='mouse'&&p.y>=10&&p.y<150)press.tm=setTimeout(()=>{if(press){press.long=true;if(!busy){cycleVerb();sfx('pac');}}},450);});
+cv.addEventListener('pointerup',e=>{if(!press)return;clearTimeout(press.tm);const pr=press;press=null;if(pr.long||e.button===2)return;clickAt(pr.p);});
+function clickAt(p){
+ if(p.y>=150){const i=Math.floor((p.x-4)/30);const s=SLOTS[i];if(!s||(p.x-4)%30>28)return;
+  if(busy)return;
+  if(s==='inv')return openInv();if(s==='menu')return openMenu();if(s==='item'){if(S.sel)S.verb='item';else openInv();return;}S.verb=s;return;}
+ if(p.y<10||busy)return;
+ perform(hitTest(p.x,p.y),S.verb,p.x,p.y);}
+document.addEventListener('keydown',e=>{if(advance&&(e.key===' '||e.key==='Enter'||e.key==='Escape')){e.preventDefault();advance();}
+ const k={'1':'look','2':'take','3':'talk'}[e.key];if(k&&!busy)S.verb=k;if(e.key==='i'&&!busy)openInv();});
+
+// ---------- inventário ----------
+let invSel=null;
+function iconURL(id){const c=document.createElement('canvas');c.width=48;c.height=48;icon(c.getContext('2d'),id,0,0,4);return c.toDataURL();}
+function openInv(){if(busy)return;busy=true;invSel=S.sel&&S.inv.includes(S.sel)?S.sel:S.inv[0];renderInv();$('inv').classList.remove('hide');}
+function renderInv(){const el=$('items');el.innerHTML='';S.inv.forEach(id=>{const d=document.createElement('div');d.className=id===invSel?'on':'';
+ d.innerHTML='<img src="'+iconURL(id)+'" alt="">'+ITEMS[id].n;d.onclick=()=>{invSel=id;renderInv();};el.appendChild(d);});
+ $('idesc').textContent=invSel?ITEMS[invSel].d:'';}
+$('iuse').onclick=()=>{if(invSel){S.sel=invSel;S.verb='item';}$('inv').classList.add('hide');busy=false;};
+$('iclose').onclick=()=>{$('inv').classList.add('hide');busy=false;};
+// ---------- menu ----------
+function openMenu(){if(busy)return;busy=true;$('menu').classList.remove('hide');updMenu();}
+function updMenu(){$('msnd').textContent='Som: '+(soundOn?'ligado':'desligado');$('mmus').textContent='Música: '+(pcMode?'PC Speaker (1984)':'AdLib (1989)');}
+$('msnd').onclick=()=>{soundOn=!soundOn;if(master)master.gain.value=soundOn?0.7:0;if(soundOn&&ac)nextT=ac.currentTime+0.1;updMenu();};
+$('mmus').onclick=()=>{pcMode=!pcMode;updMenu();sfx('plim');};
+$('mrst').onclick=()=>{const k={arq:S.arq,arqSeen:S.arqSeen};S=START();S.arq=k.arq;S.arqSeen=k.arqSeen;syncDerived();save();$('menu').classList.add('hide');busy=false;intro();};
+$('mclose').onclick=()=>{$('menu').classList.add('hide');busy=false;};
+
+// ---------- salvar ----------
+const KEY='nadaconsta_prototipo2';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
+
+// ---------- abertura e final ----------
+async function intro(){busy=true;try{await say([N('Segunda-feira, 8h02. Departamento de Trânsito, unidade Centro.'),
+ N('Você é José K. Cândido, contador, portador de uma pasta plástica com todos os documentos que um ser humano pode possuir.'),
+ N('Sua carteira de motorista vence hoje. Você chegou cedo. Você trouxe xerox. Você é, em suma, um otimista.'),
+ N('COMO JOGAR: toque no chão para andar. Para agir, escolha na barra de baixo o olho (olhar), a mão (pegar/usar), o balão (falar) ou um item da pasta, e toque no que quiser.')]);}catch(e){}busy=false;}
+function showEnd(){const el=$('end');el.innerHTML='<h1>CONTINUA...</h1><p>Fim do Protótipo nº 2.</p><p>José sobe a escada de incêndio rumo à sobreloja. Lá em cima o esperam a xerox, o fotógrafo 3x4 e um cartório que exige a presença do espírito. Mais adiante: um reino dos mortos, um setor mediúnico, servidores que batem ponto depois de mortos e um técnico de informática que não é deste mundo.</p>'+
+ '<p class="cnt">Processos arquivados encontrados: '+S.arq+' de '+TOTAL_ARQ+' (este protótipo tem '+PROTO_ARQ+').</p><div><button class="btn" id="eagain">Jogar de novo</button></div>';
+ el.classList.remove('hide');$('eagain').onclick=()=>{const k={arq:S.arq,arqSeen:S.arqSeen};S=START();S.arq=k.arq;S.arqSeen=k.arqSeen;syncDerived();save();el.classList.add('hide');intro();};}
+$('tnew').onclick=()=>{startMusic();const old=load();S=START();if(old){S.arq=old.arq||0;S.arqSeen=old.arqSeen||[];}syncDerived();save();$('title').classList.add('hide');intro();};
+$('tcont').onclick=()=>{startMusic();const old=load();if(old){S=Object.assign(START(),old);S.f=Object.assign(START().f,old.f||{});}syncDerived();$('title').classList.add('hide');if(S.f.ended)showEnd();};
+(()=>{const old=load();if(old)$('tcont').classList.remove('hide');})();
+
+// ---------- layout ----------
+function fit(){const vw=window.innerWidth,vh=window.innerHeight;let w=vw,h=vw*9/16;if(h>vh){h=vh;w=vh*16/9;}
+ const wr=$('wrap');wr.style.width=w+'px';wr.style.height=h+'px';wr.style.setProperty('--u',(w/320)+'px');}
+window.addEventListener('resize',fit);fit();
+BG.recepcao=bake(buildRecepcao);BG.calcada=bake(buildCalcada);FG.recepcao=fgRecep();FG.calcada=fgCalc();
+document.fonts.load('40px VT').finally(()=>requestAnimationFrame(frame));
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
+window.__G={get S(){return S},get idle(){return !walk&&!busy&&!valdir.walking&&fade===0},HS,BY,perform,clickAt};
+</script>
+</body>
+</html>

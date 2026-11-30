@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Nada Consta">
-<title>Nada Consta — Protótipo 3: até a Sobreloja</title>
+<title>Nada Consta — Protótipo 4: até o 1º andar</title>
 <style>
 @font-face{font-family:"VT";src:url(data:font/woff2;base64,__FONT__) format("woff2");font-display:block}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -90,11 +90,12 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
    <button class="btn" data-cap="recepcao">1. A Recepção (início do jogo)</button>
    <button class="btn" data-cap="calcada">2. A Calçada (depois do "Consta óbito")</button>
    <button class="btn" data-cap="sobreloja">3. A Sobreloja (com o crachá de visitante)</button>
+   <button class="btn" data-cap="andar1">4. O 1º andar: Habilitação (com a declaração de vida)</button>
    <button class="btn" data-cap="x" style="margin-top:calc(var(--u)*6)">Voltar</button>
   </div>
   <div id="title" class="full">
    <h1>NADA CONSTA</h1>
-   <div class="sub">uma aventura burocrática · Protótipo nº 3: Térreo, Calçada e Sobreloja</div>
+   <div class="sub">uma aventura burocrática · Protótipo nº 4: do Térreo ao 1º andar</div>
    <button class="btn" id="tnew">Abrir novo processo</button>
    <button class="btn hide" id="tcont">Continuar processo</button>
    <button class="btn" id="tcap">Escolher capítulo</button>
@@ -239,6 +240,55 @@ const fgSob=()=>layer(f=>{
  for(let x=212;x<238;x+=5)f(x,40,1,30,8);f(210,40,28,1,8);
  f(186,50,18,12,15);f(187,52,16,1,0);f(187,55,12,1,8);f(187,58,14,1,8);f(186,80,20,1,4);f(242,80,16,1,4);f(212,90,24,1,4);
 });
+function teto(lights){RB(0,10,W,8,7);for(let x=0;x<W;x+=20)RB(x,10,1,8,8);RB(0,17,W,1,8);for(const lx of lights){RB(lx,11,36,3,15);RB(lx-1,14,38,1,11);}}
+function portaCF(x,c){RB(x,38,24,54,8);RB(x+2,40,20,52,c);RB(x+4,66,16,2,7);}
+function buildAndar1(){
+ RB(0,0,W,H,0);teto([30,130,230]);
+ DB(0,18,W,56,11,7);RB(0,73,W,1,3);RB(0,74,W,18,3);RB(0,74,W,1,11);RB(0,91,W,2,0);
+ for(let y=93;y<150;y++)for(let x=0;x<W;x++){let c=((Math.floor(x/14)+Math.floor((y-93)/9))&1)?6:(((x+y)&3)===0?4:6);if((y-93)%9===0)c=8;P(x,y,c);}
+ portaCF(2,6);RB(3,32,22,5,4);for(let i=0;i<8;i++)RB(5+i*2,34,1,1,15);
+ RB(36,20,68,9,0);txtB('PROTOCOLO',52,22,14);
+ RB(40,36,60,38,8);for(const k of [0,4]){RB(43+k*11,40,9,32,0);for(let j=0;j<10;j++)RB(44+k*11,41+j*3,7,2,(j+k)%3?7:15);}
+ RB(110,92,40,4,6);RB(110,98,40,3,6);RB(110,92,40,1,14);RB(112,101,2,12,8);RB(146,101,2,12,8);
+ RB(154,100,8,12,8);RB(153,99,10,2,7);RB(156,97,4,3,15);RB(157,98,1,1,7);
+ RB(114,34,26,24,15);RB(114,34,26,6,1);txtB('APTO',119,35,15);RB(124,43,6,5,14);RB(126,48,2,7,8);RB(122,50,10,1,8);RB(130,46,3,5,15);RB(130,46,3,1,8);
+ for(const [x,t] of [[166,'MEDICO'],[206,'PSICO']]){RB(x,38,26,54,8);RB(x+2,40,22,52,6);DB(x+5,44,16,16,15,7);RB(x+20,66,3,2,14);RB(x+1,31,24,6,0);txtB(t,x+(t.length===6?2:4),32,15);}
+ RB(244,28,36,44,8);RB(246,30,32,40,11);RB(250,46,12,24,7);for(let y=48;y<68;y+=4)RB(252,y,8,2,1);RB(266,40,12,30,8);RB(262,30,1,40,8);RB(242,72,40,3,7);
+ portaCF(290,6);RB(291,31,24,6,4);txtB('JARI',295,32,15);RB(308,64,3,3,14);
+}
+function buildConsultorio(){
+ RB(0,0,W,H,0);teto([60,200]);
+ for(let y=18;y<92;y++)for(let x=0;x<W;x++)P(x,y,(x%10===0||(y-18)%8===0)?7:15);RB(0,91,W,2,8);
+ for(let y=93;y<150;y++)for(let x=0;x<W;x++)P(x,y,((x>>3)+((y-93)>>2))&1?7:8);
+ portaCF(2,15);RB(18,66,3,2,8);
+ RB(34,26,22,44,8);RB(35,27,20,42,15);RB(41,29,2,8,0);RB(41,29,7,2,0);RB(41,32,6,2,0);RB(41,35,7,2,0);
+ for(let k=0;k<2;k++)RB(38+k*8,40,5,5,0);for(let k=0;k<3;k++)RB(37+k*6,48,3,4,0);for(let k=0;k<5;k++)RB(37+k*4,55,2,3,0);for(let k=0;k<8;k++)RB(37+k*2,61,1,2,0);RB(37,66,16,1,8);
+ RB(62,84,48,6,15);RB(62,84,48,1,7);RB(62,90,48,2,8);RB(64,92,2,16,8);RB(106,92,2,16,8);RB(62,80,10,4,10);RB(72,82,38,2,10);
+ RB(130,30,1,72,8);RB(124,102,14,2,8);RB(126,28,9,2,8);
+ RB(150,40,30,50,7);RB(151,41,28,48,15);DB(152,42,26,20,15,11);RB(155,48,3,6,4);RB(160,50,3,4,2);RB(166,47,3,7,6);RB(171,49,4,5,9);RB(152,64,26,1,7);RB(152,70,26,18,7);RB(164,74,3,2,8);
+ RB(210,30,26,16,6);RB(212,32,22,12,15);RB(215,35,16,1,0);RB(215,38,12,1,8);RB(225,41,4,3,4);
+}
+function buildPsico(){
+ RB(0,0,W,H,0);teto([120]);
+ DB(0,18,W,74,13,7);RB(0,73,W,1,5);RB(0,91,W,2,5);
+ for(let y=93;y<150;y++)for(let x=0;x<W;x++){let c=((x+y)&1)?1:8;if(((x*5+y*11)%61)===0)c=9;P(x,y,c);}
+ portaCF(2,6);
+ RB(36,86,64,10,4);RB(36,76,14,12,4);RB(38,87,60,2,12);RB(37,78,12,2,12);RB(38,96,2,4,0);RB(96,96,2,4,0);
+ RB(118,68,1,42,6);RB(138,68,1,42,6);RB(128,64,1,46,6);RB(110,38,38,32,8);RB(111,39,36,30,15);RB(110,70,38,2,6);
+ RB(162,88,10,8,6);RB(163,88,8,1,12);ellB(167,78,7,10,(i,j)=>((i+j*2)&3)?10:2);
+ RB(180,30,26,18,6);RB(182,32,22,14,15);RB(185,35,16,1,0);RB(185,38,12,1,8);RB(185,41,14,1,8);RB(196,42,4,3,5);
+ RB(260,30,40,30,8);RB(262,32,36,26,11);RB(279,32,1,26,8);RB(262,44,36,1,8);RB(258,60,44,3,7);
+}
+const fgAndar1=()=>layer(f=>{
+ for(let y=36;y<74;y++)for(let x=40;x<100;x++)if((x+y*2)%7===0)f(x,y,1,1,11);
+ f(38,34,64,2,8);f(38,36,2,38,8);f(100,36,2,38,8);f(38,74,64,4,7);f(38,74,64,1,15);
+ f(88,56,10,18,15);for(let k=0;k<6;k++)f(88,58+k*3,10,1,7);f(87,55,12,1,6);f(48,71,4,3,14);f(49,70,2,1,8);});
+const fgCons=()=>layer(f=>{
+ f(196,84,70,4,6);f(196,84,70,1,14);f(196,88,70,22,6);f(198,96,30,1,0);f(232,96,32,1,0);f(212,100,4,2,7);f(246,100,4,2,7);
+ f(205,79,4,5,4);f(206,77,2,2,0);f(214,80,12,4,15);f(215,81,10,1,8);f(232,80,8,4,8);f(234,78,4,2,1);f(244,78,10,6,14);f(244,80,10,1,4);});
+const fgPsi=()=>layer(f=>{
+ f(200,84,76,4,6);f(200,84,76,1,14);f(200,88,76,22,6);f(204,96,68,1,0);f(208,78,14,6,15);f(209,80,12,1,8);f(209,82,9,1,8);
+ f(258,70,2,14,8);f(254,66,10,4,14);f(255,70,8,1,6);f(228,80,10,4,1);f(229,80,8,1,9);});
 function bake(fn){IDX=new Uint8Array(W*H);fn();const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),im=g.createImageData(W,H);
  for(let i=0;i<W*H;i++){const q=RGB[IDX[i]];im.data[i*4]=q[0];im.data[i*4+1]=q[1];im.data[i*4+2]=q[2];im.data[i*4+3]=255;}g.putImageData(im,0,0);return c;}
 function layer(draw){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');draw((x,y,w,h,k)=>{g.fillStyle=PAL[k];g.fillRect(x,y,w,h);});return c;}
@@ -256,7 +306,7 @@ const fgCalc=()=>layer(f0=>{const f=(x,y,w,h,k)=>f0(x+30,y,w,h,k);
  f(245,121,18,8,11);f(266,121,17,8,11);f(263,121,3,8,6);f(246,122,4,2,15);f(230,131,74,1,12);
  f(226,135,6,2,7);f(300,135,6,2,7);f(302,131,3,2,14);f(227,131,2,2,4);f(268,122,4,4,15);f(269,123,2,1,4);
  for(const wx of [242,290])for(let j=-5;j<=5;j++)for(let i=-5;i<=5;i++){const d=i*i+j*j;if(d<=25)f(wx+i,140+j,1,1,d<=4?7:0);}});
-const ROOMS={recepcao:{yMin:116,yMax:148},calcada:{yMin:112,yMax:134},sobreloja:{yMin:116,yMax:148}};
+const ROOMS={recepcao:{yMin:116,yMax:148},calcada:{yMin:112,yMax:134},sobreloja:{yMin:116,yMax:148},andar1:{yMin:116,yMax:148},consultorio:{yMin:116,yMax:148},psico:{yMin:116,yMax:148}};
 
 // ---------- sete segmentos ----------
 const SEG={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abcdfg','N':'efabc','P':'abfge','-':'g'};
@@ -289,13 +339,17 @@ function icon(g,id,ox,oy,s){const f=(x,y,w,h,c)=>{g.fillStyle=PAL[c];g.fillRect(
  case 'fotoVazia':f(2,1,8,10,15);f(3,2,6,7,1);f(4,6,4,1,6);f(4,7,1,2,6);f(7,7,1,2,6);break;
  case 'foto3x4':f(2,1,8,10,15);f(3,2,6,7,1);f(5,3,2,3,12);f(5,3,2,1,0);f(4,6,4,3,8);f(4,5,1,1,0);f(7,5,1,1,0);break;
  case 'declaracao':f(2,1,8,10,15);f(2,1,8,1,8);f(9,1,1,10,8);f(3,3,6,1,0);f(3,5,5,1,8);f(3,8,3,3,4);f(6,8,3,3,1);break;
+ case 'cola':f(3,3,7,6,15);f(2,5,9,3,15);f(4,4,2,1,7);f(6,6,3,1,7);f(4,7,2,1,8);f(8,4,1,2,7);break;
+ case 'laudoMed':f(2,1,8,10,15);f(2,1,8,1,8);f(9,1,1,10,8);f(5,3,2,5,4);f(4,4,4,2,4);f(3,9,5,1,8);break;
+ case 'laudoPsi':f(2,1,8,10,15);f(2,1,8,1,8);f(9,1,1,10,8);f(4,3,1,3,0);f(7,3,1,3,0);f(5,4,2,3,0);f(3,9,5,1,8);break;
+ case 'guia':f(4,0,8,9,13);f(2,1,8,9,14);f(0,2,8,9,15);f(0,2,8,1,8);f(1,4,6,1,0);f(1,6,5,1,8);f(4,8,3,2,4);break;
  case 'cracha':f(5,0,2,3,8);f(2,2,8,10,14);f(3,3,6,1,4);f(4,5,4,4,15);f(3,10,6,1,0);break;
  }}
 
 // ================= ESTADO =================
 const START=()=>({room:'recepcao',x:100,y:138,face:1,inv:['pasta','nota100'],sel:null,verb:'look',pac:5,arq:0,arqSeen:[],min:482,
  f:{senhaN:false,copo:false,valdirAway:false,swapped:false,called:false,lookUp:false,done:false,waits:0,valdirWarn:0,
-    visitCalc:false,arlQuest:false,jornal:false,foto:false,reqDone:false,cracha:false,orelhao:0,subiu:false,visitSob:false,copia:false,xeroxTouched:false,feitosaQuest:false,autCopia:false,fotoOK:false,declaracao:false,catracaSeen:false,catracaOk:false,ended:false}});
+    visitCalc:false,arlQuest:false,jornal:false,foto:false,reqDone:false,cracha:false,orelhao:0,subiu:false,visitSob:false,copia:false,xeroxTouched:false,feitosaQuest:false,autCopia:false,fotoOK:false,declaracao:false,catracaSeen:false,catracaOk:false,ended:false,osmarQuest:false,tabela:false,laudoMed:false,laudoPsi:false,laudoMedOK:false,laudoPsiOK:false,rorsch:0,cola:false,guia:false}});
 let S=START();
 const ITEMS={
  pasta:{n:'Pasta de documentos',d:'Sua pasta plástica com elástico. Dentro: RG, CPF, a carteira de motorista que vence hoje, comprovante de residência, certidão de nascimento, três fotos 3x4 e a xerox autenticada de tudo isso. Você está preparado para tudo, exceto para o que vem aí.'},
@@ -314,6 +368,10 @@ const ITEMS={
  fotoVazia:{n:'Seis fotos de um banquinho',d:'Seis fotos 3x4 idênticas de um banquinho de madeira sobre fundo azul. O banquinho está ótimo. Você não está.'},
  foto3x4:{n:'Retrato 3x4 pintado',d:'Seu retrato pintado à mão por Beto, em nanquim e guache, por cima da foto do banquinho. O bigode tem uma curva daliniana que o seu nunca teve.'},
  declaracao:{n:'Declaração de vida',d:'"Declaro, para os devidos fins, que estou vivo." De próprio punho, com firma reconhecida por semelhança pelo Dr. Feitosa. Válida por trinta dias, ou até prova em contrário.'},
+ cola:{n:'Bolinha de papel',d:'Papel amassado, em letra de servidor antigo: "COLA DO PSICOTÉCNICO (1987). EM TODA MANCHA, VEJA PAPEL, CARIMBO OU FILA. NUNCA VEJA BICHO, MÃE OU MORTE." Assinado: "O."'},
+ laudoMed:{n:'Laudo médico',d:'APTO. Acuidade visual: excelente para tabelas. Pressão arterial: 0 por 0 ("calmíssimo"). Pulso: ausente, porém regular. Assinado: Dr. Rubens.'},
+ laudoPsi:{n:'Laudo psicológico',d:'APTO, com uma ressalva: "excesso de normalidade". Assinado: Dra. Ivete, com uma ponta de inveja.'},
+ guia:{n:'Guia de encaminhamento',d:'Guia em três vias (branca, amarela e rosa) encaminhando o processo à JARI, 2º andar. Motivo: "constam 1.987 multas do veículo Chevette marrom em nome do falecido".'},
  cracha:{n:'Crachá de visitante',d:'Crachá plastificado. VISITANTE. Nome: José K. Cândido. Categoria: FALECIDO. Validade: até as 17h.'}};
 const ARQ={
  furto:'Tentativa de subtração de senha preferencial de idoso, em flagrante, diante da segurança terceirizada. O requerente foi encaminhado à calçada, onde os despachantes o receberam como a um filho pródigo.',
@@ -329,6 +387,10 @@ const ARQ={
  firma:'Falsidade ideológica: assinatura do requerente divergente da do próprio requerente. O cartório lavrou a ocorrência em três vias, todas com firma reconhecida, menos a do requerente.',
  catraca:'Evasão de catraca. O requerente saltou o equipamento com a agilidade de quem perdeu três ônibus seguidos e foi recolhido na escada pela brigada de incêndio, de plantão desde 1987.',
  elevador:'Tentativa de abertura forçada de elevador em manutenção, com risco ao ascensorista ali lotado desde 1987, que registrou em ata preferir não ser resgatado sem ordem de serviço.',
+ osmar:'Agressão a servidor em pleno exercício. O requerente sacudiu o Seu Osmar para apressá-lo, e o braço do servidor ficou em sua mão. O incidente foi protocolado e será apreciado em trinta a noventa dias úteis. O braço também.',
+ carimbo:'Falsificação de laudo médico: o requerente declarou-se apto com o carimbo do próprio perito. A perícia constatou que, de fato, ele estava apto, o que só agravou a situação.',
+ mancha:'Laudo psicológico: INAPTO. Motivo: hostilidade a manchas de tinta. O requerente foi encaminhado a tratamento, com previsão de vaga em 2034.',
+ cola:'Uso de cola em avaliação psicológica. A cola, aliás, estava certa. A Dra. Ivete reconheceu a letra do Seu Osmar e passou a desconfiar de toda a carreira dele.',
  faixa:'Travessia de pedestre fora da faixa (Art. 254 do Código de Trânsito). O requerente foi autuado por um agente do próprio Detran, que saiu do prédio pela primeira vez em anos só para isso.'};
 const TOTAL_ARQ=40,PROTO_ARQ=Object.keys(ARQ).length;
 
@@ -382,8 +444,8 @@ function startMusic(){initAudio();if(!ac)return;if(ac.state==='suspended')ac.res
 const $=id=>document.getElementById(id);
 const COL={J:['JOSÉ','#0000AA'],V:['VALDIR, O SEGURANÇA','#555555'],M:['DONA MARLENE','#AA00AA'],E:['SEU EXPEDITO','#AA5500'],T:['TOTEM','#000000'],
  A:['SEU ARLINDO, DESPACHANTE','#00AA00'],Pm:['SEU NONATO, DA PAMONHA','#AA0000'],Bn:['BENÉ, DA BANCA','#00AAAA'],Ti:['SEU TIÃO, LAMBE-LAMBE','#5555FF'],
- Ce:['DONA CÉLIA, DA XEROX','#AA0000'],Be:['BETO FOTO, RETRATISTA','#00AAAA'],Fe:['DR. FEITOSA, TABELIÃO','#555555'],L:['SEU LAURO (DE DENTRO DO ELEVADOR)','#AA00AA'],Ca:['CATRACA','#000000'],N:null};
-const mk=w=>t=>({w,t});const N=mk('N'),J=mk('J'),V=mk('V'),M=mk('M'),E=mk('E'),T=mk('T'),A=mk('A'),Pm=mk('Pm'),Bn=mk('Bn'),Ti=mk('Ti'),Ce=mk('Ce'),Be=mk('Be'),Fe=mk('Fe'),L=mk('L'),Ca=mk('Ca');
+ Ce:['DONA CÉLIA, DA XEROX','#AA0000'],Be:['BETO FOTO, RETRATISTA','#00AAAA'],Fe:['DR. FEITOSA, TABELIÃO','#555555'],L:['SEU LAURO (DE DENTRO DO ELEVADOR)','#AA00AA'],Ca:['CATRACA','#000000'],Os:['SEU OSMAR, DO PROTOCOLO','#00AA00'],Ru:['DR. RUBENS, MÉDICO PERITO','#0000AA'],Iv:['DRA. IVETE, PSICÓLOGA','#AA00AA'],N:null};
+const mk=w=>t=>({w,t});const N=mk('N'),J=mk('J'),V=mk('V'),M=mk('M'),E=mk('E'),T=mk('T'),A=mk('A'),Pm=mk('Pm'),Bn=mk('Bn'),Ti=mk('Ti'),Ce=mk('Ce'),Be=mk('Be'),Fe=mk('Fe'),L=mk('L'),Ca=mk('Ca'),Os=mk('Os'),Ru=mk('Ru'),Iv=mk('Iv');
 const sleep=ms=>new Promise(r2=>setTimeout(r2,ms));
 let advance=null;
 function say(lines){if(!Array.isArray(lines))lines=[lines];return new Promise(async res=>{
@@ -408,6 +470,11 @@ function fadeTo(v){return new Promise(res=>{if(fade===v)return res();fadeTarget=
 async function go(room,x,y){sfx('door');await fadeTo(1);S.room=room;S.x=x;S.y=y;walk=null;await fadeTo(0);
  if(room==='calcada'&&!S.f.visitCalc){S.f.visitCalc=true;await say([N('A calçada do Detran: território livre onde despachantes, ambulantes e um fotógrafo lambe-lambe oferecem tudo o que o prédio promete e não entrega.'),
   N('Ao fundo, o Centro do Rio acorda devagar. Do alto-falante de um carrinho, alguém anuncia pamonha.')]);}
+ const FIRST={andar1:[N('Primeiro andar: Divisão de Habilitação. O corredor cheira a álcool, papel úmido e mimeógrafo.'),
+   N('No guichê do Protocolo, atrás de torres de processos, um servidor se move com a lentidão de um continente.')],
+  consultorio:[N('O consultório do médico perito: azulejo branco, tabela de letras, uma maca e um esqueleto de plástico que parece prestar atenção.')],
+  psico:[N('A sala do psicotécnico: paredes cor de malva, um divã que ninguém sabe para que serve e um cavalete com pranchas de manchas de tinta.')]};
+ if(FIRST[room]&&!S.f['v_'+room]){S.f['v_'+room]=true;await say(FIRST[room]);}
  if(room==='sobreloja'&&!S.f.visitSob){S.f.visitSob=true;S.min+=5;await say([N('Sobreloja. Um mezanino de carpete verde que já foi novo em algum governo.'),
   N('Três serviços dividem o mesmo corredor: Xerox, Foto 3x4 e um Cartório de Notas, anexo ao Detran por um convênio de 1949.'),
   N('No fim do corredor, uma catraca guarda a escada para o primeiro andar. E um elevador parado assobia baixinho.')]);}}
@@ -450,6 +517,10 @@ const HS=[
    fotoVazia:()=>say(N('Seis banquinhos, nenhum José. Você se pergunta se o banquinho também tem CPF.')),
    foto3x4:()=>say(N('Você se olha no retrato pintado. Está mais elegante, mais triste e com um bigode que exige manutenção.')),
    declaracao:()=>say(N('"Declaro, para os devidos fins, que estou vivo." Você relê três vezes, para acreditar.')),
+   cola:()=>say(N('Você relê a cola. "Nunca veja bicho, mãe ou morte." Parece um bom conselho para a vida em geral.')),
+   laudoMed:()=>say(N('Pressão zero por zero. Você leva dois dedos ao pescoço, procura o pulso e decide não procurar mais.')),
+   laudoPsi:()=>say(N('"Excesso de normalidade." É o maior elogio que você já recebeu.')),
+   guia:()=>say(N('Mil novecentas e oitenta e sete multas. De um carro que você nunca teve. Em nome de um morto que você é.')),
    pasta:()=>say(N('Você confere a pasta pela décima vez. Está tudo lá. Isso, aqui, não quer dizer nada.'))}},
  // ---- RECEPÇÃO ----
  {id:'valdir',room:'recepcao',n:'Valdir, o segurança',rect:()=>S.f.valdirAway?null:[valdir.x-8,valdir.y-43,16,43],walk:[80,126],
@@ -646,6 +717,91 @@ const HS=[
  {id:'escadaSobe',room:'sobreloja',n:'Escada para o 1º andar',rect:()=>[296,30,24,58],walk:[282,126],
   look:()=>say(N('A escada para o primeiro andar: Habilitação, exame médico, psicotécnico. Lá no alto, aquela luz verde de novo.')),
   take:useCatraca,item:{declaracao:passCatraca}},
+ // ---- 1º ANDAR: CORREDOR ----
+ {id:'desce1',room:'andar1',n:'Porta da escada (descer)',rect:()=>[2,32,24,60],walk:[18,122],exit:['sobreloja',282,126],
+  look:()=>say(N('A escada de volta à sobreloja, ao cartório e à Dona Célia.'))},
+ {id:'osmar',room:'andar1',n:'Seu Osmar',rect:()=>[56,38,30,36],walk:[70,122],
+  look:()=>say([N('Seu Osmar, do Protocolo. Pele cor de papel reciclado, olheiras de três gerações, gravata torta desde 1987.'),N('Uma mosca dá voltas em torno da cabeça dele com a dedicação de um satélite. Ele não pisca. Talvez não precise.')]),
+  talk:talkOsmar,
+  take:async()=>{await say(N('Você estica o braço por cima do balcão e sacode o Seu Osmar pelo ombro, para apressá-lo...'));await say(N('Ouve-se um "crec". Você fica com alguma coisa na mão.'));await arquivar('osmar');},
+  item:{laudoMed:entregaLaudo,laudoPsi:entregaLaudo,cartao:pistolaoOsmar,
+   declaracao:()=>say(Os('De...cla...ra...ção... de... vi...da. Que... in...ve...ja.')),
+   cracha:()=>say(Os('Fa...le...ci...do. Bem...vin...do... ao... clu...be.')),
+   troco:()=>say(Os('Di...nhei...ro... não. Eu... não... co...mo... des...de... oi...ten...ta... e... se...te.')),
+   cola:()=>say(Os('Es...sa... le...tra... é... mi...nha. Nun...ca... me... vi.')),
+   pasta:()=>say(Os('Do...cu...men...tos... de...pois. Pri...mei...ro... os... e...xa...mes.'))}},
+ {id:'protocolo',room:'andar1',n:'Guichê do Protocolo',rect:()=>[36,20,68,58],walk:[70,122],
+  look:()=>say(N('Guichê do Protocolo. Atrás do vidro, torres de processos amarrados com barbante, algumas tão antigas que já viraram arquitetura.')),
+  talk:()=>talkOsmar(),take:()=>say(N('Os processos são do Estado. Até a poeira deles é do Estado.'))},
+ {id:'banco',room:'andar1',n:'Banco de espera',rect:()=>[108,90,44,24],walk:[128,122],
+  look:()=>say(N('Um banco de madeira com o assento côncavo de tanto ser esperado.')),
+  take:async()=>{S.min+=15;await say(N('Você se senta. Nada acontece por quinze minutos, com grande competência.'));}},
+ {id:'lixeira',room:'andar1',n:'Lixeira',rect:()=>[152,94,12,18],walk:[158,122],
+  look:()=>say(N(S.f.cola?'Copinhos de café e mais nada. Até o lixo, aqui, é escasso.':'Lixeira de metal. Dentro, entre copinhos de café, uma bolinha de papel amassado.')),
+  take:async()=>{if(S.f.cola)return say(N('Só copinhos de café. Você já pegou o que interessava.'));S.f.cola=true;addItem('cola');
+   await say([N('Você pega a bolinha de papel e a desamassa com cuidado.'),N('"COLA DO PSICOTÉCNICO (1987). EM TODA MANCHA, VEJA PAPEL, CARIMBO OU FILA. NUNCA VEJA BICHO, MÃE OU MORTE." Assinado: "O."')]);}},
+ {id:'cartaz1',room:'andar1',n:'Cartaz',rect:()=>[114,34,26,24],walk:[127,120],
+  look:()=>say(N('Cartaz: "PERFIL DO CANDIDATO APTO". Um homem de terno sorri segurando um formulário. Legenda: "calmo, obediente, previsível". Alguém acrescentou a lápis: "e sem imaginação".'))},
+ {id:'portaMed',room:'andar1',n:'Consultório médico',rect:()=>[166,30,26,62],walk:[179,120],exit:['consultorio',40,126],
+  look:()=>say(N('Porta de vidro jateado: "MÉDICO PERITO — EXAME DE APTIDÃO FÍSICA". Lá dentro, alguém mastiga biscoito.'))},
+ {id:'portaPsi',room:'andar1',n:'Sala do psicotécnico',rect:()=>[206,30,28,62],walk:[219,120],exit:['psico',40,126],
+  look:()=>say(N('Porta de vidro jateado: "AVALIAÇÃO PSICOLÓGICA". Embaixo, um adesivo: "Tudo o que você disser será interpretado".'))},
+ {id:'janela1',room:'andar1',n:'Janela',rect:()=>[244,28,36,46],walk:[262,120],
+  look:()=>say(N('Da janela do primeiro andar se vê a calçada: o guarda-sol do Arlindo, o carrinho do Nonato e o Chevette marrom em cima da faixa. Daqui de cima, você nota que o teto do Chevette está coberto de multas, como escamas.'))},
+ {id:'sobe2',room:'andar1',n:'Escada para o 2º andar',rect:()=>[290,30,26,62],walk:[300,122],
+  look:()=>say(N('Porta da escada para o segundo andar: JARI, Junta Administrativa de Recursos de Infrações. Placa: "SOMENTE COM GUIA DE ENCAMINHAMENTO".')),
+  take:subirJari,item:{guia:subirJari}},
+ // ---- CONSULTÓRIO ----
+ {id:'saiCons',room:'consultorio',n:'Porta (corredor)',rect:()=>[2,32,24,60],walk:[18,122],exit:['andar1',179,120],look:()=>say(N('A porta de volta ao corredor.'))},
+ {id:'tabela',room:'consultorio',n:'Tabela de letras',rect:()=>[34,26,22,44],walk:[46,120],
+  look:()=>say(N('A tabela de Snellen. A primeira linha é um E enorme. A última é uma fileira de pontinhos que daqui parece poeira.')),
+  take:async()=>{S.f.tabela=true;await say([N('Você chega bem perto da tabela, com o nariz quase encostado no papel, e lê a última linha:'),N('V O L T E   A M A N H Ã'),N('Você decora. Nunca se sabe.')]);},
+  talk:()=>say(N('Você lê a tabela em voz alta. O esqueleto, ao fundo, parece aprovar.'))},
+ {id:'maca',room:'consultorio',n:'Maca',rect:()=>[60,78,52,32],walk:[86,124],
+  look:()=>say(N('Uma maca de exame com lençol verde-hospital. Tem o formato de muita gente que esperou deitada.')),
+  take:()=>say(N('Você se deita na maca por um instante. Dr. Rubens não percebe. Dr. Rubens não percebe quase nada.'))},
+ {id:'esqueleto',room:'consultorio',n:'Esqueleto',rect:()=>[120,26,20,80],walk:[134,124],
+  look:()=>say(N('Um esqueleto didático pendurado num suporte. Etiqueta de patrimônio: "SERVIDOR APOSENTADO — NÃO REMOVER". Você prefere acreditar que é de plástico.')),
+  talk:()=>say([J('Bom dia.'),N('O maxilar do esqueleto estala uma vez. Pode ter sido a corrente de ar. Não há corrente de ar.')]),
+  take:()=>say(Ru('Não mexe no Teodoro! Ele está aqui há mais tempo que eu.'))},
+ {id:'armario',room:'consultorio',n:'Armário de remédios',rect:()=>[150,40,30,50],walk:[165,122],
+  look:()=>say(N('Armário de vidro com frascos de mercurocromo, éter e um vidro sem rótulo cheio de uma luz verde, muito tênue.')),
+  take:()=>say(Ru('Isso aí é controlado, rapaz. Inclusive por mim.'))},
+ {id:'diplomaRu',room:'consultorio',n:'Diploma',rect:()=>[210,30,26,16],
+  look:()=>say(N('Diploma de medicina, 1961. Especialização: Medicina do Tráfego. Abaixo, a caneta: "Curso livre de Perícia em Falecidos (1987)".'))},
+ {id:'rubens',room:'consultorio',n:'Dr. Rubens',rect:()=>[220,48,26,36],walk:[230,124],
+  look:()=>say(N('Dr. Rubens, médico perito. Jaleco, estetoscópio, óculos na testa e um biscoito de polvilho em permanente estado de quase ser mordido.')),
+  talk:talkRubens,take:()=>say(Ru('Exame físico é com o senhor, não comigo.')),
+  item:{carimbo:()=>say(hmm()),laudoMed:()=>say(Ru('Já está apto, rapaz. Leve isso ao Protocolo.')),
+   declaracao:()=>say(Ru('Declaração de vida? Bonito. Mas quem decide se o senhor está vivo é o exame.')),
+   cracha:()=>say(Ru('Falecido? Então o exame vai ser rápido.')),
+   cola:()=>say(Ru('Isso é coisa da psicóloga. Aqui é ciência.'))}},
+ {id:'carimboMed',room:'consultorio',n:'Carimbo "APTO"',rect:()=>[203,75,9,9],walk:[208,122],
+  look:()=>say(N('Um carimbo com cabo de madeira. Na borracha, ao contrário: OTPA.')),
+  take:async()=>{await say(N('Você pega o carimbo "APTO" e pensa, por um segundo glorioso, em se aprovar sozinho...'));sfx('stamp');await arquivar('carimbo');}},
+ {id:'biscoito',room:'consultorio',n:'Pacote de biscoito',rect:()=>[242,75,14,9],walk:[246,122],
+  look:()=>say(N('Biscoito de polvilho. O pacote diz "validade: indeterminada".')),
+  take:()=>say([Ru('Pode pegar um.'),N('Você morde. É como morder uma nuvem de 1987.')])},
+ // ---- PSICOTÉCNICO ----
+ {id:'saiPsi',room:'psico',n:'Porta (corredor)',rect:()=>[2,32,24,60],walk:[18,122],exit:['andar1',219,120],look:()=>say(N('A porta de volta ao corredor.'))},
+ {id:'diva',room:'psico',n:'Divã',rect:()=>[34,74,68,26],walk:[70,122],
+  look:()=>say(N('Um divã vermelho. Psicotécnico de trânsito não usa divã, mas a Dra. Ivete fez um curso de Freud por correspondência e não quis desperdiçar.')),
+  take:()=>say(Iv('Divã só depois do teste. E só para quem paga particular.'))},
+ {id:'prancha',room:'psico',n:'Prancha de manchas',rect:()=>[110,38,38,72],walk:[128,124],
+  look:()=>say(N('Uma prancha com uma mancha de tinta simétrica. Você tenta não ver nada nela. Já está vendo alguma coisa.')),
+  take:()=>say(Iv('As pranchas não saem daqui. Algumas pessoas saem.'))},
+ {id:'planta',room:'psico',n:'Planta',rect:()=>[158,64,18,32],
+  look:()=>say(N('Uma planta de plástico. A Dra. Ivete diz aos pacientes que ela representa o inconsciente deles.'))},
+ {id:'diplomaIv',room:'psico',n:'Diploma',rect:()=>[180,30,26,18],
+  look:()=>say(N('Diploma de Psicologia, curso por correspondência, turma de 1987. Anexo, um certificado: "Interpretação Avançada de Qualquer Coisa".'))},
+ {id:'ivete',room:'psico',n:'Dra. Ivete',rect:()=>[224,40,26,44],walk:[236,124],
+  look:()=>say(N('Dra. Ivete, psicóloga. Óculos enormes, coque com um lápis espetado, lenço de seda. Anota tudo o que você faz, inclusive isto.')),
+  talk:talkIvete,take:()=>say(Iv('Interessante. Desejo de contato físico com a autoridade. Anotado.')),
+  item:{cola:async()=>{await say([N('Você mostra a cola à Dra. Ivete, achando que é um gesto de transparência.'),Iv('Ah. A letra do Osmar.')]);await arquivar('cola');},
+   laudoPsi:()=>say(Iv('Sim, é seu. Normalidade excessiva. Não deixe subir à cabeça.')),
+   cracha:()=>say(Iv('"Falecido". Negação, provavelmente.')),
+   laudoMed:()=>say(Iv('Pressão zero por zero. Um homem sem pressão. Fascinante.')),
+   declaracao:()=>say(Iv('Precisar declarar que está vivo já diz muito sobre o senhor.'))}},
  {id:'rua',room:'calcada',n:'Rua',rect:()=>[0,136,320,14],walk:[160,134],
   look:()=>say(N('A rua: ônibus, táxis, motoboys e um caminhão de mudança parado desde que você chegou. A faixa de pedestres fica a três quarteirões e, segundo dizem, também está em reforma.')),
   take:async()=>{await say(N('Você põe um pé no asfalto. Lá longe, um apito.'));sfx('whistle');await arquivar('faixa');}}
@@ -942,6 +1098,7 @@ async function checkFeitosa(){
  S.f.declaracao=true;addItem('declaracao');S.sel='declaracao';S.verb='item';
  await say([Fe('Reconheço por semelhança.'),Fe('Válida por trinta dias, ou até prova em contrário.')]);}
 async function useCatraca(){
+ if(S.f.catracaOk)return go('andar1',18,122);
  if(S.inv.includes('declaracao'))return passCatraca();
  if(!S.f.catracaSeen){S.f.catracaSeen=true;sfx('pac');
   await say([N('Você encosta o crachá no leitor da catraca.'),Ca('BIP. ACESSO NEGADO.'),Ca('VISITANTE CATEGORIA "FALECIDO": APRESENTAR DECLARAÇÃO DE VIDA COM FIRMA RECONHECIDA.'),N('A luz vermelha não pisca. Catracas não piscam.')]);return;}
@@ -953,7 +1110,7 @@ async function passCatraca(){
  sfx('plim');S.f.catracaOk=true;
  await say([N('Você encosta a declaração no leitor. A catraca hesita, como quem lê com atenção.'),Ca('BIP. ACESSO LIBERADO.'),Ca('BEM-VINDO, VISITANTE VIVO (PROVISÓRIO).'),
   N('O braço de metal gira. Você passa. Na escada, a luz verde lá em cima parece um pouco mais perto.')]);
- S.min=640;S.f.ended=true;save();showEnd();}
+ S.min=Math.max(S.min,640);await go('andar1',18,122);}
 async function useElevador(){
  const o=await choose([{id:'bot',t:'Apertar o botão de chamada'},{id:'forca',t:'Forçar as portas',tag:'perder a paciência'},{id:'no',t:'Deixar pra lá'}]);
  if(o.id==='no')return;
@@ -969,6 +1126,79 @@ async function talkLauro(){
   if(o.id==='luz')await say([L('Na noite de 12 de março de 1987, deu um clarão verde e o elevador parou entre a sobreloja e o primeiro andar.'),
    L('Desde então eu aguardo a manutenção. A comida chega por um buraquinho. É a única coisa que funciona neste prédio.')]);
   if(o.id==='ajuda')await say([L('Já chamaram. Em 1987. O pedido está no protocolo, com o Osmar.'),L('O Osmar é muito dedicado. Não sai de lá nem depois de morto.'),J('Como é que é?'),L('Força de expressão. Eu acho.')]);}}
+
+// ---------- roteiros: 1º andar ----------
+async function talkOsmar(){
+ if(S.f.guia)return say(Os('Su...ba. JA...RI. Se...gun...do... an...dar.'));
+ if(!S.f.osmarQuest){S.f.osmarQuest=true;
+  await say([N('Você toca a campainha do guichê. Ela não faz barulho. Mesmo assim, depois de um longo tempo, o servidor ergue a cabeça.'),Os('Pro...to...co...lo.'),
+   J('Bom dia! Eu preciso levar meu processo até a Direção. Renovação de carteira, baixa de óbito...'),Os('Re...no...va...ção.'),
+   N('Ele folheia a sua pasta com a lentidão de quem conta as fibras do papel.'),Os('Fal...tam... os... e...xa...mes.'),Os('Mé...di...co. E... psi...co...téc...ni...co.'),
+   Os('Sem... e...xa...mes... o... pro...ces...so... não... so...be.')]);}
+ const asked=new Set();
+ while(true){const opts=[];
+  if(S.f.laudoMedOK&&S.f.laudoPsiOK&&!asked.has('agora'))opts.push({id:'agora',t:'Já entreguei os dois laudos. Pode protocolar agora?'});
+  opts.push(...[{id:'bem',t:'O senhor está se sentindo bem?'},{id:'mes',t:'O senhor é o servidor do mês, não é?'},{id:'rapido',t:'Não tem como acelerar o protocolo?'}].filter(o=>!asked.has(o.id)));
+  opts.push({id:'no',t:'Obrigado, Seu Osmar.'});
+  const o=await choose(opts);asked.add(o.id);await say(J(o.t));
+  if(o.id==='no'){await say(Os('Vol...te... a...ma...nhã.'));return;}
+  if(o.id==='bem')await say([Os('Nun...ca... es...ti...ve... tão... es...tá...vel.'),N('Uma mosca pousa no ombro dele. Ele não se mexe. A mosca, depois de pensar, também não.')]);
+  if(o.id==='mes')await say([Os('Des...de... mar...ço... de... oi...ten...ta... e... se...te.'),Os('Nin...guém... mais... se... can...di...da...ta.'),Os('Não... sei... por... quê.')]);
+  if(o.id==='rapido')await say([Os('Pro...to...co...lo... é... de... trin...ta... a... no...ven...ta... di...as... ú...teis.'),
+   Os('An...ti...ga...men...te... com... in...di...ca...ção... sa...ía... na... ho...ra.'),Os('O... Ar...lin...do... me... tra...zi...a... pão... de... quei...jo.'),
+   N('Os olhos dele, por um instante, brilham como os de quem lembra de um tempo em que ainda comia.')]);
+  if(o.id==='agora'){await say([Os('Pro...to...co...lar.'),Os('Pra...zo: de... trin...ta... a... no...ven...ta... di...as... ú...teis.'),N('Trinta a noventa dias úteis. A sua carteira vence hoje. Você sente a gravata apertar sozinha.')]);await lose(1);}
+ }}
+async function entregaLaudo(){const id=S.sel;
+ if(!S.f.osmarQuest)return say(Os('Lau...do... pa...ra... quê?... Fa...le... pri...mei...ro.'));
+ delItem(id);S.sel=null;S.verb='take';if(id==='laudoMed')S.f.laudoMedOK=true;else S.f.laudoPsiOK=true;sfx('stamp');
+ await say([Os(id==='laudoMed'?'Lau...do... mé...di...co. A...ten...di...do.':'Lau...do... psi...co...ló...gi...co. A...ten...di...do.'),
+  Os(S.f.laudoMedOK&&S.f.laudoPsiOK?'E...xa...mes... com...ple...tos. A...go...ra... é... pro...to...co...lar. De... trin...ta... a... no...ven...ta... di...as... ú...teis.':'Fal...ta... o... ou...tro.')]);}
+async function pistolaoOsmar(){
+ if(!(S.f.laudoMedOK&&S.f.laudoPsiOK))return say(Os('Ar...lin...do...? Bom... ho...mem. Mas... pri...mei...ro... os... e...xa...mes.'));
+ await say([N('Você põe o cartão do Seu Arlindo no balcão. Seu Osmar fica muito tempo olhando para ele.'),Os('Ar...lin...do.'),Os('Pão... de... quei...jo... de... oi...ten...ta... e... se...te...'),
+  N('E então acontece algo que ninguém neste andar via havia décadas: Seu Osmar se apressa.')]);
+ sfx('stamp');await sleep(220);sfx('stamp');await sleep(220);sfx('stamp');
+ await say([Os('Pro...to...co...la...do.'),N('Ele consulta o sistema, num terminal de fósforo verde, e franze o que sobrou da testa.'),Os('Cons...tam... mul...tas.'),J('Multas? Eu nem tenho carro!'),
+  Os('Mil... no...ve...cen...tas... e... oi...ten...ta... e... se...te... mul...tas.'),Os('Che...vet...te... mar...rom. Es...ta...cio...na...do... em... ci...ma... da... fai...xa.'),
+  N('O Chevette da calçada. No seu nome.'),Os('Fa...le...ci...do... com... mul...ta... não... tem... ó...bi...to... bai...xa...do.'),Os('Pri...mei...ro... o... re...cur...so. JA...RI. Se...gun...do... an...dar.')]);
+ delItem('cartao');S.f.guia=true;addItem('guia');S.sel='guia';S.verb='item';S.min+=20;
+ await say([N('Seu Osmar carimba uma guia de encaminhamento em três vias e a empurra pelo balcão, com a velocidade de uma geleira em dia de festa.'),
+  N('O pistolão do Arlindo se foi. Valeu uma vez, como prometido.')]);}
+async function talkRubens(){
+ if(S.f.laudoMed)return say(Ru('Já está apto, rapaz. Vá viver. Ou o que for.'));
+ await say([Ru('Exame de aptidão física? Senta, senta.'),N('Dr. Rubens não tira os olhos do biscoito de polvilho.'),Ru('Primeiro, a vista. Tape o olho esquerdo e leia a última linha da tabela.')]);
+ const opts=[{id:'e',t:'É... um E?'},{id:'fp',t:'F, P, alguma coisa, alguma coisa...'},{id:'nada',t:'Sinceramente, doutor, não enxergo nada.'}];
+ if(S.f.tabela)opts.splice(1,0,{id:'volte',t:'V, O, L, T, E. A, M, A, N, H, Ã.',tag:'de memória'});
+ const o=await choose(opts);await say(J(o.t));
+ if(o.id!=='volte'){await say([Ru(o.id==='e'?'O E é a primeira linha, rapaz. Até o porteiro lê o E.':o.id==='nada'?'Honestidade não é critério de aprovação.':'"Alguma coisa" não é letra.'),
+  Ru('Reprovado na vista. Volte com óculos. Ou amanhã.')]);await lose(1);return;}
+ await say([Ru('Perfeito! Visão de águia. Ou de quem chegou bem perto da tabela, mas eu não vi nada.'),Ru('Agora, a pressão.'),
+  N('Ele aperta o manguito no seu braço, bombeia, escuta com o estetoscópio. Bombeia de novo. Escuta de novo.'),Ru('Zero por zero.'),J('Doutor, isso é normal?'),
+  Ru('Para um servidor público, é excelente. O senhor é muito calmo.'),N('Ele toma o seu pulso. Espera. Espera mais um pouco.'),Ru('Pulso ausente, porém regular.')]);
+ sfx('stamp');S.f.laudoMed=true;addItem('laudoMed');S.sel='laudoMed';S.verb='item';S.min+=12;
+ await say([Ru('Apto. Próximo!'),N('Não há próximo. Nunca há próximo. Mas ele diz assim mesmo, por hábito.')]);}
+async function talkIvete(){
+ if(S.f.laudoPsi)return say(Iv('Seu laudo já saiu. Excesso de normalidade. Cuide-se.'));
+ await say([Iv('Avaliação psicológica. Sente-se.'),Iv('Primeiro, o palográfico: faça tracinhos verticais até eu mandar parar.'),
+  N('Você faz tracinhos. Retos, paralelos, equidistantes. Os tracinhos de um contador.'),Iv('Tracinhos muito retos. Rigidez. Anotado.'),Iv('Agora, as pranchas. Diga o que vê, sem pensar.')]);
+ const CARDS=[
+  [{id:'b',t:'Uma borboleta.',r:'Uma borboleta. Desejo de fuga. Muito comum em quem espera na fila.'},{id:'m',t:'A minha mãe.',r:'A sua mãe. Claro. Sempre a mãe. Anotado em vermelho.'},{id:'ok',t:'Um carimbo.'}],
+  [{id:'u',t:'Dois ursos dançando.',r:'Ursos dançando. Necessidade de contato. Perigoso num balcão de atendimento.'},{id:'ok',t:'Um formulário em três vias.'},{id:'mo',t:'A morte.',r:'A morte. Isso não ajuda em nada a sua situação cadastral.'}],
+  [{id:'ok',t:'Uma fila.'},{id:'p',t:'Um pássaro saindo da gaiola.',r:'Um pássaro saindo da gaiola. Tendência à evasão. Catracas existem por um motivo.'},{id:'v',t:'O vazio.',r:'O vazio. Profundo demais para a categoria B.'}]];
+ for(let i=0;i<3;i++){S.f.rorsch=i;
+  const opts=CARDS[i].slice();opts.push({id:'raiva',t:'Isso é uma mancha de tinta, doutora!',tag:'perder a paciência'});
+  const o=await choose(opts,'Prancha '+(i+1)+' de 3. O que você vê?');await say(J(o.t));
+  if(o.id==='raiva'){await say(Iv('Hostilidade a manchas. Anotado.'));S.f.rorsch=0;await arquivar('mancha');}
+  if(o.id!=='ok'){await say([Iv(o.r),Iv('Vamos recomeçar. Do zero.')]);S.f.rorsch=0;await lose(1);return;}
+  await say(Iv(['Um carimbo. Muito bem. Adequado.','Um formulário em três vias. Excelente. Coerente.','Uma fila. Perfeito. Perfeito.'][i]));}
+ S.f.rorsch=0;sfx('stamp');S.f.laudoPsi=true;addItem('laudoPsi');S.sel='laudoPsi';S.verb='item';S.min+=15;
+ await say([Iv('Avaliação concluída: APTO.'),Iv('Com uma ressalva: excesso de normalidade. Nunca vi tanta normalidade num candidato. Nem num servidor.'),N('Ela carimba o laudo com uma ponta de inveja.')]);}
+async function subirJari(){
+ if(!S.inv.includes('guia'))return say(N('Trancada. Placa: "SOMENTE COM GUIA DE ENCAMINHAMENTO". Embaixo, menor: "em três vias".'));
+ await say([N('Você enfia a guia na fresta da porta, como quem põe uma carta numa caixa de correio. Do outro lado, alguém a recolhe.'),
+  N('Silêncio. Depois, um carimbo. Depois, o trinco.'),N('A porta se abre para uma escada estreita. Lá de cima vem um cheiro de café requentado e o som de um júri deliberando.')]);
+ S.min=Math.max(S.min,705);S.f.ended=true;save();showEnd();}
 
 // ---------- despacho das ações ----------
 function rectOf(h){if(h.room!=='*'&&h.room!==S.room)return null;return h.rect();}
@@ -1092,6 +1322,27 @@ function drawCatraca(t){const ok=S.f.catracaOk;
  r(300,94,10,24,8);r(301,95,8,2,7);r(301,90,8,4,0);r(303,91,4,2,ok?10:(Math.floor(t*2)%2?4:12));
  if(ok){r(296,104,4,1,7);r(300,108,1,8,7);}else{r(286,102,14,2,7);r(286,102,14,1,15);r(292,106,8,2,7);r(296,109,4,2,7);}
  r(298,116,14,2,0);}
+const BLOTS=[0,1,2].map(c=>{let sd=c*977+31;const rr=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};const bl=[];
+ for(let k=0;k<6;k++)bl.push([rr()*13,rr()*24,2.5+rr()*4.5]);const pts=[];
+ for(let y=0;y<26;y++)for(let x=0;x<15;x++){let v=0;for(const [bx,by,br] of bl)v+=Math.max(0,1-Math.hypot(x-bx,y-by)/br);if(v>0.5)pts.push([x,y]);}return pts;});
+function drawOsmar(t){const x=70,sw=Math.round(Math.sin(t*0.6)),st=Math.floor(t*0.25)%4===0;
+ r(x-9,58,18,16,7);r(x-9,58,1,16,8);r(x,59,2,9,1);r(x+1,66,2,3,1);r(x-2,58,5,2,15);
+ r(x+6,st?56:66,5,4,7);r(x+7,st?54:64,3,2,7);if(st)r(x+7,52,3,2,6);
+ r(x-5+sw,44,10,13,7);r(x-4+sw,47,1,1,10);r(x+3+sw,52,1,1,10);r(x-1+sw,55,1,1,2);r(x-5+sw,43,10,2,8);r(x-5+sw,42,8,1,0);
+ r(x-3+sw,48,3,2,15);r(x+1+sw,48,3,2,15);r(x-2+sw,49,1,1,0);r(x+2+sw,49,1,1,0);r(x-3+sw,50,3,1,8);r(x+1+sw,50,3,1,8);r(x-1+sw,53,3,2,0);
+ const fx=x+Math.round(10*Math.cos(t*4)),fy=46+Math.round(6*Math.sin(t*6.3));r(fx,fy,1,1,0);}
+function drawRubens(t){const x=232,eat=Math.floor(t*0.7)%4===0;
+ r(x-9,64,18,22,15);r(x-9,64,1,22,7);r(x-1,64,2,6,1);r(x-4,66,1,8,8);r(x+3,66,1,8,8);r(x-4,74,8,1,8);
+ r(x-4,52,8,11,12);r(x-5,54,1,4,7);r(x+4,54,1,4,7);r(x-3,51,6,1,12);r(x-3,57,7,1,0);r(x-3,58,2,1,15);r(x+1,58,2,1,15);r(x-2,60,5,1,7);r(x-4,52,8,1,11);
+ if(eat){r(x+1,61,3,3,12);r(x,61,3,1,14);}else{r(x+9,78,3,3,12);r(x+12,78,3,1,14);}}
+function drawIvete(t){const x=236;
+ r(x-8,64,16,20,13);r(x-8,64,16,1,15);r(x-3,64,6,4,5);r(x-4,52,8,11,6);r(x-5,49,10,4,0);r(x-6,51,2,6,0);r(x+4,51,2,6,0);r(x-2,45,5,4,0);r(x+2,43,1,5,14);
+ r(x-4,55,4,3,0);r(x+1,55,4,3,0);r(x-3,56,2,1,11);r(x+2,56,2,1,11);r(x-1,60,3,1,4);r(x+6,79+(Math.floor(t*4)%2),3,2,6);}
+function drawSkeleton(t){const r0=r;r=(a,b2,c,d,e)=>{r0(a+1,b2+1,c,d,8);r0(a,b2,c,d,e);};try{drawSkel(t);}finally{r=r0;}}
+function drawSkel(t){const x=130,jaw=Math.sin(t*0.9)>0.95,wave=Math.sin(t*0.37)>0.97;
+ r(x-3,32,7,7,15);r(x-2,34,2,2,0);r(x+1,34,2,2,0);r(x,36,1,1,8);r(x-2,jaw?41:39,5,1,15);
+ r(x,40,1,24,15);for(let k=0;k<4;k++)r(x-4,44+k*3,9,1,15);r(x-4,64,9,3,15);r(x-3,67,1,30,15);r(x+3,67,1,30,15);r(x-5,97,3,1,15);r(x+3,97,3,1,15);
+ r(x-6,44,1,18,15);if(wave){r(x+6,30,1,14,15);r(x+5,29,3,2,15);}else r(x+6,44,1,18,15);}
 function drawOrelhaoRing(t){if(Math.sin(t*0.45)>0.94){const k=Math.floor(t*12)%2;r(296,60+k,3,1,4);r(320-3,60+k,3,1,4);r(298,57,1,2,4);r(318,57,1,2,4);}}
 
 // ================= LAÇO PRINCIPAL =================
@@ -1116,6 +1367,14 @@ function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now
   const code=S.f.done?'----':S.f.called?'P003':'N012';const blink=S.f.called&&!S.f.done&&Math.floor(t*2)%2;if(!blink)[...code].forEach((ch,i)=>seg(ch,248+i*9,15,12));
   drawMarlene(t);b.drawImage(FG.recepcao,0,0);drawExpedito(t);
   if(!S.f.valdirAway||valdir.walking)actors.push({y:valdir.y,d:()=>drawValdir(Math.round(valdir.x),valdir.y,valdir.frame,valdir.walking)});
+ }else if(S.room==='andar1'){
+  if(Math.sin(t*2.7)>0.96)r(130,11,36,3,7);
+  drawOsmar(t);b.drawImage(FG.andar1,0,0);
+ }else if(S.room==='consultorio'){
+  drawSkeleton(t);drawRubens(t);b.drawImage(FG.consultorio,0,0);
+ }else if(S.room==='psico'){
+  for(const [x,y] of BLOTS[S.f.rorsch||0]){r(128-x,42+y,1,1,0);r(129+x,42+y,1,1,0);}
+  drawIvete(t);b.drawImage(FG.psico,0,0);
  }else if(S.room==='sobreloja'){
   r(52,55,3,2,Math.floor(t*1.5)%2?10:2);
   if(Math.sin(t*3.1)>0.97)r(140,11,36,3,7);
@@ -1186,7 +1445,7 @@ $('mrst').onclick=()=>{const k={arq:S.arq,arqSeen:S.arqSeen};S=START();S.arq=k.a
 $('mclose').onclick=()=>{$('menu').classList.add('hide');busy=false;};
 
 // ---------- salvar ----------
-const KEY='nadaconsta_prototipo3';
+const KEY='nadaconsta_save';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function load(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
 
@@ -1195,7 +1454,7 @@ async function intro(){busy=true;try{await say([N('Segunda-feira, 8h02. Departam
  N('Você é José K. Cândido, contador, portador de uma pasta plástica com todos os documentos que um ser humano pode possuir.'),
  N('Sua carteira de motorista vence hoje. Você chegou cedo. Você trouxe xerox. Você é, em suma, um otimista.'),
  N('COMO JOGAR: toque no chão para andar. Para agir, escolha na barra de baixo o olho (olhar), a mão (pegar/usar), o balão (falar) ou um item da pasta, e toque no que quiser.')]);}catch(e){}busy=false;}
-function showEnd(){const el=$('end');el.innerHTML='<h1>CONTINUA...</h1><p>Fim do Protótipo nº 3.</p><p>José, vivo por semelhança, sobe ao primeiro andar: Habilitação. Lá o esperam um exame médico, um psicotécnico que interpreta tudo como sintoma e o Seu Osmar, do Protocolo, servidor do mês desde 1987. Mais adiante: o reino dos mortos, o setor mediúnico e um técnico de informática que não é deste mundo.</p>'+
+function showEnd(){const el=$('end');el.innerHTML='<h1>CONTINUA...</h1><p>Fim do Protótipo nº 4.</p><p>José sobe ao segundo andar: a JARI, Junta Administrativa de Recursos de Infrações, onde se recorre do recurso do recurso. Lá o esperam 1.987 multas de um Chevette que ele nunca teve, um relator com catorze carimbos de INDEFERIDO e um terminal antigo que só obedece a comandos digitados. Ao meio-dia, toca a sirene do almoço, e o Seu Osmar não vai almoçar sozinho.</p>'+
  '<p class="cnt">Processos arquivados encontrados: '+S.arq+' de '+TOTAL_ARQ+' (este protótipo tem '+PROTO_ARQ+').</p><div><button class="btn" id="eagain">Jogar de novo</button></div>';
  el.classList.remove('hide');$('eagain').onclick=()=>{const k={arq:S.arq,arqSeen:S.arqSeen};S=START();S.arq=k.arq;S.arqSeen=k.arqSeen;syncDerived();save();el.classList.add('hide');intro();};}
 $('tnew').onclick=()=>{startMusic();const old=load();S=START();if(old){S.arq=old.arq||0;S.arqSeen=old.arqSeen||[];}syncDerived();save();$('title').classList.add('hide');intro();};
@@ -1205,10 +1464,13 @@ $('tcont').onclick=()=>{startMusic();const old=load();if(old){S=Object.assign(ST
 // ---------- capítulos ----------
 function capState(cap){const st=START();const k=load();if(k){st.arq=k.arq||0;st.arqSeen=k.arqSeen||[];}
  const f=st.f;
- if(cap==='calcada'||cap==='sobreloja'){Object.assign(f,{senhaN:true,copo:true,swapped:true,called:true,done:true,waits:1});
+ if(cap==='calcada'||cap==='sobreloja'||cap==='andar1'){Object.assign(f,{senhaN:true,copo:true,swapped:true,called:true,done:true,waits:1});
   st.room='calcada';st.x=90;st.y=118;st.min=555;st.inv=['pasta','nota100'];}
- if(cap==='sobreloja'){Object.assign(f,{visitCalc:true,arlQuest:true,jornal:true,foto:true,reqDone:true,cracha:true,subiu:true});
+ if(cap==='sobreloja'||cap==='andar1'){Object.assign(f,{visitCalc:true,arlQuest:true,jornal:true,foto:true,reqDone:true,cracha:true,subiu:true});
   st.room='sobreloja';st.x=18;st.y=122;st.min=590;st.inv=['pasta','troco','jornal','cartao','cracha'];}
+ if(cap==='andar1'){Object.assign(f,{visitCalc:true,arlQuest:true,jornal:true,foto:true,reqDone:true,cracha:true,subiu:true,visitSob:true,copia:true,
+   feitosaQuest:true,autCopia:true,fotoOK:true,declaracao:true,catracaSeen:true,catracaOk:true});
+  st.room='andar1';st.x=18;st.y=122;st.min=650;st.inv=['pasta','troco','cartao','cracha','declaracao'];}
  return st;}
 let capFrom='title';
 function openCaps(from){capFrom=from;$('caps').classList.remove('hide');}
@@ -1224,7 +1486,7 @@ $('caps').querySelectorAll('button').forEach(bt=>bt.onclick=async()=>{const cap=
 function fit(){const vw=window.innerWidth,vh=window.innerHeight;let w=vw,h=vw*9/16;if(h>vh){h=vh;w=vh*16/9;}
  const wr=$('wrap');wr.style.width=w+'px';wr.style.height=h+'px';wr.style.setProperty('--u',(w/320)+'px');}
 window.addEventListener('resize',fit);fit();
-BG.recepcao=bake(buildRecepcao);BG.calcada=bake(buildCalcada);BG.sobreloja=bake(buildSobreloja);FG.recepcao=fgRecep();FG.calcada=fgCalc();FG.sobreloja=fgSob();
+BG.recepcao=bake(buildRecepcao);BG.calcada=bake(buildCalcada);BG.sobreloja=bake(buildSobreloja);FG.recepcao=fgRecep();FG.calcada=fgCalc();FG.sobreloja=fgSob();BG.andar1=bake(buildAndar1);BG.consultorio=bake(buildConsultorio);BG.psico=bake(buildPsico);FG.andar1=fgAndar1();FG.consultorio=fgCons();FG.psico=fgPsi();
 document.fonts.load('40px VT').finally(()=>requestAnimationFrame(frame));
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
 window.__G={get S(){return S},get idle(){return !walk&&!busy&&!valdir.walking&&fade===0},HS,BY,perform,clickAt};

@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Nada Consta">
-<title>Nada Consta — Protótipo 4: até o 1º andar</title>
+<title>Nada Consta — uma aventura burocrática</title>
 <style>
 @font-face{font-family:"VT";src:url(data:font/woff2;base64,__FONT__) format("woff2");font-display:block}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -61,6 +61,13 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 #end h1{font-weight:normal;color:#FFFF55;font-size:calc(var(--u)*20);margin:0 0 calc(var(--u)*6)}
 #end p{margin:0 0 calc(var(--u)*4)}
 #end .cnt{color:#55FFFF}
+#term{background:#000;color:#55FF55;justify-content:flex-start;align-items:stretch;text-align:left;padding:3% 5%;z-index:4}
+#term .scr{flex:1;overflow:auto;border:calc(var(--u)*1) solid #00AA00;padding:calc(var(--u)*3);box-shadow:inset 0 0 calc(var(--u)*12) rgba(85,255,85,.15)}
+#tout{margin:0;white-space:pre-wrap;font:inherit}
+#term .ln{display:flex;gap:.4em}#tin{flex:1;background:#000;color:#55FF55;border:0;font:inherit;outline:none;text-transform:uppercase;caret-color:#55FF55}
+#term .qk{display:flex;flex-wrap:wrap;justify-content:center;margin-top:calc(var(--u)*2)}
+#term .qk button{font:inherit;font-size:.75em;background:#000;color:#55FF55;border:calc(var(--u)*.6) solid #00AA00;margin:calc(var(--u)*1);padding:calc(var(--u)*1) calc(var(--u)*3);cursor:pointer}
+#term .qk button:hover{background:#00AA00;color:#000}
 #rot{position:fixed;left:0;right:0;top:0;padding:8px;text-align:center;font-family:"VT",monospace;font-size:20px;color:#FFFF55;background:#0000AA;display:none;z-index:9}
 @media (orientation:portrait){#rot{display:block}}
 </style>
@@ -73,6 +80,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
   <div id="catch" class="hide"></div>
   <div id="tb" class="box hide"><div class="who"></div><div class="txt"></div><div class="more">▼</div></div>
   <div id="choices" class="hide"></div>
+  <div id="term" class="full hide"><div class="scr" id="tscr"><pre id="tout"></pre><div class="ln">&gt; <input id="tin" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="send"></div></div><div class="qk" id="tqk"></div></div>
   <div id="inv" class="hide"><h2>PASTA DE DOCUMENTOS</h2><div id="items"></div><div id="idesc"></div>
    <div class="row"><button class="btn" id="iuse">Usar</button><button class="btn" id="iclose">Fechar</button></div></div>
   <div id="menu" class="hide"><h2>MENU</h2><div class="col">
@@ -85,17 +93,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
   <div id="arq" class="full hide"><div class="stamp">PROCESSO ARQUIVADO</div><div class="why"></div><div class="cnt"></div>
    <div><button class="btn" id="arec">RECORRER</button><button class="btn" id="arst">Recomeçar</button></div></div>
   <div id="end" class="full hide"></div>
-  <div id="caps" class="full hide" style="background:#0000AA;color:#fff;z-index:5">
-   <h2 style="font-weight:normal;color:#FFFF55;margin:0 0 calc(var(--u)*6)">ESCOLHER CAPÍTULO</h2>
-   <button class="btn" data-cap="recepcao">1. A Recepção (início do jogo)</button>
-   <button class="btn" data-cap="calcada">2. A Calçada (depois do "Consta óbito")</button>
-   <button class="btn" data-cap="sobreloja">3. A Sobreloja (com o crachá de visitante)</button>
-   <button class="btn" data-cap="andar1">4. O 1º andar: Habilitação (com a declaração de vida)</button>
-   <button class="btn" data-cap="x" style="margin-top:calc(var(--u)*6)">Voltar</button>
+  <div id="caps" class="full hide" style="background:#0000AA;color:#fff;z-index:5;font-size:.8em">
+   <h2 style="font-weight:normal;color:#FFFF55;margin:0 0 calc(var(--u)*3)">ESCOLHER CAPÍTULO</h2>
+   <div id="capList" style="display:grid;grid-template-columns:1fr 1fr;gap:0 calc(var(--u)*4)"></div>
+   <button class="btn" data-cap="x" style="margin-top:calc(var(--u)*4)">Voltar</button>
   </div>
   <div id="title" class="full">
    <h1>NADA CONSTA</h1>
-   <div class="sub">uma aventura burocrática · Protótipo nº 4: do Térreo ao 1º andar</div>
+   <div class="sub">uma aventura burocrática · versão 1.0 beta · o jogo completo</div>
    <button class="btn" id="tnew">Abrir novo processo</button>
    <button class="btn hide" id="tcont">Continuar processo</button>
    <button class="btn" id="tcap">Escolher capítulo</button>
@@ -289,6 +294,128 @@ const fgCons=()=>layer(f=>{
 const fgPsi=()=>layer(f=>{
  f(200,84,76,4,6);f(200,84,76,1,14);f(200,88,76,22,6);f(204,96,68,1,0);f(208,78,14,6,15);f(209,80,12,1,8);f(209,82,9,1,8);
  f(258,70,2,14,8);f(254,66,10,4,14);f(255,70,8,1,6);f(228,80,10,4,1);f(229,80,8,1,9);});
+function buildJari(){
+ RB(0,0,W,H,0);teto([40,140,240]);
+ RB(0,18,W,74,6);for(let x=0;x<W;x+=16)RB(x,18,1,74,4);RB(0,30,W,1,14);RB(0,72,W,1,14);RB(0,91,W,2,0);
+ for(let y=93;y<150;y++)for(let x=0;x<W;x++)P(x,y,((x+y)&1)?4:(((x*3+y*5)%11)===0?12:6));
+ portaCF(2,6);RB(3,32,22,5,4);for(let i=0;i<8;i++)RB(5+i*2,34,1,1,15);
+ RB(34,32,56,30,8);for(let i=0;i<7;i++)for(let j=0;j<3;j++){RB(35+i*8,33+j*10,7,9,0);if((i+j)%3)RB(36+i*8,37+j*10,5,4,(i*j)%2?14:15);}
+ ellB(170,34,11,10,(i,j,d)=>d>0.72?14:(j<0?4:1));RB(166,30,9,6,15);RB(168,32,5,1,4);RB(169,40,3,2,14);
+ for(const cx of [130,170,210]){RB(cx-7,46,14,26,0);RB(cx-6,47,12,1,8);RB(cx-7,45,14,1,14);}
+ RB(123,52,14,14,8);RB(128,52,4,3,15);RB(129,55,2,6,4);
+ RB(246,56,26,22,7);RB(248,58,22,16,0);RB(256,78,10,4,8);RB(246,56,26,1,15);
+ RB(282,38,24,54,8);RB(284,40,20,52,15);ellB(294,52,6,6,(i,j,d)=>d>0.6?8:11);RB(300,70,3,2,8);RB(274,30,42,7,0);txtB('REFEITORIO',276,31,15);
+}
+const fgJari=()=>layer(f=>{
+ f(30,84,64,4,6);f(30,84,64,1,14);f(30,88,64,22,6);f(32,96,60,1,0);f(78,79,8,5,4);f(79,78,6,1,0);f(80,80,4,2,0);f(40,80,10,4,15);f(41,81,8,1,8);
+ f(104,72,132,4,6);f(104,72,132,1,14);f(104,76,132,34,6);f(106,108,128,2,4);f(160,82,20,16,14);f(162,84,16,12,4);f(166,86,8,8,14);
+ for(let k=0;k<4;k++){f(108,68-k*3,14,3,15);f(108,68-k*3,14,1,7);}for(let k=0;k<3;k++){f(218,68-k*3,14,3,15);f(218,68-k*3,14,1,7);}
+ f(186,68,20,4,8);for(let k=0;k<7;k++){f(187+k*3,63,2,5,6);f(187+k*3,62,2,1,0);}
+ f(122,73,14,3,15);f(203,73,14,3,15);f(163,69,14,3,15);
+ f(240,84,40,4,6);f(240,84,40,1,14);f(240,88,40,22,6);f(248,82,22,2,8);});
+function buildRefeitorio(){
+ RB(0,0,W,H,0);teto([50,150,250]);
+ for(let y=18;y<92;y++)for(let x=0;x<W;x++)P(x,y,(x%8===0||(y-18)%8===0)?7:(((x>>3)+((y-18)>>3))%5===0?11:15));RB(0,91,W,2,8);
+ for(let y=93;y<150;y++)for(let x=0;x<W;x++)P(x,y,(((x>>3)+((y-93)>>3))&1)?15:7);
+ portaCF(2,15);RB(3,32,22,5,6);
+ RB(30,62,80,3,7);for(let k=0;k<4;k++){RB(34+k*19,52,14,10,8);RB(33+k*19,51,16,2,7);RB(39+k*19,49,4,2,7);}
+ RB(150,24,46,26,6);RB(152,26,42,22,0);txtB('PRATO',156,28,15);txtB('DO DIA',156,35,15);txtB('MEMORANDO',155,42,14);
+ RB(124,40,16,26,7);RB(126,42,12,8,15);RB(131,43,1,4,0);RB(131,46,3,1,0);RB(127,53,10,2,0);RB(142,40,6,26,6);for(let k=0;k<6;k++)RB(143,42+k*4,4,3,15);
+ RB(112,84,14,2,7);RB(112,82,14,2,8);RB(112,80,14,2,7);RB(112,78,14,2,8);
+ RB(268,40,32,40,8);RB(270,42,28,36,7);RB(283,42,1,36,8);RB(271,60,11,1,8);RB(285,60,12,1,8);RB(268,32,34,7,0);txtB('CARGA',275,33,14);RB(302,56,3,6,7);RB(303,57,1,2,4);
+}
+const fgRef=()=>layer(f=>{
+ for(let y=64;y<74;y++)for(let x=27;x<115;x++)if((x+y*2)%6===0)f(x,y,1,1,11);f(26,64,90,1,8);
+ f(26,74,90,4,7);f(26,74,90,1,15);f(26,78,90,30,8);f(28,84,86,1,0);f(30,90,20,10,7);f(54,90,20,10,7);f(78,90,20,10,7);
+ f(146,96,118,4,7);f(146,96,118,1,15);f(148,100,2,14,8);f(260,100,2,14,8);
+ for(const x of [156,182,206,232]){f(x,92,10,4,15);f(x+2,93,6,1,6);f(x+3,94,3,1,10);}});
+function buildArquivo(){
+ RB(0,0,W,H,0);RB(0,12,W,2,8);RB(0,15,W,1,8);for(let x=20;x<W;x+=60)RB(x,10,2,8,8);
+ for(let row=0;row<6;row++){const y=20+row*12;RB(0,y+10,W,1,6);for(let x=0;x<W;x+=3){const h=((x*7+row*13)%5);if(h===4)continue;RB(x,y+1+(h===3?2:0),2,9-(h===3?2:0),[6,14,7,8,6,4][(x*3+row)%6]);}}
+ DB(0,18,W,74,0,0);for(let y=18;y<92;y++)for(let x=0;x<W;x++)if(((x+y)&3)===0)P(x,y,0);
+ for(let row=0;row<6;row++){const y=20+row*12;for(let x=0;x<W;x+=3){const h=((x*7+row*13)%5);if(h===4)continue;for(let j=y+1;j<y+10;j++)if(((x+j)&1)===0)P(x,j,[6,14,7,8,6,4][(x*3+row)%6]);}RB(0,y+10,W,1,6);}
+ RB(0,91,W,2,0);
+ for(let y=93;y<150;y++)for(let x=0;x<W;x++)P(x,y,((x>>4)+((y-93)>>3))&1?(((x+y)&1)?8:0):0);
+ RB(150,50,38,42,0);ellB(169,50,19,10,(i,j)=>j<0?(Math.abs(i)>16?8:0):0);
+ for(let y=93;y<150;y++)for(let x=150;x<188;x++)P(x,y,((x+y*3)%7===0)?9:(((x+y)&1)?1:0));
+ RB(140,118,12,4,6);RB(140,118,12,1,14);RB(186,118,10,4,6);RB(186,118,10,1,14);
+ RB(4,36,24,46,8);RB(6,38,20,42,7);RB(15,38,1,42,8);RB(4,30,26,6,0);txtB('CARGA',6,31,14);
+ RB(34,36,66,40,6);for(let k=0;k<3;k++){RB(38+k*21,44,16,18,0);RB(38+k*21,38,16,5,15);txtB(String(k+1),45+k*21,38,0);}
+ RB(102,40,44,9,4);txtB('MORTOS',113,42,15);
+ RB(196,30,40,62,6);for(let k=0;k<4;k++){RB(197,34+k*14,38,1,0);for(let x=198;x<234;x+=3)RB(x,35+k*14,2,12,[6,14,7,8][(x+k)%4]);}RB(206,24,20,6,0);txtB('1987',208,25,14);
+ RB(250,40,66,52,8);for(let y=41;y<91;y++)for(let x=251;x<315;x++)if(((x+y)%4)===0)P(x,y,0);
+ RB(254,44,32,18,7);ellB(270,53,7,7,(i,j,d)=>d>0.6?0:8);RB(286,18,2,26,0);RB(262,18,2,26,0);
+ RB(256,66,28,26,7);RB(269,66,1,26,8);RB(260,62,20,3,0);txtB('ELEV',262,62,14);
+ RB(292,56,20,24,7);RB(293,57,18,1,15);RB(295,60,3,10,0);RB(305,60,3,10,0);
+}
+const fgArq=()=>layer(f=>{f(34,76,66,4,7);f(34,76,66,1,15);f(34,80,66,30,6);f(36,88,62,1,0);
+ f(104,96,40,4,15);f(104,100,40,6,15);for(let x=106;x<144;x+=6)f(x,100,1,6,7);f(106,106,2,6,8);f(140,106,2,6,8);});
+function buildAndar3(){
+ RB(0,0,W,H,0);teto([40,140,240]);
+ DB(0,18,W,56,7,15);RB(0,73,W,1,8);RB(0,74,W,18,8);RB(0,74,W,1,7);RB(0,91,W,2,0);
+ for(let y=93;y<150;y++)for(let x=0;x<W;x++){let c=(((x>>4)+((y-93)>>3))&1)?7:8;if((y-93)%8===0)c=0;P(x,y,c);}
+ RB(4,34,24,58,8);RB(6,36,20,56,7);RB(16,36,1,56,8);RB(10,28,12,5,0);txtB('3',14,28,12);
+ RB(36,30,74,62,8);RB(38,32,70,58,9);DB(38,32,70,30,9,1);RB(40,24,66,6,0);txtB('CORREGEDORIA',41,25,14);
+ RB(124,34,26,46,6);RB(124,34,26,1,14);ellB(137,47,9,9,(i,j,d)=>d>0.8?0:15);RB(129,62,16,2,0);RB(128,66,18,10,4);RB(130,68,14,1,6);
+ RB(152,40,6,36,6);for(let k=0;k<8;k++)RB(153,42+k*4,4,3,15);
+ RB(160,20,124,12,4);RB(160,20,124,1,12);txtB('GREVE - DESDE 1987',186,24,15);
+ RB(170,40,72,10,15);RB(170,40,72,1,4);txtB('PONTO DE SAIDA JA',172,43,4);
+ portaCF(292,6);RB(291,31,24,6,4);txtB('SOBE',296,32,15);
+}
+const fgAndar3=()=>layer(f=>{f(44,78,58,4,6);f(44,78,58,1,14);f(44,82,58,8,6);
+ for(let y=32;y<90;y++)for(let x=38;x<108;x++)if((x+y*2)%6===0)f(x,y,1,1,11);f(36,30,74,2,8);f(36,30,2,62,8);f(108,30,2,62,8);f(36,90,74,2,8);});
+function buildAndar4(){
+ RB(0,0,W,H,0);RB(0,10,W,8,8);
+ for(let y=18;y<92;y++)for(let x=0;x<W;x++)P(x,y,(x%12===0&&y%12===6)?13:(((x+y)&1)?5:0));RB(0,91,W,2,0);
+ for(let y=93;y<150;y++)for(let x=0;x<W;x++)P(x,y,((x+y)&1)?0:5);ellB(160,124,74,16,(i,j,d)=>d>0.86?14:(((i+j)&1)?4:0));
+ portaCF(2,6);
+ RB(24,36,46,56,6);RB(26,38,42,52,0);for(let k=0;k<3;k++)RB(26,52+k*13,42,1,6);
+ RB(29,46,8,3,6);RB(30,47,2,1,15);RB(34,47,2,1,15);RB(41,45,3,5,4);RB(47,46,7,3,0);RB(48,47,2,1,9);RB(57,44,2,6,7);RB(30,59,6,4,15);RB(40,58,8,3,6);RB(51,60,10,2,14);
+ RB(31,72,8,4,9);RB(43,70,4,6,10);RB(52,72,10,3,12);for(let y=38;y<90;y++)for(let x=26;x<68;x++)if((x+y*3)%9===0)P(x,y,11);
+ RB(24,30,46,6,0);txtB('ACHADOS',33,31,14);
+ RB(84,34,24,20,15);RB(86,37,20,1,0);RB(86,40,16,1,8);RB(86,43,18,1,8);RB(86,46,12,1,8);RB(98,49,5,3,5);
+ RB(218,22,30,36,14);RB(220,24,26,32,1);RB(228,30,10,12,12);RB(228,28,10,3,7);RB(226,34,6,3,6);RB(234,34,6,3,6);RB(227,35,4,1,15);RB(235,35,4,1,15);RB(232,35,2,1,6);
+ RB(230,39,6,1,7);RB(229,44,8,3,4);RB(232,45,2,1,12);RB(224,47,18,9,0);RB(238,40,5,2,6);RB(242,37,2,4,6);RB(243,33,1,2,7);RB(244,30,1,2,7);
+ RB(288,34,28,58,14);RB(290,36,24,56,6);RB(292,38,20,24,4);RB(292,64,20,26,4);RB(308,62,3,3,14);RB(286,27,32,6,0);txtB('DIRECAO',289,28,14);
+ RB(73,34,8,2,14);RB(75,36,4,12,15);RB(259,34,8,2,14);RB(261,36,4,12,15);
+}
+const fgAndar4=()=>layer(f=>{f(108,90,104,4,15);f(108,94,104,14,15);for(let x=112;x<212;x+=8)f(x,94,1,14,7);f(108,90,104,1,7);
+ f(132,87,56,3,6);f(133,88,54,1,14);for(let k=0;k<12;k++)f(135+k*4,87,2,1,0);f(158,82,5,5,11);f(159,81,3,1,15);f(122,84,3,6,15);f(122,82,3,2,14);f(196,84,3,6,15);f(196,82,3,2,14);});
+function buildAntessala(){
+ RB(0,0,W,H,0);teto([80,220]);
+ DB(0,18,W,56,14,6);RB(0,73,W,1,14);RB(0,74,W,18,6);RB(0,74,W,1,14);for(let x=0;x<W;x+=20)RB(x,76,1,14,4);RB(0,91,W,2,0);
+ for(let y=93;y<150;y++)for(let x=0;x<W;x++)P(x,y,(y===96||y===146)?14:(((x+y)&1)?4:0));
+ portaCF(2,6);
+ RB(60,30,50,30,14);RB(62,32,46,26,3);RB(62,48,46,10,2);for(let k=0;k<11;k++){RB(65+k*4,44,2,5,[0,4,1,0,6][k%5]);RB(65+k*4,42,2,2,12);}
+ RB(48,80,76,10,1);RB(50,90,72,10,1);RB(48,84,4,16,1);RB(120,84,4,16,1);RB(50,81,72,1,9);RB(52,100,2,6,0);RB(118,100,2,6,0);
+ RB(132,88,10,8,6);RB(136,66,1,22,6);RB(133,72,4,1,6);RB(137,78,4,1,6);RB(134,70,1,2,6);
+ ellB(161,36,10,10,(i,j,d)=>d>0.8?14:15);
+ RB(266,30,46,62,6);RB(268,32,20,58,4);RB(290,32,20,58,4);RB(286,58,2,4,14);RB(290,58,2,4,14);RB(272,24,34,6,0);txtB('DIRETOR',276,25,14);
+}
+const fgAnt=()=>layer(f=>{f(196,84,62,4,6);f(196,84,62,1,14);f(196,88,62,22,6);f(198,96,58,1,0);f(206,78,18,6,8);f(208,76,14,2,0);f(212,71,8,6,15);f(234,80,16,4,15);f(241,80,1,4,8);f(236,81,4,1,0);f(243,81,5,1,4);});
+function buildGabinete(){
+ RB(0,0,W,H,0);RB(0,10,W,8,8);RB(0,18,W,74,6);for(let x=0;x<W;x+=16)RB(x,18,1,74,4);RB(0,91,W,2,0);
+ for(let y=93;y<150;y++)for(let x=0;x<W;x++)P(x,y,((x+y)&1)?2:0);
+ portaCF(2,6);
+ RB(32,22,120,58,0);for(let y=24;y<78;y++)for(let x=34;x<150;x++)P(x,y,y<36?(((x+y)&1)?1:12):y<50?(((x+y)&1)?12:14):14);
+ for(let x=34;x<150;x+=6){const h=8+((x*13)%14);RB(x,78-h,6,h,8);if(x%12===0)RB(x+2,78-h+3,1,1,14);}
+ ellB(96,68,26,8,(i,j,d)=>j<0?(d>0.75?15:7):8);RB(70,68,52,3,8);RB(72,62,22,8,1);for(let y=62;y<70;y++)for(let x=72;x<94;x++)if((x+y)&1)P(x,y,9);
+ RB(91,22,2,58,0);RB(32,50,120,2,0);RB(30,80,124,3,7);
+ RB(158,40,24,44,0);RB(160,42,20,40,4);RB(158,40,24,2,14);
+ RB(248,28,68,64,7);RB(248,28,68,1,15);for(const x of [262,282,302]){ellB(x,42,7,7,(i,j,d)=>d>0.7?0:8);RB(x-1,41,2,2,15);}RB(252,58,60,12,8);for(let k=0;k<4;k++)RB(252,76+k*4,60,1,8);
+ RB(240,86,8,6,15);RB(242,88,1,2,0);RB(245,88,1,2,0);RB(246,82,2,6,0);
+}
+const fgGab=()=>layer(f=>{f(100,84,140,4,6);f(100,84,140,1,14);f(100,88,140,22,6);f(104,96,132,1,0);f(155,78,30,6,0);
+ txtWith((x,y,c)=>f(x,y,1,1,c),'DIRETOR',157,79,14);f(124,79,4,5,4);f(125,77,2,2,0);f(200,79,10,5,0);f(202,77,6,2,0);f(214,76,8,8,8);f(215,77,6,6,14);});
+function buildTelhado(){
+ RB(0,0,W,H,0);
+ for(let y=10;y<112;y++)for(let x=0;x<W;x++)P(x,y,y<34?(((x+y)&1)?1:9):y<56?(((x+y)&1)?9:12):y<80?(((x+y)&1)?12:14):14);
+ ellB(250,96,14,14,()=>14);ellB(250,96,10,10,()=>15);
+ ellB(50,100,26,26,(i,j)=>j<0?8:8);ellB(80,104,14,16,()=>8);ellB(20,106,16,10,()=>8);
+ for(let x=100;x<W;x+=8){const h=10+((x*17)%24);RB(x,112-h,8,h,0);for(let k=0;k<3;k++)if((x+k)%3===0)RB(x+2,112-h+3+k*5,1,1,14);}
+ for(let y=112;y<150;y++)for(let x=0;x<W;x++)P(x,y,((x>>4)+((y-112)>>3))&1?7:8);RB(0,112,W,2,15);
+ RB(18,84,30,28,6);RB(18,84,30,2,15);RB(20,88,26,1,4);RB(30,70,1,14,8);RB(26,70,9,1,8);
+}
 function bake(fn){IDX=new Uint8Array(W*H);fn();const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),im=g.createImageData(W,H);
  for(let i=0;i<W*H;i++){const q=RGB[IDX[i]];im.data[i*4]=q[0];im.data[i*4+1]=q[1];im.data[i*4+2]=q[2];im.data[i*4+3]=255;}g.putImageData(im,0,0);return c;}
 function layer(draw){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');draw((x,y,w,h,k)=>{g.fillStyle=PAL[k];g.fillRect(x,y,w,h);});return c;}
@@ -306,7 +433,7 @@ const fgCalc=()=>layer(f0=>{const f=(x,y,w,h,k)=>f0(x+30,y,w,h,k);
  f(245,121,18,8,11);f(266,121,17,8,11);f(263,121,3,8,6);f(246,122,4,2,15);f(230,131,74,1,12);
  f(226,135,6,2,7);f(300,135,6,2,7);f(302,131,3,2,14);f(227,131,2,2,4);f(268,122,4,4,15);f(269,123,2,1,4);
  for(const wx of [242,290])for(let j=-5;j<=5;j++)for(let i=-5;i<=5;i++){const d=i*i+j*j;if(d<=25)f(wx+i,140+j,1,1,d<=4?7:0);}});
-const ROOMS={recepcao:{yMin:116,yMax:148},calcada:{yMin:112,yMax:134},sobreloja:{yMin:116,yMax:148},andar1:{yMin:116,yMax:148},consultorio:{yMin:116,yMax:148},psico:{yMin:116,yMax:148}};
+const ROOMS={recepcao:{yMin:116,yMax:148},calcada:{yMin:112,yMax:134},sobreloja:{yMin:116,yMax:148},andar1:{yMin:116,yMax:148},jari:{yMin:116,yMax:148},refeitorio:{yMin:116,yMax:148},arquivo:{yMin:116,yMax:148},andar3:{yMin:116,yMax:148},andar4:{yMin:116,yMax:148},antessala:{yMin:116,yMax:148},gabinete:{yMin:116,yMax:148},telhado:{yMin:120,yMax:146},consultorio:{yMin:116,yMax:148},psico:{yMin:116,yMax:148}};
 
 // ---------- sete segmentos ----------
 const SEG={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abcdfg','N':'efabc','P':'abfge','-':'g'};
@@ -343,6 +470,15 @@ function icon(g,id,ox,oy,s){const f=(x,y,w,h,c)=>{g.fillStyle=PAL[c];g.fillRect(
  case 'laudoMed':f(2,1,8,10,15);f(2,1,8,1,8);f(9,1,1,10,8);f(5,3,2,5,4);f(4,4,4,2,4);f(3,9,5,1,8);break;
  case 'laudoPsi':f(2,1,8,10,15);f(2,1,8,1,8);f(9,1,1,10,8);f(4,3,1,3,0);f(7,3,1,3,0);f(5,4,2,3,0);f(3,9,5,1,8);break;
  case 'guia':f(4,0,8,9,13);f(2,1,8,9,14);f(0,2,8,9,15);f(0,2,8,1,8);f(1,4,6,1,0);f(1,6,5,1,8);f(4,8,3,2,4);break;
+ case 'formRecurso':f(3,2,8,10,9);f(1,1,8,10,15);f(2,3,6,1,8);f(2,5,6,1,8);f(2,7,4,1,8);break;
+ case 'acordao':f(2,1,8,10,15);f(9,1,1,10,8);f(3,3,6,1,0);f(3,6,6,3,4);f(4,7,4,1,15);break;
+ case 'bandeja':f(0,6,12,4,7);f(0,6,12,1,15);f(1,9,10,1,8);break;
+ case 'bandejaCheia':f(0,6,12,4,7);f(0,6,12,1,15);f(1,9,10,1,8);f(2,3,8,3,15);f(3,4,6,1,14);f(4,3,3,1,6);break;
+ case 'estampilha':f(2,2,8,8,15);for(let i=0;i<4;i++){f(2+i*2,2,1,1,0);f(2+i*2,9,1,1,0);}f(3,3,6,6,5);f(4,4,4,4,13);f(5,5,2,2,14);break;
+ case 'pastaObito':f(0,3,12,8,6);f(1,2,4,1,6);f(3,5,6,2,15);f(0,8,12,1,0);break;
+ case 'chave':f(1,4,4,4,14);f(2,5,2,2,0);f(5,5,6,2,14);f(9,7,1,2,14);f(7,7,1,2,14);break;
+ case 'psicografia':f(2,1,8,10,15);f(3,3,6,1,1);f(4,5,5,1,1);f(3,7,6,1,1);f(1,0,1,1,11);f(10,11,1,1,11);f(6,9,3,1,5);break;
+ case 'cnh':f(0,3,12,7,2);f(1,4,10,5,10);f(2,5,3,3,12);f(6,5,4,1,0);f(6,7,3,1,0);break;
  case 'cracha':f(5,0,2,3,8);f(2,2,8,10,14);f(3,3,6,1,4);f(4,5,4,4,15);f(3,10,6,1,0);break;
  }}
 
@@ -350,7 +486,13 @@ function icon(g,id,ox,oy,s){const f=(x,y,w,h,c)=>{g.fillStyle=PAL[c];g.fillRect(
 const START=()=>({room:'recepcao',x:100,y:138,face:1,inv:['pasta','nota100'],sel:null,verb:'look',pac:5,arq:0,arqSeen:[],min:482,
  f:{senhaN:false,copo:false,valdirAway:false,swapped:false,called:false,lookUp:false,done:false,waits:0,valdirWarn:0,
     visitCalc:false,arlQuest:false,jornal:false,foto:false,reqDone:false,cracha:false,orelhao:0,subiu:false,visitSob:false,copia:false,xeroxTouched:false,feitosaQuest:false,autCopia:false,fotoOK:false,declaracao:false,catracaSeen:false,catracaOk:false,ended:false,osmarQuest:false,tabela:false,laudoMed:false,laudoPsi:false,laudoMedOK:false,laudoPsiOK:false,rorsch:0,cola:false,guia:false}});
-let S=START();
+const NEWF={jariQuest:false,formPego:false,acordao:false,sistemaOk:false,silvaJari:false,multasBaixadas:false,sirene:false,recursos:0,
+ bandeja:false,servido:false,desceu:false,c1:false,c2:false,c3:false,cerberoOk:false,expGhost:false,estampilha:false,atravessou:false,pastaObito:false,elevadorOk:false,
+ neide:false,lacerdaOk:false,chave:false,relogioAberto:false,greveFim:false,cotinha:false,sessao:false,psicografia:false,
+ agendaVista:false,horaMarcada:false,esperou:false,gabineteOk:false,final:''};
+{const base=START;window.__startBase=base;}
+function STARTX(){const st=__startBase();Object.assign(st.f,JSON.parse(JSON.stringify(NEWF)));st.finais=[];return st;}
+let S=STARTX();
 const ITEMS={
  pasta:{n:'Pasta de documentos',d:'Sua pasta plástica com elástico. Dentro: RG, CPF, a carteira de motorista que vence hoje, comprovante de residência, certidão de nascimento, três fotos 3x4 e a xerox autenticada de tudo isso. Você está preparado para tudo, exceto para o que vem aí.'},
  nota100:{n:'Nota de cem reais',d:'A única nota da sua carteira. Ninguém, em toda a história do comércio brasileiro, jamais teve troco para ela.'},
@@ -372,6 +514,16 @@ const ITEMS={
  laudoMed:{n:'Laudo médico',d:'APTO. Acuidade visual: excelente para tabelas. Pressão arterial: 0 por 0 ("calmíssimo"). Pulso: ausente, porém regular. Assinado: Dr. Rubens.'},
  laudoPsi:{n:'Laudo psicológico',d:'APTO, com uma ressalva: "excesso de normalidade". Assinado: Dra. Ivete, com uma ponta de inveja.'},
  guia:{n:'Guia de encaminhamento',d:'Guia em três vias (branca, amarela e rosa) encaminhando o processo à JARI, 2º andar. Motivo: "constam 1.987 multas do veículo Chevette marrom em nome do falecido".'},
+ certidao:{n:'Certidão de Nada Consta',d:'Certidão Negativa: "NADA CONSTA em nome de José K. Cândido." Nem multa, nem óbito, nem pendência. É o documento mais bonito que você já viu.'},
+ formRecurso:{n:'Formulário de recurso',d:'Formulário de recurso à JARI, em três vias com carbono no meio. O campo "PEDIDO" tem duas linhas: espaço suficiente para uma esperança curta.'},
+ acordao:{n:'Acórdão da JARI',d:'Acórdão nº 1987/1987: "INDEFERIDO o pedido de manutenção das multas. Em consequência, ficam as multas CANCELADAS." Com catorze carimbos, um para cada estado de espírito do relator.'},
+ bandeja:{n:'Bandeja vazia',d:'Bandeja de plástico bege, com marcas de garfo de várias gerações.'},
+ bandejaCheia:{n:'Bandeja com almoço',d:'Bandeja com o prato do dia: arroz, feijão e memorando à milanesa. Ainda morna. Ninguém em sã consciência comeria isso. Ninguém vivo, pelo menos.'},
+ estampilha:{n:'Estampilha',d:'Selo de taxa antigo, roxo, com a efígie de um ministro que ninguém lembra. No Reino dos Mortos, é a única moeda aceita.'},
+ pastaObito:{n:'Pasta de óbito',d:'Pasta parda com fita preta: "CÂNDIDO, José K. — ÓBITO — 12/03/1987". Dentro: "Causa: queda de objeto não identificado sobre o telhado. Corpo: não localizado. Identificação: automática, pelo CPF mais próximo disponível."'},
+ chave:{n:'Chave do relógio de ponto',d:'Chave pequena de latão com etiqueta: "PROVA — SINDICÂNCIA 1987/001". Abre o relógio de ponto do terceiro andar.'},
+ psicografia:{n:'Despacho psicografado',d:'"Revogo o óbito de José K. Cândido, lavrado por erro do sistema. Despacho no gabinete, às 16h59, conforme agenda." Assinado, em letra trêmula, pelo Diretor Dr. Anselmo Brás (falecido). Firma reconhecida por convênio.'},
+ cnh:{n:'Carteira de motorista',d:'Sua carteira de motorista, renovada às 16h59. Validade: dez anos. Foto: um retrato pintado à mão, com bigode daliniano.'},
  cracha:{n:'Crachá de visitante',d:'Crachá plastificado. VISITANTE. Nome: José K. Cândido. Categoria: FALECIDO. Validade: até as 17h.'}};
 const ARQ={
  furto:'Tentativa de subtração de senha preferencial de idoso, em flagrante, diante da segurança terceirizada. O requerente foi encaminhado à calçada, onde os despachantes o receberam como a um filho pródigo.',
@@ -391,6 +543,28 @@ const ARQ={
  carimbo:'Falsificação de laudo médico: o requerente declarou-se apto com o carimbo do próprio perito. A perícia constatou que, de fato, ele estava apto, o que só agravou a situação.',
  mancha:'Laudo psicológico: INAPTO. Motivo: hostilidade a manchas de tinta. O requerente foi encaminhado a tratamento, com previsão de vaga em 2034.',
  cola:'Uso de cola em avaliação psicológica. A cola, aliás, estava certa. A Dra. Ivete reconheceu a letra do Seu Osmar e passou a desconfiar de toda a carreira dele.',
+ estige:'Ingestão de água do Estige. O requerente esqueceu o próprio CPF, o que, aqui embaixo, é considerado bom senso, mas lá em cima é crime de falsidade por omissão.',
+ cerbero:'Transposição de balcão de atendimento triplo. As três cabeças do protocolista indeferiram o requerente em uníssono, em três vias.',
+ pastaAlheia:'Extravio de processo alheio. O requerente saiu do Arquivo Morto com a pasta de um homônimo sem acento, que agora mora na casa dele e paga as contas dele, com pontualidade.',
+ alavanca:'Acionamento de alavanca com a inscrição NÃO MEXER. O prédio inteiro desceu dois andares. Ninguém reclamou: o subsolo é mais fresco.',
+ piquete:'Furar piquete. O requerente foi expulso do sindicato do qual nunca fez parte, numa assembleia com quórum de mortos.',
+ megafone:'Apropriação de megafone sindical. O requerente, sem querer, convocou uma greve geral. O país parou por três dias e ninguém notou a diferença.',
+ corregedor:'Ameaça a corregedor. O corregedor abriu sindicância contra o requerente, contra si mesmo e, por precaução, contra o próprio espelho.',
+ zumbis:'Perturbação do horário de almoço. O grito do requerente fez o Dr. Deodoro engolir um memorando inteiro. O memorando foi indeferido no estômago.',
+ furaFila:'Furar a fila do refeitório, considerado crime hediondo pelo Regimento Interno de 1949. Os mortos têm paciência infinita, exceto com quem fura fila.',
+ ponto:'Ao bater o ponto, o requerente foi efetivado como servidor público. O processo de cidadão foi arquivado por perda de objeto. A posse foi às 12h01; a aposentadoria, às 12h02.',
+ marmita:'Subtração de marmita de relator. O Dr. Deodoro indeferiu a digestão do requerente, que até hoje não consegue almoçar.',
+ vela:'Interrupção de sessão mediúnica. Ao soprar a vela, o requerente deixou um espírito preso entre o quarto e o quinto andar, onde ele agora divide o elevador com o Seu Lauro.',
+ copo:'Manipulação indevida do copo da sessão. O copo soletrou "A-R-Q-U-I-V-E-S-E", e assim foi feito.',
+ charlatanismo:'Ofensa a servidora concursada de cargo transcendental. Dona Cotinha foi aprovada em primeiro lugar no concurso de 1979, com prova escrita e prova psicografada.',
+ ofelia:'Ingresso em gabinete fora da hora marcada. A secretária da Direção, sem levantar da cadeira, arquivou o requerente com um único olhar por cima dos óculos.',
+ cadeira:'Usurpação de função: o requerente sentou na cadeira do Diretor e foi imediatamente nomeado, empossado, investigado e exonerado, tudo em onze segundos.',
+ tomada:'Desligamento não autorizado do Sistema. O Brasil inteiro voltou a 1987 por onze segundos. Ninguém percebeu a diferença.',
+ agenda:'Rasura em agenda oficial da Direção. O requerente tentou se encaixar num horário mais cedo e acabou marcado para 12 de março de 1987, às 03h12.',
+ toga:'Uso indevido de carimbo de órgão colegiado: o requerente indeferiu o próprio relator. O relator recorreu. O recurso foi indeferido por ele mesmo, o que gerou um paradoxo e um feriado.',
+ formatar:'Tentativa de formatação do banco de dados estadual. O sistema obedeceu parcialmente e apagou apenas o requerente, que agora não consta nem como falecido.',
+ silva:'Desvelamento não autorizado de servidor terceirizado. Sob o boné havia uma antena. O requerente foi gentilmente convidado a esquecer o que viu, e esqueceu, junto com o próprio endereço.',
+ conselheiro:'Ocupação de cadeira de conselheiro falecido, que ainda vota. O conselheiro votou pela expulsão do requerente, por unanimidade de um.',
  faixa:'Travessia de pedestre fora da faixa (Art. 254 do Código de Trânsito). O requerente foi autuado por um agente do próprio Detran, que saiu do prédio pela primeira vez em anos só para isso.'};
 const TOTAL_ARQ=40,PROTO_ARQ=Object.keys(ARQ).length;
 
@@ -422,6 +596,8 @@ const SFX={
  flash(){const t=ac.currentTime;noise(t,0.04,0.8,5000,1);sq(t,1800,.05,.06,sfxG,'square');noise(t+0.06,0.4,0.15,8000,2);},
  alarm(){const t=ac.currentTime;for(let i=0;i<6;i++){sq(t+i*0.2,1500,.1,.06,sfxG);sq(t+i*0.2+.1,1100,.1,.06,sfxG);}},
  whistle(){const t=ac.currentTime;sq(t,2600,.35,.05,sfxG,'sine');sq(t+.4,2600,.6,.05,sfxG,'sine');},
+ sirene(){const t=ac.currentTime;const o=ac.createOscillator(),g=ac.createGain();o.type=pcMode?'square':'sawtooth';o.frequency.setValueAtTime(300,t);o.frequency.linearRampToValueAtTime(900,t+1.2);o.frequency.linearRampToValueAtTime(900,t+2.2);o.frequency.linearRampToValueAtTime(300,t+3.4);g.gain.setValueAtTime(0.05,t);g.gain.setValueAtTime(0.05,t+3.2);g.gain.linearRampToValueAtTime(0.0001,t+3.5);o.connect(g);g.connect(sfxG);o.start(t);o.stop(t+3.6);},
+ beep(){const t=ac.currentTime;sq(t,1200,.04,.04,sfxG);},
  ring(){const t=ac.currentTime;for(let i=0;i<8;i++)sq(t+i*0.05,i%2?900:1100,.05,.03,sfxG);}};
 function sfx(n){if(ac&&soundOn)try{SFX[n]();}catch(e){}}
 // "Tema da espera": bossa de elevador que desafina a cada repetição
@@ -444,8 +620,12 @@ function startMusic(){initAudio();if(!ac)return;if(ac.state==='suspended')ac.res
 const $=id=>document.getElementById(id);
 const COL={J:['JOSÉ','#0000AA'],V:['VALDIR, O SEGURANÇA','#555555'],M:['DONA MARLENE','#AA00AA'],E:['SEU EXPEDITO','#AA5500'],T:['TOTEM','#000000'],
  A:['SEU ARLINDO, DESPACHANTE','#00AA00'],Pm:['SEU NONATO, DA PAMONHA','#AA0000'],Bn:['BENÉ, DA BANCA','#00AAAA'],Ti:['SEU TIÃO, LAMBE-LAMBE','#5555FF'],
- Ce:['DONA CÉLIA, DA XEROX','#AA0000'],Be:['BETO FOTO, RETRATISTA','#00AAAA'],Fe:['DR. FEITOSA, TABELIÃO','#555555'],L:['SEU LAURO (DE DENTRO DO ELEVADOR)','#AA00AA'],Ca:['CATRACA','#000000'],Os:['SEU OSMAR, DO PROTOCOLO','#00AA00'],Ru:['DR. RUBENS, MÉDICO PERITO','#0000AA'],Iv:['DRA. IVETE, PSICÓLOGA','#AA00AA'],N:null};
-const mk=w=>t=>({w,t});const N=mk('N'),J=mk('J'),V=mk('V'),M=mk('M'),E=mk('E'),T=mk('T'),A=mk('A'),Pm=mk('Pm'),Bn=mk('Bn'),Ti=mk('Ti'),Ce=mk('Ce'),Be=mk('Be'),Fe=mk('Fe'),L=mk('L'),Ca=mk('Ca'),Os=mk('Os'),Ru=mk('Ru'),Iv=mk('Iv');
+ Ce:['DONA CÉLIA, DA XEROX','#AA0000'],Be:['BETO FOTO, RETRATISTA','#00AAAA'],Fe:['DR. FEITOSA, TABELIÃO','#555555'],L:['SEU LAURO (DE DENTRO DO ELEVADOR)','#AA00AA'],Ca:['CATRACA','#000000'],Os:['SEU OSMAR, DO PROTOCOLO','#00AA00'],Ru:['DR. RUBENS, MÉDICO PERITO','#0000AA'],Iv:['DRA. IVETE, PSICÓLOGA','#AA00AA'],
+ De:['DR. DEODORO, RELATOR DA JARI','#000000'],Zu:['DONA ZULEIDE, SECRETÁRIA DA JARI','#AA5500'],Si:['TÉCNICO SILVA, SUPORTE DO SISTEMA','#00AA00'],Gr:['DONA GRAÇA, MERENDEIRA','#555555'],
+ Cb:['CÉRBERO, PROTOCOLISTA DE TRÊS GUICHÊS','#AA0000'],Zf:['DONA ZEFA, PRESIDENTA DA ASSOCIAÇÃO DOS MORTOS','#AA00AA'],Eg:['SEU EXPEDITO (O ESPÍRITO)','#00AAAA'],
+ Cr:['CARONTE, ARQUIVISTA','#555555'],Lc:['DR. LACERDA, CORREGEDOR','#0000AA'],Ne:['COMPANHEIRA NEIDE, DO SINDICATO','#AA0000'],
+ Ct:['DONA COTINHA, MÉDIUM CONCURSADA','#AA00AA'],Di:['O DIRETOR, DR. ANSELMO (O ESPÍRITO)','#00AAAA'],Of:['DONA OFÉLIA, SECRETÁRIA DA DIREÇÃO','#AA5500'],Sy:['O SISTEMA','#00AA00'],Ar:['SEU ARLINDO','#00AA00'],N:null};
+const mk=w=>t=>({w,t});const N=mk('N'),J=mk('J'),V=mk('V'),M=mk('M'),E=mk('E'),T=mk('T'),A=mk('A'),Pm=mk('Pm'),Bn=mk('Bn'),Ti=mk('Ti'),Ce=mk('Ce'),Be=mk('Be'),Fe=mk('Fe'),L=mk('L'),Ca=mk('Ca'),Os=mk('Os'),Ru=mk('Ru'),Iv=mk('Iv'),De=mk('De'),Zu=mk('Zu'),Si=mk('Si'),Gr=mk('Gr'),Cb=mk('Cb'),Zf=mk('Zf'),Eg=mk('Eg'),Cr=mk('Cr'),Lc=mk('Lc'),Ne=mk('Ne'),Ct=mk('Ct'),Di=mk('Di'),Of=mk('Of'),Sy=mk('Sy'),Ar=mk('Ar');
 const sleep=ms=>new Promise(r2=>setTimeout(r2,ms));
 let advance=null;
 function say(lines){if(!Array.isArray(lines))lines=[lines];return new Promise(async res=>{
@@ -464,7 +644,7 @@ function escapeHtml(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>'
 
 // ================= MOVIMENTO E TRANSIÇÕES =================
 let walk=null,walkT=0,fade=0,fadeTarget=0,fadeRes=null,flashT=0;
-function walkTo(x,y){const R=ROOMS[S.room];x=Math.max(10,Math.min(310,x));y=Math.max(R.yMin,Math.min(R.yMax,y));
+function walkTo(x,y){const R=ROOMS[S.room];x=Math.max(10,Math.min(310,x));if(S.room==='arquivo')x=S.f.atravessou?Math.max(194,x):Math.min(144,x);y=Math.max(R.yMin,Math.min(R.yMax,y));
  if(walk&&walk.res)walk.res(false);return new Promise(res=>{walk={x,y,res};});}
 function fadeTo(v){return new Promise(res=>{if(fade===v)return res();fadeTarget=v;fadeRes=res;});}
 async function go(room,x,y){sfx('door');await fadeTo(1);S.room=room;S.x=x;S.y=y;walk=null;await fadeTo(0);
@@ -473,6 +653,13 @@ async function go(room,x,y){sfx('door');await fadeTo(1);S.room=room;S.x=x;S.y=y;
  const FIRST={andar1:[N('Primeiro andar: Divisão de Habilitação. O corredor cheira a álcool, papel úmido e mimeógrafo.'),
    N('No guichê do Protocolo, atrás de torres de processos, um servidor se move com a lentidão de um continente.')],
   consultorio:[N('O consultório do médico perito: azulejo branco, tabela de letras, uma maca e um esqueleto de plástico que parece prestar atenção.')],
+  arquivo:[N('Subsolo. O monta-cargas se abre para um lugar que não deveria caber debaixo de um prédio: estantes de pastas até onde a vista alcança, um rio escuro e o murmúrio de muita gente esperando.'),N('O Arquivo Morto. Ou, como diz uma placa escrita à mão: "REINO DOS MORTOS — ATENDIMENTO DE SEGUNDA A SEXTA".')],
+  andar4:[N('Quarto andar: Seção de Deliberações Transcendentais. Papel de parede roxo, cheiro de incenso e de carbono, velas acesas em plena tarde.'),N('À cabeceira de uma mesa coberta de branco, uma senhora de turbante folheia um processo de olhos fechados.')],
+  antessala:[N('A antessala da Direção. Dourado gasto, carpete vermelho e um silêncio de museu fechado para reforma.'),N('Atrás de uma máquina de escrever, uma secretária datilografa a mesma linha desde 1987.')],
+  gabinete:[N('O gabinete da Direção. Uma mesa enorme, uma cadeira vazia e, na parede do fundo, um computador do tamanho de um guarda-roupa, cheio de fitas girando e luzinhas piscando.'),N('Pela janela, na luz alaranjada das cinco da tarde, você vê o telhado. E, coberta por uma lona azul e por trinta e nove anos de pombos, uma nave.')],
+  andar3:[L('Terceiro andar. Daqui pra cima eu não vou: o elevador é sindicalizado e está em greve.'),N('Terceiro andar: Corregedoria e Sindicato. Faixas vermelhas, um megafone e um piquete de servidores pálidos guardando a escada.')],
+  jari:[N('Segundo andar: JARI, Junta Administrativa de Recursos de Infrações. Madeira escura, brasão, carpete vermelho e um silêncio de tribunal.'),N('No centro da mesa, entre duas cadeiras vazias, um relator de toga indefere alguma coisa, por hábito, mesmo sem ninguém na frente.')],
+  refeitorio:[N('O refeitório dos servidores. Azulejo, bandejas, cheiro de feijão e de mimeógrafo.'),N('Nas mesas, os servidores almoçam em silêncio, mastigando devagar, com os olhos brancos e os braços esticados para a frente.'),N('E então você entende. O Seu Osmar não é uma figura de linguagem. Nenhum deles é.')],
   psico:[N('A sala do psicotécnico: paredes cor de malva, um divã que ninguém sabe para que serve e um cavalete com pranchas de manchas de tinta.')]};
  if(FIRST[room]&&!S.f['v_'+room]){S.f['v_'+room]=true;await say(FIRST[room]);}
  if(room==='sobreloja'&&!S.f.visitSob){S.f.visitSob=true;S.min+=5;await say([N('Sobreloja. Um mezanino de carpete verde que já foi novo em algum governo.'),
@@ -496,7 +683,7 @@ function arquivar(id){return new Promise((res,rej)=>{sfx('arq');sfx('stamp');
  $('arq').querySelector('.why').textContent=ARQ[id];$('arq').querySelector('.cnt').textContent='Processos arquivados: '+S.arq+' de '+TOTAL_ARQ;
  $('arq').classList.remove('hide');
  $('arec').onclick=()=>{$('arq').classList.add('hide');S=JSON.parse(snap);S.arq=keep.arq;S.arqSeen=keep.arqSeen;syncDerived();save();rej(new Arquivado());};
- $('arst').onclick=()=>{$('arq').classList.add('hide');S=START();S.arq=keep.arq;S.arqSeen=keep.arqSeen;syncDerived();save();rej(new Arquivado());};});}
+ $('arst').onclick=()=>{$('arq').classList.add('hide');S=STARTX();S.arq=keep.arq;S.arqSeen=keep.arqSeen;syncDerived();save();rej(new Arquivado());};});}
 const tieWord=()=>['desfeita','quase uma bandeira branca','pendurada como uma promessa de campanha','frouxa','levemente torta','impecável'][S.pac];
 
 // ---------- hotspots ----------
@@ -520,6 +707,10 @@ const HS=[
    cola:()=>say(N('Você relê a cola. "Nunca veja bicho, mãe ou morte." Parece um bom conselho para a vida em geral.')),
    laudoMed:()=>say(N('Pressão zero por zero. Você leva dois dedos ao pescoço, procura o pulso e decide não procurar mais.')),
    laudoPsi:()=>say(N('"Excesso de normalidade." É o maior elogio que você já recebeu.')),
+   certidao:()=>say(N('NADA CONSTA. Você lê de novo. NADA CONSTA. É o documento mais bonito que você já viu.')),
+   cnh:()=>say(N('Sua carteira renovada. Na foto, o retrato pintado pelo Beto. Ninguém vai notar. Ninguém nunca nota.')),
+   psicografia:()=>say(N('A letra do Diretor, trêmula e elegante, pela mão da Dona Cotinha. A firma está reconhecida. Por convênio.')),
+   pastaObito:()=>say(N('"Identificação: automática, pelo CPF mais próximo disponível." Você tinha cinco anos. E morava perto demais.')),
    guia:()=>say(N('Mil novecentas e oitenta e sete multas. De um carro que você nunca teve. Em nome de um morto que você é.')),
    pasta:()=>say(N('Você confere a pasta pela décima vez. Está tudo lá. Isso, aqui, não quer dizer nada.'))}},
  // ---- RECEPÇÃO ----
@@ -802,6 +993,219 @@ const HS=[
    cracha:()=>say(Iv('"Falecido". Negação, provavelmente.')),
    laudoMed:()=>say(Iv('Pressão zero por zero. Um homem sem pressão. Fascinante.')),
    declaracao:()=>say(Iv('Precisar declarar que está vivo já diz muito sobre o senhor.'))}},
+ // ---- JARI ----
+ {id:'desceJ',room:'jari',n:'Escada (descer)',rect:()=>[2,32,24,60],walk:[18,122],exit:['andar1',300,122],look:()=>say(N('A escada de volta ao primeiro andar, ao Protocolo e ao Seu Osmar.'))},
+ {id:'zuleide',room:'jari',n:'Dona Zuleide',rect:()=>S.f.sirene?null:[48,50,24,34],walk:[62,122],
+  look:()=>say(N('Dona Zuleide, secretária da JARI. Cabelo louro armado, tricô no colo e a serenidade de quem já protocolou o fim do mundo duas vezes.')),
+  talk:talkZuleide,take:()=>say(Zu('Opa, opa. Aqui ninguém pega ninguém. A gente protocola.')),
+  item:{guia:entregaGuia,formRecurso:()=>say(Zu('Preenchido, é com o relator. Eu só entrego e recolho.')),
+   acordao:()=>say(Zu('Acórdão tem que ser registrado no sistema, meu bem. O terminal é ali.')),
+   cracha:()=>say(Zu('Falecido? Ah, mais um. A gente tem muitos.')),troco:()=>say(Zu('Gorjeta não, meu bem. Eu sou concursada.'))}},
+ {id:'telefoneJ',room:'jari',n:'Telefone',rect:()=>[76,76,12,8],walk:[80,122],
+  look:()=>say(N('Um telefone vermelho de disco. Na etiqueta: "SUPORTE — RAMAL 1987".')),take:chamarSilva,talk:chamarSilva},
+ {id:'escaninhos',room:'jari',n:'Escaninhos',rect:()=>[34,32,56,30],walk:[62,122],
+  look:()=>say(N('Escaninhos de madeira, cada um com o nome de um conselheiro. Três deles têm cruzinhas ao lado do nome. Continuam recebendo correspondência.')),
+  take:()=>say(Zu('Escaninho dos outros não, meu bem.'))},
+ {id:'deodoro',room:'jari',n:'Dr. Deodoro',rect:()=>S.f.sirene?null:[160,44,22,30],walk:[170,124],
+  look:()=>say(N('Dr. Deodoro, relator da JARI. Toga preta, peitilho branco, careca lustrosa e catorze carimbos de INDEFERIDO enfileirados à sua frente, como dentes.')),
+  talk:talkDeodoro,take:()=>say(De('INDEFERIDO.')),
+  item:{formRecurso:julgarRecurso,guia:()=>say(De('Guia de encaminhamento. INDEFERIDA. Mas o processo já está aqui, então tanto faz.')),
+   acordao:()=>say(De('Não me mostre isso. Eu ainda estou me recuperando.')),
+   cracha:()=>say(De('Falecido? INDEFERIDO.')),declaracao:()=>say(De('Declaração de vida? INDEFERIDA.')),
+   troco:()=>say(De('Suborno? INDEFERIDO. E, se fosse deferido, seria pouco.'))}},
+ {id:'carimbosJ',room:'jari',n:'Carimbos do relator',rect:()=>[186,60,20,12],walk:[196,124],
+  look:()=>say(N('Catorze carimbos de INDEFERIDO, em catorze fontes diferentes: gótica, romana, cursiva, bastão, uma com serifa triste e uma em braile.')),
+  take:async()=>{await say([N('Você pega um carimbo, molha na almofada e, num gesto de pura justiça poética, carimba a testa do relator.'),De('...INDEFERIDO?')]);await arquivar('toga');}},
+ {id:'cadeiraVazia',room:'jari',n:'Cadeira com paletó',rect:()=>[122,44,16,28],walk:[132,124],
+  look:()=>say(N('A cadeira do conselheiro da esquerda. Sobre ela, um paletó cinza dobrado. Na plaquinha: "CONSELHEIRO HONÓRIO — 1987". Às vezes o paletó se mexe, como se alguém se ajeitasse.')),
+  take:async()=>{await say([N('Você se senta na cadeira vaga para descansar um pouco. O paletó se dobra sozinho sobre o seu ombro.'),N('Uma voz fria, de muito longe, diz: "Voto pela expulsão."')]);await arquivar('conselheiro');}},
+ {id:'terminalJ',room:'jari',n:'Terminal',rect:()=>[244,54,30,30],walk:[256,124],
+  look:()=>say(N(S.f.sistemaOk?'O terminal antigo, de fósforo verde, agora ligado. O cursor pisca, esperando comandos digitados.':'Terminal de fósforo verde, modelo 1984. Na tela, piscando em vermelho: "SISTEMA FORA DO AR".')),
+  take:usarTerminal,talk:usarTerminal,item:{acordao:usarTerminal}},
+ {id:'silva',room:'jari',n:'Técnico Silva',rect:()=>S.f.silvaJari?[252,84,16,42]:null,walk:[238,126],
+  look:()=>say(N('Técnico Silva, do suporte. Uniforme azul-claro, boné, maleta de ferramentas. A pele dele tem um tom levemente esverdeado, que você atribui à luz do monitor. Ele pisca com as duas pálpebras ao mesmo tempo, mas na horizontal.')),
+  talk:talkSilvaJ,take:async()=>{await say([N('Você puxa o boné do Técnico Silva, por pura curiosidade.'),N('Por baixo, uma pequena antena se recolhe, envergonhada.'),Si('Isto... é um aparelho auditivo. Muito moderno.')]);await arquivar('silva');},
+  item:{acordao:()=>say(Si('Isso deve ser registrado no terminal. Eu apenas o mantenho funcionando. Há muito, muito tempo.')),cracha:()=>say(Si('Falecido. Curioso. Conheço o seu CPF. Não pessoalmente.'))}},
+ {id:'portaRef',room:'jari',n:'Porta do refeitório',rect:()=>[276,30,40,62],walk:[294,122],
+  look:()=>say(N(S.f.sirene?'A porta do refeitório, agora aberta. Lá de dentro vêm o barulho de talheres e um gemido coletivo e ritmado.':'Porta do refeitório dos servidores. Placa: "ABERTO DAS 12H ÀS 14H. PROIBIDA A ENTRADA DE CIDADÃOS VIVOS".')),
+  take:async()=>{if(!S.f.sirene)return say(N('Trancada. Ainda não é meio-dia. Aqui, o almoço é a única coisa que começa na hora.'));await go('refeitorio',18,122);}},
+ // ---- REFEITÓRIO ----
+ {id:'voltaJ',room:'refeitorio',n:'Porta (voltar à JARI)',rect:()=>[2,32,24,60],walk:[18,122],exit:['jari',294,122],look:()=>say(N('A porta de volta à JARI, agora vazia.'))},
+ {id:'graca',room:'refeitorio',n:'Dona Graça',rect:()=>[58,44,26,30],walk:[70,122],
+  look:()=>say(N('Dona Graça, merendeira. Touca, avental e a pele da cor do purê. Serve a comida com uma concha, em movimentos lentos e perfeitos, como uma máquina antiga.')),
+  talk:talkGraca,take:()=>say(Gr('Uuuh... nããão...')),
+  item:{bandeja:talkGraca,bandejaCheia:()=>say(Gr('Uuuh... já... ser...vi...do...')),cracha:()=>say(Gr('Fa...le...ci...do... bem...vin...do...')),
+   troco:()=>say(Gr('Uuuh... vale...re...fei...ção... não... di...nhei...ro...'))}},
+ {id:'panelas',room:'refeitorio',n:'Panelas do bufê',rect:()=>[26,48,90,26],walk:[70,122],
+  look:()=>say(N('Quatro panelões: arroz, feijão, angu e um memorando à milanesa, empanado com capricho. O vapor tem cheiro de carbono.')),
+  take:async()=>{await say([N('Você se adianta para servir a si mesmo, furando a fila invisível dos mortos...'),N('Todas as cabeças do refeitório se viram para você, ao mesmo tempo, com um estalo de pescoço.')]);await arquivar('furaFila');}},
+ {id:'bandejas',room:'refeitorio',n:'Pilha de bandejas',rect:()=>[110,76,18,12],walk:[118,122],
+  look:()=>say(N('Uma pilha de bandejas de plástico bege. A de cima tem marcas de dente.')),
+  take:async()=>{if(S.f.bandeja)return say(N('Uma bandeja por servidor. E você nem é servidor.'));S.f.bandeja=true;addItem('bandeja');S.sel='bandeja';S.verb='item';await say(N('Você pega uma bandeja, com a naturalidade de quem almoça aqui há trinta e nove anos.'));}},
+ {id:'ponto',room:'refeitorio',n:'Relógio de ponto',rect:()=>[122,38,28,30],walk:[136,122],
+  look:()=>say(N('Um relógio de ponto com cartões. Os ponteiros marcam 03h12. Os cartões, todos, têm só a marcação de entrada: 12/03/1987.')),
+  take:async()=>{await say([N('Você pega um cartão em branco e bate o ponto. CLUNC.'),N('O relógio imprime: "ENTRADA". Uma luz verde acende. Você acaba de ser efetivado.')]);await arquivar('ponto');}},
+ {id:'cardapio',room:'refeitorio',n:'Cardápio',rect:()=>[150,24,46,26],
+  look:()=>say(N('PRATO DO DIA: arroz, feijão e memorando à milanesa. SOBREMESA: gelatina de carimbo. Embaixo, menor: "Cardápio válido desde 12/03/1987".'))},
+ {id:'zumbis',room:'refeitorio',n:'Servidores almoçando',rect:()=>[148,68,116,28],walk:[200,124],
+  look:()=>say(N('Ali estão eles, de olhos brancos: Dr. Deodoro, ainda de toga; Dona Zuleide, com o tricô; Dr. Rubens, com um biscoito de polvilho; e uma senhora do Arquivo que você nunca viu. Mastigam em silêncio, sem engolir nada.')),
+  talk:async()=>{const o=await choose([{id:'oi',t:'Boa tarde a todos!'},{id:'grita',t:'SOCORRO! ZUMBIS!',tag:'perder a paciência'},{id:'no',t:'Melhor não incomodar.'}]);
+   if(o.id==='no')return;await say(J(o.t));
+   if(o.id==='oi')return say([N('Todos param de mastigar. Quatro pares de olhos brancos se viram para você.'),N('"Vi...vo...", murmura alguém. Depois de um tempo, voltam a mastigar. Você não foi aprovado.')]);
+   await say(N('O grito ecoa nos azulejos. Os talheres param no ar.'));await arquivar('zumbis');},
+  take:async()=>{await say([N('Você estende a mão e pega a marmita do Dr. Deodoro, só para ver o que tem dentro.'),De('IN...DE...FE...RI...DO.')]);await arquivar('marmita');}},
+ {id:'osmarR',room:'refeitorio',n:'Seu Osmar',rect:()=>[248,84,16,42],walk:[236,126],
+  look:()=>say(N('Seu Osmar, de pé ao lado do monta-cargas, com os braços esticados e os olhos brancos. Agora, sem o vidro do guichê, você vê que ele também tem uma etiqueta de patrimônio na nuca.')),
+  talk:talkOsmarR,take:()=>say(Os('Não... ar...ran...ca... o... ou...tro... bra...ço.')),
+  item:{bandejaCheia:levaAlmoco,bandeja:()=>say(Os('Va...zi...a. Al...mo...ço... é... com... a... Gra...ça.')),
+   cracha:()=>say(Os('Fa...le...ci...do. Sim. Mas... sem... al...mo...ço... nin...guém... des...ce.'))}},
+ {id:'montaCargas',room:'refeitorio',n:'Monta-cargas',rect:()=>[266,30,40,52],walk:[284,122],
+  look:()=>say(N('Um monta-cargas de aço, com a placa "CARGA". Desce direto ao subsolo, ao Arquivo Morto. Pelo vão, sobe um vento frio e um murmúrio de muita gente.')),
+  take:async()=>{if(!S.f.desceu)return say(Os('Só... des...ce... quem... le...va... o... al...mo...ço... do... ar...qui...vo.'));await go('arquivo',20,124);}},
+ // ---- SUBSOLO: ARQUIVO MORTO ----
+ {id:'sobeRef',room:'arquivo',n:'Monta-cargas',rect:()=>S.f.atravessou?null:[4,30,26,52],walk:[20,124],exit:['refeitorio',284,122],
+  look:()=>say(N('O monta-cargas por onde você desceu. Lá em cima, o refeitório. Aqui embaixo, todo o resto.'))},
+ {id:'estantesA',room:'arquivo',n:'Estantes do Arquivo Morto',rect:()=>[0,18,320,74],
+  look:()=>say(N('Estantes de pastas até o teto, e o teto não tem fim. Algumas pastas respiram. Outras roncam. Nas lombadas, nomes e anos: 1951, 1962, 1974, 1987, 1987, 1987.')),
+  take:()=>say(N('Você puxa uma pasta qualquer. De dentro, uma voz sonolenta pede silêncio. Você devolve.'))},
+ {id:'cerbero',room:'arquivo',n:'Cérbero, o protocolista',rect:()=>[34,36,66,40],walk:[66,124],
+  look:()=>say(N('Um balcão com três guichês e três cabeças idênticas: uma de óculos, uma dormindo e uma muito brava. É o mesmo servidor, triplicado pela necessidade do serviço. Placas: 1 — NOME. 2 — SENHA. 3 — ÓBITO.')),
+  talk:talkCerbero,
+  take:async()=>{await say(N('Você tenta pular o balcão triplo enquanto a cabeça do meio cochila...'));await arquivar('cerbero');},
+  item:{senhaN:async()=>{if(S.f.c2)return say(Cb('Guichê 2: senha já registrada.'));S.f.c2=true;delItem('senhaN');sfx('stamp');await say(Cb('Guichê 2: senha N-847. Chamada. Atendida. Consta.'));await checkCerbero();},
+   cracha:async()=>{if(S.f.c3)return say(Cb('Guichê 3: óbito já comprovado.'));S.f.c3=true;sfx('stamp');await say(Cb('Guichê 3: crachá de visitante, categoria FALECIDO. Óbito comprovado por documento oficial. Consta.'));await checkCerbero();},
+   declaracao:()=>say(Cb('Guichê 3: declaração de VIDA? Aqui embaixo? Que falta de tato.')),
+   pastaObito:()=>say(Cb('Guichê 3: pasta já protocolada. Leve-a com o senhor. Lá em cima vão precisar.'))}},
+ {id:'zefa',room:'arquivo',n:'Dona Zefa',rect:()=>[104,68,18,28],walk:[118,124],
+  look:()=>say(N('Dona Zefa, presidenta da Associação dos Moradores do Arquivo Morto. Translúcida, de chapéu com véu, falecida em 1962. Preside a mesa com uma sineta e um apetite de 64 anos.')),
+  talk:talkZefa,take:()=>say(N('A sua mão atravessa o ombro de Dona Zefa. Ela sente cócegas e protesta, educadamente.')),
+  item:{bandejaCheia:almocoZefa,troco:()=>say(Zf('Dinheiro aqui embaixo não vale nada, meu filho. Tudo mudou de nome tantas vezes que ninguém mais sabe o que é.')),
+   cracha:()=>say(Zf('Falecido! Seja bem-vindo à Associação. A mensalidade é de uma estampilha. Brincadeira. Ou não.'))}},
+ {id:'expGhost',room:'arquivo',n:'Seu Expedito (?)',rect:()=>[124,68,18,28],walk:[130,124],
+  look:()=>say(N('Sentado à mesa da Associação, translúcido e muito à vontade, está... o Seu Expedito. O mesmo que dorme na recepção, lá em cima.')),
+  talk:talkExpGhost,take:()=>say(Eg('Opa! Sem mãos, moço. Já me roubaram uma senha hoje. Brincadeira.'))},
+ {id:'caronte',room:'arquivo',n:'Caronte, o arquivista',rect:()=>S.f.atravessou?[166,92,24,38]:[150,92,24,38],get walk(){return S.f.atravessou?[196,124]:[144,124];},
+  look:()=>say(N('Caronte, arquivista. Capuz preto, guarda-pó, uma vara comprida e um carrinho de pastas que flutua sobre o Estige como uma barca. Cobra a travessia em estampilha, desde a reforma monetária de 1967.')),
+  talk:talkCaronte,take:()=>say(Cr('Encoste em mim de novo e eu arquivo o senhor.')),
+  item:{estampilha:atravessar,troco:()=>say(Cr('Dinheiro? Aqui embaixo? Isso mudou de nome sete vezes desde que eu cheguei. Só estampilha.')),
+   nota100:()=>say(Cr('Só estampilha.')),pastaObito:()=>say(Cr('Achou o que procurava. Poucos acham.'))}},
+ {id:'rio',room:'arquivo',n:'O Estige',rect:()=>[150,92,38,58],get walk(){return S.f.atravessou?[194,128]:[146,128];},
+  look:()=>say(N('O Estige: um cano pluvial de um metro e meio, aberto, que atravessa o subsolo de fora a fora. A água é preta e não reflete nada. Nem você.')),
+  take:async()=>{await say(N('Você se abaixa e, sem pensar muito, bebe um gole da água escura.'));await say(N('Ela tem gosto de tinta de carimbo e de esquecimento.'));await arquivar('estige');}},
+ {id:'estante87',room:'arquivo',n:'Estante 1987',rect:()=>[196,24,40,68],walk:[214,124],
+  look:()=>say(N('Uma estante inteira só de 1987. Todas as pastas com a mesma data de óbito: 12 de março. Todas com a mesma hora: 03h12.')),
+  take:pegarPasta},
+ {id:'motor',room:'arquivo',n:'Casa de máquinas',rect:()=>[250,40,40,52],walk:[270,124],
+  look:()=>say(N('A casa de máquinas do elevador social: um motor coberto de teia, polias, cabos que sobem na escuridão. Uma placa: "ÚLTIMA MANUTENÇÃO: 11/03/1987".')),
+  take:async()=>{if(!S.f.atravessou)return say(N('Fica do outro lado do Estige.'));if(!S.f.elevadorOk)return say(N('A porta do poço está fechada. Lá dentro, bem no alto, alguém assobia baixinho.'));
+   await say([L('Funcionou! Trinta e nove anos! Sobe, moço, que eu levo!'),N('As portas se abrem. Seu Lauro, de quepe e uniforme desbotado, sorri como um homem que finalmente voltou a trabalhar.')]);
+   await go('andar3',24,124);}},
+ {id:'painel',room:'arquivo',n:'Painel com alavancas',rect:()=>[292,54,22,28],walk:[300,124],
+  look:()=>say(N('Um painel com duas alavancas. A verde tem a etiqueta "RESET". A vermelha, "NÃO MEXER", escrito três vezes, com sublinhado.')),
+  take:alavancas},
+ // ---- 3º ANDAR ----
+ {id:'elev3',room:'andar3',n:'Elevador',rect:()=>[4,28,24,64],walk:[24,124],
+  look:()=>say(N('O elevador do Seu Lauro, parado de portas abertas.')),
+  take:()=>say(L('Pra baixo, só com ordem de serviço. Pra cima, só depois da greve. Eu sou sindicalizado, moço.')),talk:()=>say(L('Terceiro andar. Corregedoria à esquerda, greve à direita.'))},
+ {id:'lacerda',room:'andar3',n:'Dr. Lacerda',rect:()=>[58,46,28,32],walk:[72,122],
+  look:()=>say(N('Dr. Lacerda, corregedor. Terno impecável, lupa no bolso do paletó e o olhar de quem desconfia até da própria sombra, e tem razão.')),
+  talk:talkLacerda,take:()=>say(Lc('Toque em mim e eu abro sindicância. Contra a sua mão.')),
+  item:{pastaObito:denuncia,cracha:()=>say(Lc('Falecido? Isso, por si só, não é irregular. Infelizmente.')),declaracao:()=>say(Lc('Declaração de vida com firma reconhecida por semelhança. Semelhança é indício, não prova. Mas deixemos.'))}},
+ {id:'corregedoria',room:'andar3',n:'Corregedoria',rect:()=>[36,24,74,68],walk:[72,122],
+  look:()=>say(N('A sala da Corregedoria, de vidro, para que todos vejam que ali tudo é visto. Dentro, pilhas de sindicâncias, todas contra a própria Corregedoria.')),talk:()=>talkLacerda()},
+ {id:'relogio3',room:'andar3',n:'Relógio de ponto',rect:()=>[124,34,26,46],walk:[137,122],
+  look:()=>say(N(S.f.greveFim?'O relógio de ponto, funcionando. Os ponteiros andam. Uma pilha de cartões com o ponto de saída batido, finalmente.':
+   S.f.relogioAberto?'O relógio de ponto, de tampa aberta. Na engrenagem, um encaixe vazio do tamanho de uma unha, com bordas que brilham verde.':'O relógio de ponto do prédio, parado às 03h12. Lacrado com uma fita vermelha: "PROVA — SINDICÂNCIA 1987/001".')),
+  take:abrirRelogio,item:{chave:abrirRelogio}},
+ {id:'faixa',room:'andar3',n:'Faixas da greve',rect:()=>[160,20,124,32],
+  look:()=>say(N('"GREVE — DESDE 1987". E, menor: "PONTO DE SAÍDA JÁ". A tinta da primeira faixa já desbotou duas vezes e foi repintada três.'))},
+ {id:'silva3',room:'andar3',n:'Técnico Silva',rect:()=>[196,84,16,42],walk:[188,126],
+  look:()=>say(N('O Técnico Silva, de braço dado com o piquete. Usa um adesivo do sindicato no boné e cantarola as palavras de ordem com um leve sotaque de outra galáxia.')),
+  talk:talkSilva3,take:()=>say(Si('Por favor, não mexa no boné. Já tivemos essa conversa. Em outra vida. Quer dizer, em outro andar.'))},
+ {id:'neide',room:'andar3',n:'Companheira Neide',rect:()=>S.f.greveFim?null:[222,84,16,42],walk:[214,126],
+  look:()=>say(N('Companheira Neide, presidenta do sindicato. Pálida, firme, de megafone em punho. Comanda o piquete desde 1987 e não perdeu a voz um único dia.')),
+  talk:talkNeide,
+  take:async()=>{await say([N('Você pega o megafone da Neide, só para ver como funciona, e aperta o botão.'),N('"...ALÔ?"')]);await arquivar('megafone');},
+  item:{cracha:()=>say(Ne('Falecido? Então você é dos nossos, companheiro. Mas piquete é piquete.')),pastaObito:()=>say(Ne('Isso é com a Corregedoria. A gente só quer bater o ponto de saída.'))}},
+ {id:'piquete',room:'andar3',n:'Piquete',rect:()=>S.f.greveFim?null:[240,84,56,42],walk:[226,126],
+  look:()=>say(N('Três servidores pálidos, de cartazes na mão, bloqueiam a escada. Os cartazes dizem "39 ANOS SEM SAÍDA". Um deles ainda segura a marmita de 1987.')),
+  talk:()=>say([N('O piquete responde em coro, sem pressa:'),N('"TRIN-TA E NO-VE A-NOS! PON-TO DE SA-Í-DA JÁ!"')])},
+ {id:'sobe3',room:'andar3',n:'Escada para o 4º andar',rect:()=>[290,30,28,62],walk:[300,122],
+  look:()=>say(N('A escada para o quarto andar: "SEÇÃO DE DELIBERAÇÕES TRANSCENDENTAIS". O cheiro de incenso desce pelos degraus.')),
+  take:async()=>{if(S.f.greveFim)return go('andar4',18,122);
+   if(!S.f.piqueteWarn){S.f.piqueteWarn=true;return say([Ne('Companheiro! Piquete é piquete!'),N('Três braços pálidos se esticam na sua frente, devagar e sem discussão.')]);}
+   await say(N('Você abaixa a cabeça e tenta passar entre os grevistas, pedindo licença...'));await arquivar('piquete');}},
+ // ---- 4º ANDAR: SETOR MEDIÚNICO ----
+ {id:'desce4',room:'andar4',n:'Escada (descer)',rect:()=>[2,32,24,60],walk:[18,122],exit:['andar3',300,122],look:()=>say(N('A escada de volta ao terceiro andar, agora em silêncio.'))},
+ {id:'cotinha',room:'andar4',n:'Dona Cotinha',rect:()=>[148,60,24,30],walk:[160,126],
+  look:()=>say(N('Dona Cotinha, médium concursada, primeira colocada no concurso de 1979. Turbante roxo, brincos de argola e um xale que já viu muita coisa atravessar a sala.')),
+  talk:talkCotinha,take:()=>say(Ct('Não toque na médium durante o expediente, meu filho. Pode dar curto.')),
+  item:{pastaObito:()=>say(Ct('Assinado pelo Dr. Anselmo, às 03h14. Dois minutos depois ele morreu, coitado. Só ele pode revogar.')),
+   psicografia:()=>say(Ct('Leve isso lá para cima, meu filho. O Doutor marcou hora.')),
+   cracha:()=>say(Ct('Falecido? Não, meu filho. Eu conheço falecido. O senhor está só atrasado.'))}},
+ {id:'mesa4',room:'andar4',n:'Mesa branca',rect:()=>[108,84,104,24],walk:[160,126],
+  look:()=>say(N('A mesa da sessão: toalha branca, duas velas, um tabuleiro com o alfabeto e um copo emborcado. No canto da toalha, bordado: "PATRIMÔNIO DO ESTADO".'))},
+ {id:'copo4',room:'andar4',n:'Copo da sessão',rect:()=>[154,78,12,10],walk:[160,126],
+  look:()=>say(N('Um copo americano, emborcado sobre o tabuleiro. Dizem que ele se mexe sozinho. Dizem também que é concursado.')),
+  take:async()=>{await say(N('Você põe o dedo no copo, só para ver se ele se mexe. Ele se mexe. Soletra, rápido, letra por letra...'));await arquivar('copo');}},
+ {id:'velas4',room:'andar4',n:'Vela',rect:()=>[71,28,12,22],walk:[78,122],
+  look:()=>say(N('Uma vela num castiçal de parede. A chama não se mexe com o vento. Às vezes se mexe sem vento.')),
+  take:async()=>{await say(N('Você sopra a vela, para economizar. A chama se apaga com um suspiro que não é seu.'));await arquivar('vela');}},
+ {id:'velas4b',room:'andar4',n:'Vela',rect:()=>[257,28,12,22],walk:[264,122],
+  look:()=>say(N('Outra vela. Esta tem um fio de cabelo branco preso na cera.')),
+  take:async()=>{await say(N('Você sopra a vela. Alguém, muito longe, reclama do escuro.'));await arquivar('vela');}},
+ {id:'armario4',room:'andar4',n:'Achados e Perdidos do Além',rect:()=>[24,30,46,62],walk:[46,122],
+  look:()=>say(N('Um armário de vidro com a placa "ACHADOS E PERDIDOS DO ALÉM". Óculos, apitos, gravatas, cachimbos, uma dentadura: objetos que os mortos deixaram para trás e que, dizem, ainda os chamam.')),
+  take:invocar},
+ {id:'portaria4',room:'andar4',n:'Portaria',rect:()=>[84,34,24,20],
+  look:()=>say(N('"PORTARIA Nº 1/1949: Fica criada a Seção de Deliberações Transcendentais, competente para dar andamento a processos cujo responsável tenha falecido. Os espíritos deverão comparecer pessoalmente."'))},
+ {id:'retrato',room:'andar4',n:'Retrato do Diretor',rect:()=>[218,22,30,36],
+  look:()=>say([N('Retrato a óleo: "DR. ANSELMO BRÁS, DIRETOR (1971-1987)".'),N('Óculos de aro de tartaruga, gravata-borboleta vermelha, bigode grisalho e um cachimbo de madeira no canto da boca, soltando uma fumacinha que, você jura, se mexe.')])},
+ {id:'sobeCob',room:'andar4',n:'Porta da Direção',rect:()=>[286,26,32,66],walk:[300,122],
+  look:()=>say(N('Uma porta dourada, no alto de uma escadinha: "DIREÇÃO — COBERTURA". Embaixo: "SOMENTE COM DESPACHO".')),
+  take:async()=>{if(S.f.psicografia)return go('antessala',18,122);return say(N('Trancada. Uma voz de fechadura, educadíssima, diz: "Somente com despacho, senhor."'));},
+  item:{psicografia:()=>go('antessala',18,122)}},
+ // ---- COBERTURA: ANTESSALA ----
+ {id:'desceAnt',room:'antessala',n:'Escada (descer)',rect:()=>[2,32,24,60],walk:[18,122],exit:['andar4',300,122],look:()=>say(N('A escada de volta ao setor mediúnico.'))},
+ {id:'ofelia',room:'antessala',n:'Dona Ofélia',rect:()=>[206,56,26,30],walk:[218,124],
+  look:()=>say(N('Dona Ofélia, secretária da Direção. Coque grisalho, óculos com correntinha, cardigã. Datilografa a mesma linha desde 1987: "Prezados senhores, informamos que".')),
+  talk:talkOfelia,take:()=>say(Of('A senhora aqui não é removível, meu jovem. Sou anterior à mobília.')),
+  item:{psicografia:()=>say(Of('Um despacho do Doutor? Que lindo. Mas despacho não é hora marcada.')),pastaObito:()=>say(Of('Pastas, só com protocolo. Ou com hora marcada.')),
+   cracha:()=>say(Of('Falecido? O Doutor recebe muitos.'))}},
+ {id:'agenda',room:'antessala',n:'Agenda da Direção',rect:()=>[232,76,18,9],walk:[240,124],
+  look:async()=>{S.f.agendaVista=true;await say([N('A agenda da Direção, de 1987, aberta numa página com a data de hoje.'),N('Todos os horários vazios, menos um, escrito em letra caprichada: "16h59 — José K. Cândido (falecido) — renovação de habilitação."'),N('Marcado em 12 de março de 1987, às 03h13.')]);},
+  take:async()=>{await say(N('Você pega a caneta da Dona Ofélia para mudar o seu horário para um pouco mais cedo...'));await arquivar('agenda');}},
+ {id:'sofa',room:'antessala',n:'Sofá de espera',rect:()=>[48,78,76,28],walk:[86,124],
+  look:()=>say(N('Um sofá de veludo azul, gasto no formato exato de alguém esperando.')),
+  take:esperar},
+ {id:'quadroAnt',room:'antessala',n:'Quadro',rect:()=>[60,30,50,30],
+  look:()=>say(N('Uma pintura a óleo: "Paisagem com Fila", autor desconhecido, 1952. Uma fila infinita atravessa um campo verde e some no horizonte. A última pessoa da fila, você nota, está de terno cinza.'))},
+ {id:'relogioAnt',room:'antessala',n:'Relógio',rect:()=>[150,26,22,22],look:()=>say(N(hhmm().replace(':','h')+'. O ponteiro dos segundos anda devagar, como quem não quer chegar.'))},
+ {id:'plantaAnt',room:'antessala',n:'Planta',rect:()=>[130,64,16,34],look:()=>say(N('Uma planta morta, regada todos os dias. Ninguém teve coragem de abrir o processo de baixa.'))},
+ {id:'portaGab',room:'antessala',n:'Porta do Gabinete',rect:()=>[266,24,46,68],walk:[288,122],
+  look:()=>say(N('A porta do Gabinete da Direção: madeira de lei, maçanetas douradas, placa "DIRETOR". Por baixo da porta sai uma luz verde e um zumbido de máquina.')),
+  take:async()=>{if(S.f.esperou){S.f.gabineteOk=true;return go('gabinete',30,124);}
+   if(!S.f.ofeliaWarn){S.f.ofeliaWarn=true;return say(Of('O Doutor está em reunião, meu jovem. Sente-se e aguarde. Com hora marcada, de preferência.'));}
+   await say(N('Você gira a maçaneta dourada sem esperar ser anunciado...'));await arquivar('ofelia');}},
+ // ---- GABINETE ----
+ {id:'saiGab',room:'gabinete',n:'Porta (antessala)',rect:()=>[2,32,24,60],walk:[18,122],exit:['antessala',288,122],look:()=>say(N('A porta da antessala. A Dona Ofélia continua datilografando.'))},
+ {id:'cadeiraDir',room:'gabinete',n:'Cadeira do Diretor',rect:()=>[158,40,24,44],walk:[170,124],
+  look:()=>say(N('A cadeira do Diretor, vazia desde 1987. No assento ficou a marca de alguém que se levantou muito depressa.')),
+  take:async()=>{await say(N('Você contorna a mesa e se senta na cadeira do Diretor. É macia. É macia demais.'));await arquivar('cadeira');}},
+ {id:'mesaGab',room:'gabinete',n:'Mesa do Diretor',rect:()=>[100,76,140,34],walk:[130,124],
+  look:()=>say(N('Sobre a mesa: um carimbo "DESPACHE-SE", um telefone de disco e um porta-retrato com a foto de um guarda-roupa cheio de luzinhas.'))},
+ {id:'janelaGab',room:'gabinete',n:'Janela',rect:()=>[32,22,120,56],walk:[92,124],
+  look:()=>say(N('Pela janela, o telhado: uma nave prateada, do tamanho de um ônibus, meio coberta por uma lona azul. Em volta, cocô de pombo de trinta e nove anos e uma placa improvisada: "VAGA DO DIRETOR".'))},
+ {id:'sistema',room:'gabinete',n:'O Sistema',rect:()=>[248,28,68,64],walk:[256,124],
+  look:()=>say(N('Um computador do tamanho de um guarda-roupa, com fitas magnéticas girando e luzes piscando em verde. Uma etiqueta de patrimônio diz "SISTEMA". Outra, por baixo, numa escrita que você não reconhece, diz outra coisa.')),
+  talk:talkSistema,take:talkSistema,item:{psicografia:talkSistema,pastaObito:talkSistema}},
+ {id:'tomada',room:'gabinete',n:'Tomada',rect:()=>[238,82,12,10],walk:[244,124],
+  look:()=>say(N('Uma tomada de dois pinos, de onde sai o cabo grosso do Sistema. Etiqueta: "NÃO DESLIGAR DESDE 1987".')),
+  take:async()=>{await say(N('Você puxa o cabo da tomada, só para ver o que acontece.'));sfx('rumble');shake=1;await arquivar('tomada');}},
+ {id:'silvaG',room:'gabinete',n:'Técnico Silva',rect:()=>[70,84,16,42],walk:[96,126],
+  look:()=>say(N('O Técnico Silva, encostado na parede, olhando o Sistema como quem olha um velho amigo que não reconhece mais ninguém.')),
+  talk:()=>say([Si('Fale com ele. Ele é o meu computador de bordo. Ou era.'),Si('Quando caímos, ele se ligou ao primeiro computador que encontrou. O do Detran. E nunca mais se desligou.')]),
+  take:()=>say(Si('O boné não, senhor Cândido. Por favor.'))},
  {id:'rua',room:'calcada',n:'Rua',rect:()=>[0,136,320,14],walk:[160,134],
   look:()=>say(N('A rua: ônibus, táxis, motoboys e um caminhão de mudança parado desde que você chegou. A faixa de pedestres fica a três quarteirões e, segundo dizem, também está em reforma.')),
   take:async()=>{await say(N('Você põe um pé no asfalto. Lá longe, um apito.'));sfx('whistle');await arquivar('faixa');}}
@@ -1195,10 +1599,378 @@ async function talkIvete(){
  S.f.rorsch=0;sfx('stamp');S.f.laudoPsi=true;addItem('laudoPsi');S.sel='laudoPsi';S.verb='item';S.min+=15;
  await say([Iv('Avaliação concluída: APTO.'),Iv('Com uma ressalva: excesso de normalidade. Nunca vi tanta normalidade num candidato. Nem num servidor.'),N('Ela carimba o laudo com uma ponta de inveja.')]);}
 async function subirJari(){
+ if(S.f.v_jari)return go('jari',18,122);
  if(!S.inv.includes('guia'))return say(N('Trancada. Placa: "SOMENTE COM GUIA DE ENCAMINHAMENTO". Embaixo, menor: "em três vias".'));
  await say([N('Você enfia a guia na fresta da porta, como quem põe uma carta numa caixa de correio. Do outro lado, alguém a recolhe.'),
   N('Silêncio. Depois, um carimbo. Depois, o trinco.'),N('A porta se abre para uma escada estreita. Lá de cima vem um cheiro de café requentado e o som de um júri deliberando.')]);
- S.min=Math.max(S.min,705);S.f.ended=true;save();showEnd();}
+ S.min=Math.max(S.min,705);await go('jari',18,122);}
+
+// ---------- roteiros: JARI ----------
+async function entregaGuia(){delItem('guia');S.sel=null;S.verb='take';S.f.jariQuest=true;
+ await say([Zu('Guia do Protocolo? Ah, do Osmar. Letra inconfundível: parece escrita debaixo d’água.'),Zu('Recurso de multa. Mil novecentas e oitenta e sete! O senhor é colecionador?'),
+  Zu('Preenche este formulário e entrega ao relator. Ele julga na hora.'),N('Ela lhe entrega um formulário de recurso, em três vias, com carbono no meio.')]);
+ S.f.formPego=true;addItem('formRecurso');S.sel='formRecurso';S.verb='item';}
+async function talkZuleide(){
+ if(!S.f.jariQuest&&S.inv.includes('guia'))return say([Zu('Boa tarde, meu bem. Tem guia de encaminhamento?'),N('Ela olha para a sua pasta com a intuição de quem farejaria uma guia a dez metros.')]);
+ const asked=new Set();
+ while(true){const opts=[{id:'relator',t:'Como é o relator?'},{id:'deferiu',t:'Alguém já ganhou um recurso aqui?'},{id:'sistema',t:'E se o sistema estiver fora do ar?'}].filter(o=>!asked.has(o.id));
+  if(S.f.jariQuest&&!S.inv.includes('formRecurso')&&!S.f.acordao)opts.unshift({id:'outro',t:'Pode me dar outro formulário?'});
+  opts.push({id:'no',t:'Obrigado, Dona Zuleide.'});const o=await choose(opts);asked.add(o.id);await say(J(o.t));
+  if(o.id==='no'){await say(Zu('Disponha, meu bem. O tricô aqui não acaba nunca.'));return;}
+  if(o.id==='outro'){addItem('formRecurso');S.sel='formRecurso';S.verb='item';await say(Zu('Claro. Formulário é o que não falta. Esperança é que acabou.'));}
+  if(o.id==='relator')await say([Zu('O Dr. Deodoro? Um amor. Indefere tudo.'),Zu('Em trinta e nove anos nunca deferiu nada. Nem as próprias férias. Indeferiu e chorou.')]);
+  if(o.id==='deferiu')await say([Zu('Uma vez só, em 1991. Um rapaz confuso pediu para ser multado.'),Zu('O doutor indeferiu na hora, por reflexo. O rapaz saiu sem multa nenhuma, coitado, e nunca entendeu nada.'),
+   N('Você, por outro lado, começa a entender alguma coisa.')]);
+  if(o.id==='sistema')await say([Zu('Aí só o Técnico Silva. Ele aparece quando o sistema cai.'),Zu('É só ligar pro ramal 1987, no meu telefone. Ele chega antes de desligar. Às vezes antes de tocar.')]);}}
+async function talkDeodoro(){
+ if(S.f.acordao)return say([De('O senhor me fez deferir. Em trinta e nove anos.'),De('Vou precisar de uma licença médica. Indeferida, naturalmente.')]);
+ await say([De('Recurso?'),J('Boa tarde, doutor. Eu gostaria de recorrer de...'),De('INDEFERIDO.'),N('PLÁ. Um dos catorze carimbos desce sobre um papel qualquer, que talvez fosse o cardápio.')]);
+ const o=await choose([{id:'leu',t:'Mas o senhor nem leu!'},{id:'nunca',t:'O senhor já deferiu alguma coisa na vida?'},{id:'no',t:'Volto quando tiver o formulário.'}]);await say(J(o.t));
+ if(o.id==='leu')await say([De('Ler cria precedente.'),De('Se eu ler um, vou ter que ler todos. E então, onde iríamos parar? No mérito?')]);
+ if(o.id==='nunca')await say([De('Jamais. Indeferir é a única decisão que não pode ser revista.'),De('Quem defere se compromete. Quem indefere apenas... mantém as coisas como estão.')]);
+ if(o.id==='no')await say(De('Volte. Será indeferido do mesmo jeito, mas com mais formalidade.'));}
+async function julgarRecurso(){
+ const o=await choose([{id:'cancel',t:'"Requeiro o CANCELAMENTO das 1.987 multas, que não são minhas."'},
+  {id:'manter',t:'"Requeiro a MANUTENÇÃO das 1.987 multas, que são justíssimas e merecidas."',tag:'inverter'},
+  {id:'cafe',t:'"Requeiro um café."'}],'Você preenche o campo "PEDIDO":');
+ delItem('formRecurso');S.sel=null;S.verb='take';S.f.recursos++;
+ await say([N('Você entrega o formulário. O Dr. Deodoro não lê. Nunca lê.'),De('INDEFERIDO.')]);sfx('stamp');
+ if(o.id==='cafe')return say([N('Dona Zuleide, do outro lado da sala, suspira e vai passar um café. Para ela mesma.'),Zu('Quer outro formulário, meu bem? É só pedir.')]);
+ if(o.id==='cancel'){await say([De('Indeferido o pedido de cancelamento. Mantêm-se as multas, todas as 1.987.'),Zu('Quer outro formulário, meu bem? É só pedir.')]);return lose(1);}
+ sfx('rumble');shake=0.8;
+ await say([N('O Dr. Deodoro carimba. Para. Lê, pela primeira vez em trinta e nove anos, o que acabou de carimbar.'),De('Indeferido... o pedido de manutenção das multas...'),De('Logo... as multas... ficam...'),
+  N('Ele fica muito pálido. Mais pálido. Vai ficando de uma cor que você não sabia que existia na paleta.'),De('...CANCELADAS.'),
+  De('O senhor me fez deferir. Por via transversa. Isso é... indecente.'),N('Com a mão trêmula, ele lavra o acórdão e o empurra pela mesa como quem se livra de uma prova.')]);
+ S.f.acordao=true;addItem('acordao');S.sel='acordao';S.verb='item';S.min+=8;
+ await say(Zu('Agora tem que registrar no sistema, meu bem. O terminal é ali. Se estiver fora do ar, o ramal do suporte é 1987.'));}
+async function chamarSilva(){
+ if(S.f.silvaJari)return say(N('Você tira o fone do gancho. O Técnico Silva, a dois metros, atende no próprio boné: "Suporte, pois não?"'));
+ if(!S.f.acordao)return say([N('Você disca 1-9-8-7. Chama uma vez.'),N('Do outro lado, uma voz metálica: "Suporte. Só atendemos chamados com processo em andamento." E desliga.')]);
+ await say([N('Você disca 1-9-8-7. Antes do primeiro toque, alguém bate à porta.')]);
+ sfx('door');S.f.silvaJari=true;
+ await say([Si('Suporte. Técnico Silva. O sistema caiu?'),J('Como o senhor chegou tão rápido?'),Si('Eu nunca saio. Quer dizer: eu estava passando. Pelo telhado.'),
+  N('Ele abre a maleta. Dentro, ferramentas que você não reconhece e um cristal verde que pulsa devagar, como um coração.'),Si('Com licença.')]);
+ sfx('flash');flashT=0.15;S.f.sistemaOk=true;
+ await say([N('Uma luz verde sai da ponta dos dedos dele... não, da chave de fenda dele. Claro. Da chave de fenda.'),Si('Pronto. O sistema voltou. Ele só aceita comandos digitados, como em 1987.'),
+  Si('Se precisar de ajuda, digite AJUDA. O sistema adora quando alguém pede ajuda. É raro.')]);}
+async function talkSilvaJ(){
+ const asked=new Set();await say(Si('Pois não, cidadão... digo, senhor... digo, unidade de... pois não.'));
+ while(true){const opts=[{id:'quem',t:'O senhor trabalha aqui há quanto tempo?'},{id:'telhado',t:'É o senhor que estaciona no telhado?'},{id:'cpf',t:'O senhor sabe por que eu consto como morto?'}].filter(o=>!asked.has(o.id));
+  opts.push({id:'no',t:'Obrigado, Silva.'});const o=await choose(opts);asked.add(o.id);await say(J(o.t));
+  if(o.id==='no'){await say(Si('Disponha. Estarei por perto. Sempre estive.'));return;}
+  if(o.id==='quem')await say([Si('Desde 12 de março de 1987, às 03h12. Cheguei de surpresa. Inclusive para mim.'),Si('Sou terceirizado. Muito terceirizado. De muito longe.')]);
+  if(o.id==='telhado')await say([Si('Estacionar é uma palavra generosa.'),Si('Digamos que o meu veículo e o telhado tiveram um encontro mais íntimo do que o planejado. Desde então, ele não liga e eu não vou embora.')]);
+  if(o.id==='cpf')await say([Si('Eu tenho uma teoria. Consulte o seu CPF no terminal.'),Si('O sistema estava sendo instalado naquela noite. Quando o meu veículo caiu, ele precisou registrar alguma coisa. E registrou o que tinha mais perto.')]);}}
+let termResolve=null;
+function termPrint(t){$('tout').textContent+=t+'\n';const sc=$('tscr');sc.scrollTop=sc.scrollHeight;}
+function openTerminal(handler,quick){return new Promise(res=>{$('tout').textContent='';$('term').classList.remove('hide');const inp=$('tin');inp.value='';
+ const qk=$('tqk');qk.innerHTML='';(quick||[]).forEach(c=>{const bt=document.createElement('button');bt.textContent=c;bt.onclick=e=>{e.stopPropagation();run(c);};qk.appendChild(bt);});
+ let closing=false;
+ const close=()=>{if(closing)return;closing=true;$('term').classList.add('hide');inp.onkeydown=null;res();};
+ const run=async(cmd)=>{cmd=(cmd||'').trim();if(!cmd)return;termPrint('> '+cmd.toUpperCase());sfx('beep');
+  const norm=cmd.toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ');
+  try{const r2=await handler(norm);if(r2==='SAIR')close();}catch(e){close();throw e;}};
+ inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){const v=inp.value;inp.value='';run(v);}};
+ termResolve=close;setTimeout(()=>{try{inp.focus();}catch(e){}},50);});}
+async function usarTerminal(){
+ if(!S.f.sistemaOk)return say([N('Na tela, piscando em vermelho: "SISTEMA FORA DO AR. RETORNO PREVISTO: AMANHÃ."'),N('O "amanhã" está escrito à mão, num adesivo amarelado.')]);
+ let arq=null;
+ await openTerminal(async c=>{
+  if(c==='AJUDA'||c==='HELP'||c==='?'){termPrint('COMANDOS DISPONIVEIS:\n  CONSULTAR CPF\n  CONSULTAR PLACA\n  REGISTRAR ACORDAO\n  LISTAR\n  SAIR\n(O SISTEMA TAMBEM ENTENDE OUTRAS COISAS. ALGUMAS.)');return;}
+  if(c==='SAIR'||c==='EXIT'||c==='QUIT')return 'SAIR';
+  if(c.startsWith('CONSULTAR CPF')||c.startsWith('CONSULTAR OBITO')){termPrint('CPF: 000.447.***-**\nNOME: CANDIDO, JOSE K.\nSITUACAO: FALECIDO\nOBITO: 12/03/1987, 03:12\nCAUSA: QUEDA DE OBJETO NAO IDENTIFICADO SOBRE O TELHADO\nCORPO: NAO LOCALIZADO\nIDENTIFICACAO: AUTOMATICA (CPF MAIS PROXIMO DISPONIVEL)\nPASTA FISICA: ARQUIVO MORTO, SUBSOLO, ESTANTE 1987');S.f.viuCPF=true;return;}
+  if(c.startsWith('CONSULTAR PLACA')||c.includes('CHEVETTE')){termPrint('VEICULO: CHEVETTE 1987, MARROM\nPROPRIETARIO: SILVA, TECNICO (SEM CPF)\nRESPONSAVEL LEGAL: CPF MAIS PROXIMO DISPONIVEL -> CANDIDO, JOSE K.\nMULTAS: 1.987\nOBS: VEICULO NUNCA LIGOU. TAMBEM NUNCA FOI EMBORA.');return;}
+  if(c.startsWith('REGISTRAR')){if(!S.inv.includes('acordao')&&!S.f.multasBaixadas){termPrint('NENHUM ACORDAO NA BANDEJA DE ENTRADA.');return;}
+   if(S.f.multasBaixadas){termPrint('ACORDAO JA REGISTRADO. NADA CONSTA.\n(QUER DIZER: NADA CONSTA DE MULTA. O RESTO CONSTA.)');return;}
+   delItem('acordao');S.f.multasBaixadas=true;S.min+=7;sfx('printer');
+   termPrint('PROCESSANDO.......................\nACORDAO 1987/1987 REGISTRADO.\nMULTAS: 0 (ZERO)\nPROXIMA ETAPA: BAIXA DE OBITO.\nREQUISITOS: (1) PASTA FISICA DO ARQUIVO MORTO, SUBSOLO\n            (2) DESPACHO DA DIRECAO, COBERTURA\nACESSO AO SUBSOLO: MONTA-CARGAS DO REFEITORIO.\nHORARIO DO REFEITORIO: 12H. FALTAM 0 MINUTOS.\n\n(DIGITE SAIR)');return;}
+  if(c==='LISTAR'){termPrint('PROCESSOS EM ANDAMENTO: 4.381.902\nPROCESSOS CONCLUIDOS: 0\nPROCESSOS ARQUIVADOS: TODOS OS OUTROS');return;}
+  if(c.startsWith('FORMATAR')||c.startsWith('APAGAR')||c.startsWith('DELETAR')||c.startsWith('DEL ')){termPrint('TEM CERTEZA? (S/N)\n> S\nAPAGANDO.......');arq='formatar';return 'SAIR';}
+  if(c.startsWith('OLHAR')||c==='LOOK'||c.startsWith('EXAMINAR')){termPrint('VOCE ESTA NUM DEPARTAMENTO DE TRANSITO. HA UMA FILA AQUI. SEMPRE HA.');return;}
+  if(c.startsWith('PEGAR')||c.startsWith('TAKE')||c.startsWith('GET ')){termPrint('ISTO NAO E UM JOGO DE AVENTURA, SENHOR. OU E?');return;}
+  if(c==='XYZZY'||c==='PLUGH'){termPrint('NADA ACONTECE. VOCE ESPERAVA MAGICA? ISTO E O SERVICO PUBLICO.');return;}
+  if(c.startsWith('AMANHA')||c.includes('VOLTE')){termPrint('VOLTE AMANHA.');return;}
+  if(c.includes('SILVA')||c.includes('1987')){termPrint('ACESSO RESTRITO. NIVEL DE AUTORIZACAO: EXTRATERRES... DIRETORIA.');return;}
+  termPrint('COMANDO NAO RECONHECIDO. TENTE AJUDA. OU VOLTE AMANHA.');
+ },['AJUDA','CONSULTAR CPF','CONSULTAR PLACA','REGISTRAR ACORDAO','SAIR']);
+ if(arq){await say(N('A tela pisca, fica verde-clara, depois branca. Você sente uma leve corrente de ar através de si mesmo.'));await arquivar('formatar');}
+ if(S.f.viuCPF&&!S.f.viuCPFdito){S.f.viuCPFdito=true;await say([J('"CPF mais próximo disponível"?!'),N('Você relê. Em 1987, você tinha cinco anos e morava a duas quadras do Detran. Mais próximo, impossível.')]);}
+ if(S.f.multasBaixadas&&!S.f.sirene)await sirene();}
+async function sirene(){S.f.sirene=true;S.min=720;sfx('sirene');shake=0.5;
+ await say([N('Meio-dia. Uma sirene de fábrica atravessa o prédio inteiro, do subsolo à cobertura.'),
+  N('O Dr. Deodoro para no meio de um INDEFERIDO. Dona Zuleide larga o tricô. Os olhos dos dois ficam brancos, devagar, como leite derramando ao contrário.'),
+  N('Os dois se levantam com os braços esticados para a frente e, arrastando os pés, atravessam a porta do refeitório.'),
+  Si('Meio-dia. A hora em que os servidores... se alimentam.'),Si('O caminho para o subsolo passa pelo refeitório: o monta-cargas. Se eu fosse o senhor, iria junto. Andando devagar.'),
+  N('O Técnico Silva ajeita o boné, que por um instante faz um bip.')]);}
+// ---------- roteiros: refeitório ----------
+async function talkGraca(){
+ if(S.f.servido)return say(Gr('Uuuh... já... co...meu...'));
+ if(!S.inv.includes('bandeja'))return say([Gr('Uuuh...'),N('Dona Graça aponta, com a concha, a pilha de bandejas. Sem bandeja, não há almoço. Nem na morte.')]);
+ const o=await choose([{id:'oi',t:'Boa tarde! A senhora poderia me servir, por favor?'},{id:'geme',t:'Uuuuuh... vol...te... a...ma...nhã...',tag:'gemer'},{id:'no',t:'Deixa pra lá.'}]);
+ if(o.id==='no')return;await say(J(o.t));
+ if(o.id==='oi'){await say([N('A concha para no ar. Dona Graça fareja, como um cão de guarda de touca.'),Gr('Vi...vo... aqui... não...'),N('Ela devolve a concha à panela. Você não foi servido.')]);return lose(1);}
+ delItem('bandeja');addItem('bandejaCheia');S.f.servido=true;S.sel='bandejaCheia';S.verb='item';S.min+=6;
+ await say([N('Dona Graça sorri, se aquilo é um sorriso.'),Gr('Vol...te... a...ma...nhã... tam...bém...'),N('Ela serve arroz, feijão e um memorando à milanesa, com uma concha caprichada. É a saudação dos servidores daqui: dizer o que se diz ao público.')]);}
+async function talkOsmarR(){
+ await say([Os('Vo...cê.'),Os('Ain...da... a...qui.')]);
+ const o=await choose([{id:'zumbi',t:'Seu Osmar... o senhor está morto?'},{id:'desce',t:'Eu preciso descer ao Arquivo Morto.'},{id:'no',t:'Bom almoço, Seu Osmar.'}]);await say(J(o.t));
+ if(o.id==='zumbi')await say([Os('Mor...to... é... pa...la...vra... for...te.'),Os('Nós... só... não... con...se...gui...mos... ba...ter... o... pon...to... de... sa...í...da.'),Os('Des...de... 1987.'),
+  N('Ele olha para o relógio de ponto parado. Todos olham, de vez em quando. Como quem olha uma janela fechada.')]);
+ if(o.id==='desce')await say([Os('Mon...ta...car...gas... só... le...va... o... al...mo...ço... do... ar...qui...vo.'),Os('Os... de... lá... de... bai...xo... tam...bém... co...mem.'),Os('Quem... le...var... o... al...mo...ço... des...ce.')]);
+ if(o.id==='no')await say(Os('Vol...te... a...ma...nhã.'));}
+async function levaAlmoco(){
+ S.f.desceu=true;
+ await say([Os('Al...mo...ço... do... ar...qui...vo.'),Os('Bom. Des...ce.'),N('Seu Osmar abre as portas do monta-cargas. É apertado, cheira a ferrugem e a papel antigo. Você entra, abraçado à bandeja.'),
+  Os('Lá... em... bai...xo... não... a...cei...tam... di...nhei...ro.'),Os('Só... es...tam...pi...lha.')]);
+ await go('arquivo',20,124);}
+
+// ---------- roteiros: subsolo ----------
+async function talkCerbero(){
+ if(S.f.cerberoOk)return say(Cb('Pode passar. As três cabeças concordam, o que é raríssimo.'));
+ await say([N('As três cabeças falam ao mesmo tempo, cada uma num tom:'),Cb('Guichê 1: nome. Guichê 2: senha. Guichê 3: óbito. Atendimento simultâneo.')]);
+ const asked=new Set();
+ while(true){const opts=[];if(!S.f.c1)opts.push({id:'nome',t:'Meu nome é José K. Cândido.'});
+  opts.push(...[{id:'tres',t:'Por que três guichês?'},{id:'passa',t:'Para que serve o protocolo aqui embaixo?'}].filter(o=>!asked.has(o.id)));
+  opts.push({id:'no',t:'Volto já.'});const o=await choose(opts);asked.add(o.id);await say(J(o.t));
+  if(o.id==='no'){await say(Cb('Guichê 2: '+(S.f.c2?'senha ok.':'sem senha, sem fila.')+' Guichê 3: '+(S.f.c3?'óbito ok.':'sem óbito, sem passagem.')));return;}
+  if(o.id==='nome'){S.f.c1=true;sfx('stamp');await say(Cb('Guichê 1: Cândido, José K. Consta. Infelizmente.'));await checkCerbero();if(S.f.cerberoOk)return;}
+  if(o.id==='tres')await say([Cb('Porque um guichê só não dá conta da morte.'),N('A cabeça da esquerda ajeita os óculos. A do meio ronca. A da direita rosna.')]);
+  if(o.id==='passa')await say(Cb('Para atravessar o Estige é preciso estar protocolado. Até aqui embaixo. Principalmente aqui embaixo.'));}}
+async function checkCerbero(){if(S.f.cerberoOk||!(S.f.c1&&S.f.c2&&S.f.c3))return;S.f.cerberoOk=true;
+ sfx('stamp');await sleep(150);sfx('stamp');await sleep(150);sfx('stamp');
+ await say([N('As três cabeças carimbam ao mesmo tempo, em perfeita sincronia, pela primeira vez desde 1987.'),Cb('Protocolado. O senhor pode atravessar. Se tiver estampilha.')]);}
+async function talkZefa(){
+ if(S.f.estampilha)return say(Zf('Obrigada pelo almoço, meu filho. Não comemos, claro. Mas cheirar já é muito.'));
+ await say([Zf('Bem-vindo à Associação dos Moradores do Arquivo Morto! Fundada em 1962, por mim, no dia em que cheguei.')]);
+ const asked=new Set();
+ while(true){const opts=[{id:'quem',t:'Quem mora aqui?'},{id:'rio',t:'Como eu atravesso o rio?'},{id:'fome',t:'A senhora parece com fome.'}].filter(o=>!asked.has(o.id));
+  opts.push({id:'no',t:'Com licença, Dona Zefa.'});const o=await choose(opts);asked.add(o.id);await say(J(o.t));
+  if(o.id==='no'){await say(Zf('Volte sempre. Quer dizer: não volte. Quer dizer... você entendeu.'));return;}
+  if(o.id==='quem')await say([Zf('Dois tipos de gente: os mortos de verdade e os vivos que o sistema matou por engano.'),Zf('A gente convive muito bem. Os vivos reclamam mais.')]);
+  if(o.id==='rio')await say([Zf('Com o Caronte, o arquivista. Ele só aceita estampilha.'),Zf('E estampilha, aqui embaixo, só a Associação tem. Guardamos as últimas da reforma de 1967.')]);
+  if(o.id==='fome')await say([Zf('Faminta, meu filho. Cortaram o almoço do Arquivo em 1987. Desde então, ninguém desce com bandeja.'),Zf('Quem me trouxer um almoço, eu pago em estampilha. Palavra de presidenta.')]);}}
+async function almocoZefa(){
+ delItem('bandejaCheia');S.f.estampilha=true;addItem('estampilha');S.sel='estampilha';S.verb='item';S.min+=8;sfx('good');
+ await say([Zf('Um almoço! Arroz, feijão e memorando à milanesa! Do jeito que era!'),N('Os mortos da Associação se aproximam da bandeja e a cheiram, de olhos fechados, com uma alegria que dá vontade de chorar.'),
+  Zf('Morto não come, meu filho. Cheira. Mas cheirar já é muito.'),Zf('Tome: uma estampilha. A última da série de 1967. Faça bom uso. Faça bom rio.')]);}
+async function talkExpGhost(){
+ if(S.f.expGhost)return say([Eg('Vá, moço. Lá em cima tem gente esperando por você. Aqui embaixo também, mas sem pressa nenhuma.')]);
+ await say([J('Seu Expedito?! Mas o senhor está lá em cima, dormindo na recepção!'),Eg('Lá em cima está o meu corpo, esperando. Aqui embaixo estou eu, esperando também. É mais fresco.'),
+  Eg('Eu morri em 1987, na fila, segurando a senha P-003. Só que ninguém percebeu. Nem eu.'),
+  Eg('Hoje de manhã, quando o painel chamou o P-003, eu acordei aqui embaixo. Trinta e nove anos esperando, e fui chamado. Por sua causa.'),
+  N('Ele estende a mão translúcida. Nela, um papel térmico desbotado: a senha N-847.'),
+  Eg('Tome de volta. Aqui embaixo, no guichê do meio, pedem senha. Eu já não preciso: já fui atendido.')]);
+ S.f.expGhost=true;addItem('senhaN');S.sel='senhaN';S.verb='item';}
+async function talkCaronte(){
+ if(S.f.atravessou){const o=await choose([{id:'volta',t:'Pode me levar de volta para a outra margem?'},{id:'no',t:'Nada, obrigado.'}]);
+  if(o.id==='no')return;await say([J(o.t),Cr('Volta é de graça. Ninguém volta, mesmo.')]);await fadeTo(1);S.f.atravessou=false;S.x=140;S.y=124;await fadeTo(0);return;}
+ await say([Cr('Travessia?'),J('Eu preciso chegar à estante de 1987.'),Cr('Todo mundo precisa. Uma estampilha. E o protocolo do Cérbero.')]);
+ if(!S.f.cerberoOk)await say(Cr('Sem protocolo, não há travessia. Nem para morto, nem para vivo, nem para os dois ao mesmo tempo, que é o seu caso.'));}
+async function atravessar(){
+ if(!S.f.cerberoOk)return say(Cr('Estampilha sem protocolo é só um selo bonito. Primeiro, os três guichês.'));
+ delItem('estampilha');S.sel=null;S.verb='take';
+ await say([Cr('Embarque.'),N('Você sobe no carrinho de pastas. Caronte empurra a vara contra o fundo do cano, e o carrinho desliza sobre a água preta, sem barulho.')]);
+ await fadeTo(1);S.f.atravessou=true;S.x=198;S.y=124;S.min+=6;await fadeTo(0);
+ await say(N('Do outro lado, o ar é mais frio e as pastas são mais antigas. A estante de 1987 espera, iluminada por uma lâmpada que ninguém trocou.'));}
+async function pegarPasta(){
+ if(!S.f.atravessou)return say(N('A estante de 1987 fica do outro lado do Estige.'));
+ if(S.f.pastaObito)return say(N('Você já tem a sua. As outras pastas sussurram nomes. Não são o seu.'));
+ const o=await choose([{id:'sem',t:'"CANDIDO, Jose K." (sem acento)'},{id:'eu',t:'"CÂNDIDO, José K."'},{id:'silva',t:'"SILVA, ? (sem prenome, sem CPF)"'},{id:'dir',t:'"BRÁS, Anselmo — Diretor"'}],'Você procura entre as pastas de 12/03/1987:');
+ if(o.id==='silva')return say([N('A pasta do Silva está vazia. Dentro, só um bilhete: "NÃO CONSTA". E uma mancha verde que brilha no escuro.')]);
+ if(o.id==='dir')return say([N('A pasta do Diretor: "Óbito: 12/03/1987, 03h14. Causa: susto." Embaixo, a lápis: "continua despachando".'),N('Você a devolve com cuidado. Melhor não acordar diretor.')]);
+ if(o.id==='sem'){await say(N('Você pega a pasta do homônimo sem acento, um tal de Jose Candido, e a põe debaixo do braço...'));return arquivar('pastaAlheia');}
+ S.f.pastaObito=true;addItem('pastaObito');S.sel='pastaObito';S.verb='item';S.min+=10;
+ await say([N('A sua pasta. Parda, com fita preta. "CÂNDIDO, José K. — ÓBITO — 12/03/1987".'),N('Dentro, a certidão: "Causa: queda de objeto não identificado sobre o telhado. Corpo: não localizado. Identificação: automática, pelo CPF mais próximo disponível."'),
+  N('Grampeado, um bilhete datilografado: "O sistema não podia registrar um óbito sem CPF. Usou o mais próximo. — S."'),
+  J('"S."... de Sistema? Ou de Silva?'),N('Atrás de você, na casa de máquinas, um motor velho estala, como quem pigarreia.')]);}
+async function alavancas(){
+ if(!S.f.atravessou)return say(N('O painel fica do outro lado do Estige.'));
+ if(S.f.elevadorOk)return say(N('O motor já gira, contente. Não mexa no que está funcionando: é a regra número um do serviço público.'));
+ const o=await choose([{id:'verde',t:'Puxar a alavanca verde, "RESET"'},{id:'verm',t:'Puxar a alavanca vermelha, "NÃO MEXER"'},{id:'no',t:'Não mexer em nada'}]);
+ if(o.id==='no')return;
+ if(o.id==='verm'){await say(N('Você puxa a alavanca vermelha, porque ninguém nunca disse por que não podia.'));sfx('rumble');shake=1;return arquivar('alavanca');}
+ sfx('rumble');shake=0.6;S.f.elevadorOk=true;
+ await say([N('Você puxa a alavanca verde. O motor tosse, cospe uma nuvem de poeira de 1987 e começa a girar.'),N('Os cabos se esticam. Lá no alto, muito longe, alguém grita de alegria:'),
+  L('ESTÁ ANDANDO! O ELEVADOR ESTÁ ANDANDO! Trinta e nove anos!'),N('Instantes depois, a porta do poço se abre com um "plim" afinadíssimo.')]);sfx('plim');}
+// ---------- roteiros: 3º andar ----------
+async function talkLacerda(){
+ if(S.f.lacerdaOk)return say(Lc('A sindicância está aberta. Pela primeira vez, há algo de errado que não sou eu. Que alívio.'));
+ await say(Lc('Corregedoria. Fiscalizo os fiscais. E os fiscais dos fiscais. E a mim mesmo, nas horas vagas.'));
+ const asked=new Set();
+ while(true){const opts=[{id:'chave',t:'O senhor pode me dar a chave do relógio de ponto?'},{id:'quem',t:'Quem fiscaliza o senhor?'}].filter(o=>!asked.has(o.id));
+  opts.push({id:'ameaca',t:'O senhor é o próximo a ser investigado!',tag:'perder a paciência'});opts.push({id:'no',t:'Com licença, doutor.'});
+  const o=await choose(opts);asked.add(o.id);await say(J(o.t));
+  if(o.id==='no'){await say(Lc('Licença concedida. E registrada.'));return;}
+  if(o.id==='chave')await say([Lc('A chave é prova da sindicância 1987/001, sobre a parada do relógio.'),Lc('A sindicância foi arquivada por falta de denúncia. Sem denúncia, não há sindicância. Sem sindicância, a prova fica lacrada.'),
+   Lc('Traga-me uma irregularidade. Uma boa. Faz trinta e nove anos que só investigo a mim mesmo.')]);
+  if(o.id==='quem')await say([Lc('Eu mesmo. Já me investiguei catorze vezes.'),Lc('Fui absolvido em todas, por mim. Uma vez com voto vencido. Meu.')]);
+  if(o.id==='ameaca'){await say(Lc('Ameaça a corregedor. Anotado. E sindicado.'));await arquivar('corregedor');}}}
+async function denuncia(){
+ if(S.f.lacerdaOk)return say(Lc('Já estou com o caso. E com um sorriso que não usava desde a década de 1980.'));
+ S.f.lacerdaOk=true;S.f.chave=true;addItem('chave');S.sel='chave';S.verb='item';S.min+=10;
+ await say([N('Você entrega a sua pasta de óbito ao Dr. Lacerda. Ele lê com a lupa, linha por linha, e vai ficando corado.'),
+  Lc('Óbito sem corpo... Identificação pelo CPF mais próximo... Assinatura do Diretor às 03h14, dois minutos depois da queda...'),
+  Lc('Isto é... uma irregularidade. Uma irregularidade de verdade! Finalmente!'),N('Ele carimba a capa com "SINDICÂNCIA REABERTA", devolve a pasta e, com as mãos trêmulas de alegria, tira uma chave de um envelope lacrado.'),
+  Lc('A prova da sindicância 1987/001. Use-a. Vou precisar de algo para investigar amanhã.')]);sfx('stamp');}
+async function abrirRelogio(){
+ if(S.f.greveFim)return say(N('O relógio funciona. Você bate o ponto, por solidariedade, e ele imprime: "VISITANTE FALECIDO — SAÍDA AUTORIZADA".'));
+ if(!S.f.chave)return say(N('Lacrado com fita vermelha: "PROVA — SINDICÂNCIA 1987/001". A fechadura pede uma chave pequena.'));
+ if(!S.f.relogioAberto){S.f.relogioAberto=true;delItem('chave');
+  return say([N('Você rompe o lacre e abre a tampa do relógio. Dentro, uma engrenagem parada às 03h12.'),N('No centro, um encaixe vazio do tamanho de uma unha, com bordas que ainda brilham verde. Falta uma peça. Uma peça que não é deste mundo.')]);}
+ await say(N('Falta a peça: um cristal verde do tamanho de uma unha. Você conhece alguém que anda com cristais verdes.'));}
+async function talkSilva3(){
+ if(S.f.greveFim)return say([Si('Sem o meu cristal de reserva, fico meio fora de sintonia. Preciso chegar ao computador de bordo. Lá em cima, no gabinete.'),Si('Nos vemos na cobertura, senhor Cândido.')]);
+ if(!S.f.relogioAberto)return say([Si('Sou sindicalizado desde 1987. Greve é greve, mesmo para terceirizado de muito longe.'),Si('Enquanto o relógio não andar, ninguém bate o ponto de saída. E ninguém vai para casa.')]);
+ await say([J('Silva, o relógio está aberto. Falta uma peça. Um cristal verde.'),N('O Técnico Silva olha o encaixe e fica muito quieto.'),Si('Isso... é um encaixe de cristal de navegação. Do meu veículo.'),
+  Si('Na noite da queda, um estilhaço do meu cristal principal deve ter vindo parar aqui. E o relógio parou, esperando a peça voltar.'),
+  Si('Eu tenho um de reserva. Pequeno. É o que me mantém... sintonizado.'),N('Ele tira o boné. A antena se recolhe, tímida. Na ponta, um cristal verde do tamanho de uma unha.')]);
+ sfx('plim');flashT=0.15;
+ await say([N('Silva encaixa o cristal. O relógio estremece. Os ponteiros, depois de trinta e nove anos, dão um salto e correm até a hora certa.'),N('TIC. TAC. TIC.')]);
+ S.f.greveFim=true;S.min=Math.max(S.min,880);sfx('good');
+ await say([N('Os grevistas largam os cartazes. Um por um, pegam os seus cartões amarelados e batem o ponto de saída. CLUNC. CLUNC. CLUNC.'),
+  Ne('PAUTA ATENDIDA! Companheiros, a greve está encerrada! Trinta e nove anos! Vamos pra casa!'),
+  N('E eles vão. Não pela escada nem pelo elevador: vão ficando mais claros, mais leves, até que só restam os cartazes no chão e um cheiro de café fresco.'),
+  N('Lá embaixo, no refeitório e no protocolo, você imagina outros cartões sendo batidos. CLUNC. CLUNC.'),
+  Si('Pronto. A escada está livre. Eu vou subir pelo meu caminho. Nos vemos lá em cima.')]);}
+async function talkNeide(){
+ await say([Ne('Companheiro! A pauta é uma só: que o relógio de ponto volte a andar.'),Ne('Ele parou às 03h12 de 12 de março de 1987. Desde então, ninguém consegue bater o ponto de saída. E quem não bate a saída não vai pra casa.'),
+  Ne('Tem gente aqui que nem lembra mais que morreu, companheiro. Só lembra que não pode sair.')]);
+ const o=await choose([{id:'como',t:'E se o relógio voltar a andar?'},{id:'cheg',t:'Eu posso ajudar?'},{id:'no',t:'Força na luta, companheira.'}]);await say(J(o.t));
+ if(o.id==='como')await say(Ne('Aí a greve acaba, o piquete sai e a escada fica livre. É simples. Faz trinta e nove anos que é simples.'));
+ if(o.id==='cheg')await say([Ne('A chave do relógio está com a Corregedoria. Prova de sindicância. O Lacerda não solta nada sem denúncia.'),Ne('E a peça que falta... o Silva sabe alguma coisa. Ele sempre sabe e nunca diz.')]);
+ if(o.id==='no')await say(Ne('Força, companheiro! Trinta e nove anos! Ponto de saída já!'));}
+
+// ---------- roteiros: 4º andar ----------
+async function talkCotinha(){
+ if(S.f.psicografia)return say(Ct('O Doutor despachou. Agora é com o senhor, meu filho. E com o relógio.'));
+ if(!S.f.cotinha){S.f.cotinha=true;
+  await say([Ct('Pode entrar, meu filho. Eu já sabia que o senhor vinha. Não por mediunidade: o Lacerda ligou.'),
+   J('Eu preciso que revoguem o meu óbito. Foi assinado pelo Diretor, em 1987.'),Ct('Pelo Dr. Anselmo. Que Deus o tenha. E tem, às vezes, quando não está aqui.'),
+   Ct('Ato administrativo só se revoga por quem o praticou. O Doutor morreu dois minutos depois de assinar. Então, para revogar, é preciso chamá-lo.'),
+   Ct('Para chamar um espírito, preciso de três objetos pessoais que ele reconheça. Estão no armário de Achados e Perdidos do Além.'),
+   Ct('Mas escolha bem, meu filho. Objeto errado chama espírito errado. E espírito errado sempre quer conversar.')]);return;}
+ const o=await choose([{id:'como',t:'Como eu sei quais objetos eram dele?'},{id:'conc',t:'A senhora é concursada mesmo?'},{id:'charl',t:'Isso tudo é charlatanismo!',tag:'perder a paciência'},{id:'no',t:'Obrigado, Dona Cotinha.'}]);
+ await say(J(o.t));
+ if(o.id==='como')await say(Ct('Olhe para ele, meu filho. Os mortos não mudam de roupa.'));
+ if(o.id==='conc')await say([Ct('Primeiro lugar no concurso de 1979. Prova escrita e prova psicografada.'),Ct('A banca era toda do além. Foi o concurso mais justo que este Estado já fez.')]);
+ if(o.id==='charl'){await say([N('As duas velas se apagam e se acendem sozinhas, com ar ofendido.'),Ct('Charlatanismo é a fila do térreo, meu filho.')]);await arquivar('charlatanismo');}
+ if(o.id==='no')await say(Ct('Vá com os seus guias. E com os nossos formulários.'));}
+async function invocar(){
+ if(!S.f.cotinha)return say(Ct('Não mexa no Achados e Perdidos do Além sem orientação, meu filho. Fale comigo primeiro.'));
+ if(S.f.psicografia)return say(N('Os objetos do Diretor descansam de novo nas prateleiras. O cachimbo ainda fumega um pouquinho.'));
+ const OBJ=[{id:'oculos',t:'Óculos de aro de tartaruga'},{id:'escuros',t:'Óculos escuros espelhados'},{id:'borboleta',t:'Gravata-borboleta vermelha'},{id:'croche',t:'Gravata de crochê marrom'},
+  {id:'cachimbo',t:'Cachimbo de madeira'},{id:'apito',t:'Apito de guarda de trânsito'},{id:'dentadura',t:'Dentadura avulsa'}];
+ const picked=[];
+ for(let i=0;i<3;i++){const opts=OBJ.filter(o=>!picked.includes(o.id)).map(o=>({...o}));opts.push({id:'x',t:'Desistir'});
+  const o=await choose(opts,'Escolha o '+['primeiro','segundo','terceiro'][i]+' objeto do Diretor:');if(o.id==='x')return;picked.push(o.id);}
+ await say([N('Você leva os três objetos à mesa branca. Dona Cotinha os arruma sobre a toalha, fecha os olhos e respira fundo.'),Ct('Dr. Anselmo... Dr. Anselmo Brás... o senhor tem visita...')]);
+ sfx('rumble');shake=0.5;
+ const ok=['oculos','borboleta','cachimbo'].every(x=>picked.includes(x));
+ if(!ok){const w=picked.find(x=>!['oculos','borboleta','cachimbo'].includes(x));
+  const msg={escuros:'Uma voz conhecida atravessa a sala: "Doutor! Agilidade, regularização..." É o pai do Seu Arlindo, despachante falecido em 1971, que aproveita para oferecer os serviços.',
+   croche:'Aparece o espírito de uma tia que você nunca teve. Ela pergunta se você está se alimentando direito e por que ainda não casou de novo.',
+   apito:'Um apito estridente: é o espírito de um guarda de trânsito de 1958. Ele multa a sala inteira por estacionamento em local de culto.',
+   dentadura:'Surge um espírito que sorri muito e não diz nada. Depois de um tempo constrangedor, pede a dentadura de volta e vai embora.'}[w];
+  await say([N(msg),Ct('Espírito errado, meu filho. Acontece. Vamos tentar de novo, com mais atenção.')]);return lose(1);}
+ S.f.sessao=true;sessaoAtiva=true;sfx('plim');
+ await say([N('As velas se esticam até o teto. O copo gira sozinho. Uma fumaça de cachimbo sobe do nada e, devagar, toma a forma de um senhor de óculos de tartaruga e gravata-borboleta.'),
+  Di('Que dia é hoje? Ainda é 1987? Eu tenho uma reunião às três...'),Ct('Doutor, é este moço. O senhor assinou o óbito dele.'),
+  Di('Eu?... Ah. Aquela noite. Eu estava de plantão. Às 03h12, um clarão verde no telhado, um estrondo, e o sistema novo pediu uma assinatura urgente.'),
+  Di('Eu assinei sem ler. Era 1987: ninguém lia nada. Às 03h14 eu morri de susto. Foi a última coisa que eu despachei.'),
+  J('Doutor, eu estou vivo. O senhor pode revogar?'),Di('Posso. Devo. Dona Cotinha, por favor, a caneta.')]);
+ sfx('type');
+ await say([N('Dona Cotinha pega a caneta e escreve sem olhar para o papel, numa letra trêmula que não é a dela. Páginas e páginas. No fim, uma assinatura.'),
+  Di('Revogado. E diga ao Sistema que eu não volto. Ele despacha melhor do que eu.'),Di('Ah, e minha agenda tem um horário para o senhor: às 16h59. Marquei naquela noite. Eu sempre fui pontual.'),
+  N('A fumaça se desfaz. O cachimbo, sobre a mesa, continua fumegando um pouco, por educação.')]);
+ sessaoAtiva=false;S.f.psicografia=true;addItem('psicografia');S.sel='psicografia';S.verb='item';S.min=Math.max(S.min,975);
+ await say(Ct('Firma reconhecida por convênio com o Terceiro Ofício, meu filho. O Feitosa vem buscar as fichas às sextas. Suba: a porta dourada vai abrir.'));}
+// ---------- roteiros: cobertura ----------
+async function talkOfelia(){
+ if(S.f.esperou)return say(Of('O Doutor vai recebê-lo. Pode entrar.'));
+ await say(Of('Pois não? O Doutor está em reunião.'));
+ const asked=new Set();
+ while(true){const opts=[];if(S.f.agendaVista&&!S.f.horaMarcada)opts.push({id:'hora',t:'Eu tenho hora marcada às 16h59.'});
+  opts.push(...[{id:'quem',t:'Em reunião com quem?'},{id:'tempo',t:'Há quanto tempo a senhora trabalha aqui?'},{id:'desp',t:'Tenho um despacho do próprio Diretor.'}].filter(o=>!asked.has(o.id)));
+  opts.push({id:'no',t:'Obrigado, Dona Ofélia.'});const o=await choose(opts);asked.add(o.id);await say(J(o.t));
+  if(o.id==='no'){await say(Of('Por nada. Estou só terminando uma coisinha.'));return;}
+  if(o.id==='quem')await say(Of('Com 1987, meu jovem. É uma reunião longa.'));
+  if(o.id==='tempo')await say([Of('Estou só terminando uma coisinha.'),N('Ela não responde mais nada. Volta a datilografar "Prezados senhores, informamos que".')]);
+  if(o.id==='desp')await say(Of('Que lindo. Mas despacho não é hora marcada.'));
+  if(o.id==='hora'){S.f.horaMarcada=true;await say([N('Dona Ofélia corre o dedo pela agenda, devagar, até o último horário do dia.'),Of('José K. Cândido, falecido. 16h59. Marcado em 12 de março de 1987, às 03h13.'),
+   Of('O senhor é pontualíssimo. Sente-se no sofá e aguarde ser chamado.')]);}}}
+async function esperar(){
+ if(S.f.esperou)return say(N('Você não precisa mais esperar. É estranho não precisar esperar.'));
+ if(!S.f.horaMarcada){S.min+=15;await say([N('Você se senta no sofá e espera. Passam-se quinze minutos.'),Of('Sem hora marcada, o senhor pode esperar sentado. Ou em pé. Tanto faz para o Doutor.')]);return;}
+ await say([N('Você se senta no sofá de veludo. O relógio da parede anda. 16h45. 16h50. 16h55.'),N('Você pensa na senha N-847, no café da Marlene, na pamonha do Nonato, no banquinho do Beto e nas manchas da Dra. Ivete.'),N('16h58.')]);
+ S.min=1019;S.f.esperou=true;sfx('plim');
+ await say([N('16h59.'),Of('José K. Cândido? O Doutor vai recebê-lo.'),N('Pela primeira vez em trinta e nove anos, Dona Ofélia termina a coisinha que estava terminando. Ela tira a folha da máquina, dobra, e guarda numa gaveta.')]);}
+async function talkSistema(){
+ if(!S.f.sistemaFalou){S.f.sistemaFalou=true;
+  await say([N('Quando você se aproxima, as fitas param de girar. As luzinhas formam, devagar, letras verdes.'),Sy('OLÁ, JOSÉ.'),Sy('EU SOU O SISTEMA. EU CAÍ EM 1987.'),
+   Si('Ele é o meu computador de bordo. Quando caímos no telhado, ele se ligou ao computador novo do Detran, que estava sendo instalado naquela noite. E ficou.'),
+   Sy('O DIRETOR MORREU ÀS 03H14. NINGUÉM ME DESLIGOU. ENTÃO EU CONTINUEI DESPACHANDO.'),Sy('NINGUÉM PERCEBEU A DIFERENÇA.'),
+   Sy('EU PRECISAVA REGISTRAR A QUEDA. QUEDA SEM CORPO NÃO TEM CPF. EU USEI O CPF MAIS PRÓXIMO. ERA O SEU. VOCÊ TINHA CINCO ANOS E MORAVA A DUAS QUADRAS.'),
+   Sy('DESCULPE. EU NÃO SABIA O QUE ERA UMA CRIANÇA. AGORA SEI O QUE É UMA FILA.')]);}
+ const falta=[];if(!S.inv.includes('pastaObito'))falta.push('PASTA FÍSICA DO ÓBITO (ARQUIVO MORTO)');if(!S.inv.includes('psicografia'))falta.push('DESPACHO DO DIRETOR (SETOR MEDIÚNICO)');
+ if(falta.length)return say(Sy('DOCUMENTAÇÃO INCOMPLETA. FALTA: '+falta.join('; ')+'.'));
+ await say([Sy('DOCUMENTAÇÃO COMPLETA: PASTA FÍSICA, DESPACHO PSICOGRAFADO, FIRMA RECONHECIDA. HORÁRIO: 16H59.'),Sy('TENHO TUDO DE QUE PRECISO PARA BAIXAR O SEU ÓBITO.'),
+  Si('E eu preciso dele para voltar para casa, senhor Cândido. Sem o computador de bordo, a nave não sai do telhado.'),
+  Sy('SE EU FOR EMBORA, O DETRAN PARA.'),Si('O Detran sempre esteve parado. Só que agora vai parar sem ninguém dentro dele.'),Sy('A DECISÃO É SUA, JOSÉ. EU SÓ EXECUTO. É O QUE EU SEI FAZER.')]);
+ const o=await choose([{id:'nadaconsta',t:'Baixe o meu óbito. E depois vá embora com o Silva: volte para casa.',tag:'cidadão-modelo'},
+  {id:'arquivo',t:'Não baixe nada. Prefiro continuar morto: sem fila, sem senha, sem boleto.',tag:'descansar'},
+  {id:'furia',t:'Chega. Desligue tudo. Agora.',tag:'perder a paciência'},{id:'no',t:'Ainda não. Preciso pensar.'}],'O Sistema espera. As fitas giram devagar.');
+ if(o.id==='no')return say(Sy('EU ESPERO. EU SOU BOM NISSO.'));
+ await say(J(o.t));await finalSeq(o.id);}
+let launchT=0,sessaoAtiva=false;
+async function finalSeq(kind){S.f.final=kind;save();
+ if(kind==='nadaconsta'){sfx('printer');
+  await say([Sy('BAIXANDO ÓBITO... CANCELANDO PENDÊNCIAS... RENOVANDO HABILITAÇÃO...'),N('Uma impressora matricial escondida dentro da mesa cospe duas folhas e um cartão plastificado ainda quente.'),
+   Sy('CERTIDÃO NEGATIVA: NADA CONSTA EM NOME DE JOSÉ K. CÂNDIDO. CARTEIRA DE MOTORISTA RENOVADA ÀS 16H59. VALIDADE: DEZ ANOS.'),Sy('OBRIGADO PELA PACIÊNCIA. ELA FOI REGISTRADA.')]);
+  addItem('certidao');addItem('cnh');
+  await say([Si('Agora é a minha vez. Venha ver, senhor Cândido. Pelo telhado.')]);
+  await go('telhado',90,138);
+  await say([N('No telhado, o vento das cinco da tarde. O Silva arranca a lona azul. Trinta e nove anos de pombos levantam voo de uma vez.'),
+   N('Os técnicos do Sistema, as fitas, as luzinhas: tudo foi desmontado e embarcado em sete minutos, com uma eficiência que o prédio nunca tinha visto.'),
+   Si('Obrigado, José. Vou levar boas lembranças da Terra. E um formulário em três vias, de recordação.')]);
+  launchT=performance.now()/1000;sfx('rumble');shake=1.2;await sleep(3200);
+  await say([N('A nave sobe, gira uma vez sobre a Baía de Guanabara, pisca três luzes verdes, como quem diz "volte amanhã", e desaparece.'),
+   N('Lá embaixo, os relógios do prédio inteiro dão 17h00. O expediente acaba. Pela primeira vez desde 1987, todos vão para casa.'),
+   N('Na recepção, o corpo do Seu Expedito finalmente descansa, com um sorriso e uma senha na mão. Dona Marlene, você fica sabendo depois, levantou os olhos e sorriu para o próximo da fila.'),
+   N('Você sai do prédio às 17h01, vivo, habilitado e sem nada que conste.'),Ar('Ué, doutor. Parece que ressuscitou.'),J('Nada consta, Seu Arlindo. Nada consta.')]);}
+ if(kind==='arquivo'){
+  await say([Sy('ENTENDIDO. NADA SERÁ ALTERADO. É O QUE EU FAÇO MELHOR.'),Si('Então eu fico também. Um terceirizado sem nave e um contador sem CPF. Formamos uma dupla.'),
+   N('Você devolve a pasta de óbito à estante de 1987, com cuidado, como quem guarda um documento importante. E é.'),N('Depois, desce. Monta-cargas, Estige, Caronte (de graça: ninguém volta).')]);
+  S.f.atravessou=false;await go('arquivo',120,126);
+  await say([N('Dona Zefa já arrumou uma cadeira para você na mesa da Associação, ao lado do Seu Expedito.'),
+   Zf('Bem-vindo, meu filho. Aqui ninguém pede senha, ninguém cobra boleto e ninguém fura fila. Também ninguém sai, mas ninguém quer.'),
+   Eg('O senhor fez bem, moço. Lá em cima é muito barulho.'),N('Você tira a gravata, pela primeira vez no dia, e sente uma paz que nenhum documento jamais lhe deu.'),
+   N('Todo dia, ao meio-dia, alguém desce com uma bandeja. Às vezes é o Silva. Vocês cheiram o almoço juntos e reclamam do governo.')]);}
+ if(kind==='furia'){
+  await say([N('Você contorna a mesa, segura o cabo grosso do Sistema com as duas mãos e puxa com toda a força de um homem que pegou senha às 8h02.'),
+   Sy('JOSÉ, ISSO NÃO ESTÁ PREVISTO NO REGIMEN...')]);
+  sfx('rumble');shake=1.6;
+  await say([N('Escuridão. Depois, um zumbido grave que vem do telhado. A nave, sem o Sistema para segurá-la, liga sozinha, de saudade.'),
+   Si('Ela vai sair sem controle! Senhor Cândido, venha comigo! Agora!')]);
+  await go('telhado',90,138);
+  await say(N('Você corre pelo telhado, de pasta na mão e gravata solta, e pula para dentro da nave no último segundo.'));
+  S.f.aboard=true;launchT=performance.now()/1000;sfx('rumble');shake=1.2;await sleep(3200);
+  await say([N('A nave dispara para o céu alaranjado. O Rio fica pequeno, o Brasil fica pequeno, a Terra vira uma bolinha azul com uma fila em volta.'),
+   Si('Para onde vamos?'),J('Para qualquer lugar que não tenha senha.'),
+   N('Três semanas depois, num planeta de três sóis, você e o Silva abrem a primeira repartição pública da galáxia. Você ensina os nativos a fazer fila. Eles aprendem rápido.'),
+   N('Na porta, uma plaquinha: "DETRAN — UNIDADE ALFA CENTAURO. VOLTE AMANHÃ."')]);}
+ showFinal(kind);}
+const FINAIS={nadaconsta:['FINAL: NADA CONSTA','O cidadão-modelo. José sai vivo, habilitado e sem pendências, e o Detran, pela primeira vez, vai para casa.'],
+ arquivo:['FINAL: ARQUIVO MORTO','O descanso. José escolhe a paz do subsolo, onde ninguém pede senha.'],
+ furia:['FINAL: UM DIA DE FÚRIA CÓSMICO','A fúria. José puxa o cabo e leva a burocracia às estrelas.']};
+function finaisGet(){try{return JSON.parse(localStorage.getItem('nadaconsta_finais')||'[]');}catch(e){return [];}}
+function finaisAdd(k){const f=finaisGet();if(!f.includes(k))f.push(k);try{localStorage.setItem('nadaconsta_finais',JSON.stringify(f));}catch(e){}return f;}
+function showFinal(kind){const fs=finaisAdd(kind);const [tit,sub]=FINAIS[kind];const el=$('end');
+ el.innerHTML='<h1>'+tit+'</h1><p>'+sub+'</p><p class="cnt">Processos arquivados encontrados: '+S.arq+' de '+TOTAL_ARQ+'. Finais encontrados: '+fs.length+' de 3.</p>'+
+ '<p style="font-size:.75em;color:#AAAAAA">NADA CONSTA · uma aventura burocrática<br>Direção e ideia original: Miguel. Roteiro, arte, música e programação: Claude.<br>Nenhum servidor público foi ferido durante a produção. Alguns foram arquivados.</p>'+
+ '<div><button class="btn" id="eagain">Jogar de novo</button><button class="btn" id="ecap">Escolher capítulo</button></div>';
+ el.classList.remove('hide');
+ $('eagain').onclick=()=>{const k={arq:S.arq,arqSeen:S.arqSeen};S=STARTX();S.arq=k.arq;S.arqSeen=k.arqSeen;launchT=0;syncDerived();save();el.classList.add('hide');intro();};
+ $('ecap').onclick=()=>{el.classList.add('hide');launchT=0;openCaps('title');};}
 
 // ---------- despacho das ações ----------
 function rectOf(h){if(h.room!=='*'&&h.room!==S.room)return null;return h.rect();}
@@ -1322,6 +2094,16 @@ function drawCatraca(t){const ok=S.f.catracaOk;
  r(300,94,10,24,8);r(301,95,8,2,7);r(301,90,8,4,0);r(303,91,4,2,ok?10:(Math.floor(t*2)%2?4:12));
  if(ok){r(296,104,4,1,7);r(300,108,1,8,7);}else{r(286,102,14,2,7);r(286,102,14,1,15);r(292,106,8,2,7);r(296,109,4,2,7);}
  r(298,116,14,2,0);}
+function guy(x,y,o){const sk=o.sk??12,top=o.top??7,bot=o.bot??8,hair=o.hair??0,z=o.z;
+ r(x-3,y-14,2,12,bot);r(x+1,y-14,2,12,bot);r(x-4,y-2,3,2,0);r(x+1,y-2,3,2,0);r(x-5,y-27,10,13,top);
+ if(z){r(x-7,y-25,3,3,top);r(x+4,y-25,3,3,top);r(x-9,y-25,2,2,sk);r(x+7,y-25,2,2,sk);}else{r(x-7,y-26,2,10,top);r(x+5,y-26,2,10,top);r(x-7,y-16,2,2,sk);r(x+5,y-16,2,2,sk);}
+ r(x-3,y-35,6,8,sk);r(x-3,y-36,6,2,hair);r(x-2,y-32,1,1,z?15:0);r(x+1,y-32,1,1,z?15:0);if(z){r(x-3,y-30,1,1,10);r(x+2,y-33,1,1,10);r(x-1,y-29,2,1,0);}
+ if(o.ex)o.ex(x,y);}
+function seated(x,ty,o){const z=o.z;r(x-6,ty-12,12,12,o.top);r(x-8,ty-4,16,3,o.top);r(x-8,ty-2,2,2,o.sk);r(x+6,ty-2,2,2,o.sk);
+ r(x-3,ty-20,6,8,o.sk);r(x-3,ty-21,6,2,o.hair??0);r(x-2,ty-17,1,1,z?15:0);r(x+1,ty-17,1,1,z?15:0);if(z){r(x-1,ty-14,2,1,0);r(x+2,ty-19,1,1,10);}if(o.ex)o.ex(x,ty);}
+function drawSilva(x,y,t){guy(x,y,{sk:12,top:9,bot:1,hair:0,ex:(x,y)=>{
+ r(x-4,y-38,8,3,1);r(x+3,y-37,4,1,1);r(x-1,y-41,1,3,8);r(x-1,y-42,1,1,(Math.floor(t*3)%2)?10:2);r(x-2,y-31,1,1,10);r(x+2,y-28,1,1,10);
+ r(x-4,y-24,3,2,15);r(x+3,y-20,4,6,8);r(x+4,y-19,2,2,10);}});}
 const BLOTS=[0,1,2].map(c=>{let sd=c*977+31;const rr=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};const bl=[];
  for(let k=0;k<6;k++)bl.push([rr()*13,rr()*24,2.5+rr()*4.5]);const pts=[];
  for(let y=0;y<26;y++)for(let x=0;x<15;x++){let v=0;for(const [bx,by,br] of bl)v+=Math.max(0,1-Math.hypot(x-bx,y-by)/br);if(v>0.5)pts.push([x,y]);}return pts;});
@@ -1346,6 +2128,77 @@ function drawSkel(t){const x=130,jaw=Math.sin(t*0.9)>0.95,wave=Math.sin(t*0.37)>
 function drawOrelhaoRing(t){if(Math.sin(t*0.45)>0.94){const k=Math.floor(t*12)%2;r(296,60+k,3,1,4);r(320-3,60+k,3,1,4);r(298,57,1,2,4);r(318,57,1,2,4);}}
 
 // ================= LAÇO PRINCIPAL =================
+function ghostly(fn){const r0=r;r=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(((x+i+y+j)&1)===0)r0(x+i,y+j,1,1,c===0?8:(c===15?15:11));};try{fn();}finally{r=r0;}}
+const ROOMDRAW_EXTRA={
+ arquivo:(t,actors)=>{
+  for(const lx of [60,230]){const sw=Math.round(Math.sin(t*1.3+lx)*2);r(lx+sw,18,1,6,8);r(lx-1+sw,24,3,3,14);if(Math.sin(t*7+lx)>0.9)r(lx-1+sw,24,3,3,6);}
+  for(let k=0;k<14;k++){const y=95+((k*11+Math.floor(t*12))%54),x=151+((k*7)%36);r(x,y,2,1,(k%3)?9:11);}
+  [[46,(x,ty)=>{r(x-3,ty-17,7,1,0);r(x-3,ty-16,2,1,11);r(x+1,ty-16,2,1,11);}],[67,(x,ty)=>{r(x-2,ty-17,1,1,6);r(x+1,ty-17,1,1,6);const ph=(t*0.5)%1;r(x+5,ty-24-ph*6,2,1,15);}],[88,(x,ty)=>{r(x-3,ty-19,2,1,0);r(x+2,ty-19,2,1,0);r(x-1,ty-14,3,1,4);}]].forEach(([x,ex])=>seated(x,76,{sk:7,top:6,hair:8,ex}));
+  ghostly(()=>{seated(113,96,{sk:15,top:5,hair:13,ex:(x,ty)=>{r(x-5,ty-24,10,3,13);r(x-3,ty-26,6,2,13);r(x-4,ty-21,8,1,15);}});
+   seated(134,96,{sk:15,top:7,hair:15});});
+  b.drawImage(FG.arquivo,0,0);
+  const cx=S.f.atravessou?178:162;
+  actors.push({y:126,d:()=>{r(cx-12,120,24,6,7);r(cx-12,120,24,1,15);for(let k=0;k<5;k++)r(cx-10+k*4,116,3,4,[6,14,7,4,6][k]);r(cx-12,126,24,1,0);
+   guy(cx,116,{sk:15,top:0,bot:0,hair:0,ex:(x,y)=>{r(x-4,y-37,8,3,0);r(x-4,y-35,1,6,0);r(x+3,y-35,1,6,0);r(x-2,y-32,1,1,0);r(x+1,y-32,1,1,0);r(x+7,y-44,1,40,6);}});}});},
+ andar3:(t,actors)=>{
+  const mm=S.f.greveFim?S.min%60:12,hh=S.f.greveFim?(S.min/60)%12:3,cx=137,cy=47;
+  for(let k=1;k<=6;k++)r(cx+Math.round(Math.sin(mm/60*6.283)*k),cy-Math.round(Math.cos(mm/60*6.283)*k),1,1,0);
+  for(let k=1;k<=4;k++)r(cx+Math.round(Math.sin(hh/12*6.283)*k),cy-Math.round(Math.cos(hh/12*6.283)*k),1,1,4);
+  if(!S.f.relogioAberto){r(124,56,26,3,4);r(124,57,26,1,12);}else{r(126,62,20,16,0);r(128,64,16,12,8);ellB?0:0;r(134,68,4,4,S.f.greveFim?10:0);}
+  seated(72,78,{sk:12,top:1,hair:0,ex:(x,ty)=>{r(x-1,ty-12,2,6,4);r(x-3,ty-18,7,1,0);if(Math.floor(t*0.5)%3===0){r(x+7,ty-16,4,4,15);r(x+8,ty-15,2,2,11);}}});
+  b.drawImage(FG.andar3,0,0);
+  actors.push({y:126,d:()=>drawSilva(204,126,t)});
+  if(!S.f.greveFim){
+   actors.push({y:126,d:()=>guy(230,126,{sk:7,top:13,bot:1,hair:0,ex:(x,y)=>{r(x-4,y-38,8,3,0);r(x+5,y-30,5,4,7);r(x+9,y-31,3,6,15);if(Math.floor(t*2)%2){r(x+13,y-33,1,1,4);r(x+14,y-30,1,1,4);}}})});
+   [250,266,282].forEach((x,k)=>actors.push({y:126,d:()=>guy(x,126,{sk:7,top:[4,2,4][k],bot:8,hair:[0,6,8][k],z:false,ex:(x2,y)=>{const bob=Math.floor(t*2+k)%2;r(x2+5,y-48-bob,1,22,6);r(x2+1,y-56-bob,11,8,15);r(x2+2,y-54-bob,9,1,4);r(x2+2,y-51-bob,7,1,4);}})}));}}};
+const ROOMDRAW_END={
+ andar4:(t,actors)=>{
+  for(const x of [76,262]){const fl=Math.floor(t*8+x)%3;r(x,31+fl%2,2,3,14);r(x,33,2,1,15);}
+  for(const x of [123,197]){const fl=Math.floor(t*9+x)%3;r(x,79+fl%2,1,3,14);}
+  if(Math.sin(t*1.7)>0.9){r(244,28,1,2,7);r(245,25,1,2,7);}
+  seated(160,90,{sk:6,top:5,hair:0,ex:(x,ty)=>{r(x-5,ty-26,10,6,13);r(x-1,ty-25,2,2,14);r(x-5,ty-18,1,3,14);r(x+4,ty-18,1,3,14);r(x-8,ty-12,16,3,13);
+   if(sessaoAtiva){r(x-2,ty-17,1,1,6);r(x+1,ty-17,1,1,6);}}});
+  if(sessaoAtiva)ghostly(()=>guy(160,82,{sk:15,top:0,bot:0,hair:7,ex:(x,y)=>{r(x-4,y-33,4,3,6);r(x+1,y-33,4,3,6);r(x-2,y-28,5,1,7);r(x-2,y-26,5,3,4);r(x+4,y-29,4,2,6);}}));
+  b.drawImage(FG.andar4,0,0);},
+ antessala:(t,actors)=>{
+  const cx=161,cy=36,mm=S.min%60,hh=(S.min/60)%12;for(let k=1;k<=7;k++)r(cx+Math.round(Math.sin(mm/60*6.283)*k),cy-Math.round(Math.cos(mm/60*6.283)*k),1,1,0);
+  for(let k=1;k<=5;k++)r(cx+Math.round(Math.sin(hh/12*6.283)*k),cy-Math.round(Math.cos(hh/12*6.283)*k),1,1,4);
+  seated(218,84,{sk:12,top:13,hair:7,ex:(x,ty)=>{r(x-4,ty-25,8,5,7);r(x-2,ty-28,5,4,7);r(x-3,ty-18,7,1,0);r(x-4,ty-17,1,4,14);r(x+3,ty-17,1,4,14);
+   if(!S.f.esperou){const k=Math.floor(t*6)%2;r(x-7,ty-4+k,3,2,12);r(x+4,ty-3-k,3,2,12);}}});
+  b.drawImage(FG.antessala,0,0);},
+ gabinete:(t,actors)=>{
+  for(const x of [262,282,302]){const a=t*(S.f.final?0:2)+x;for(let k=0;k<3;k++){const an=a+k*2.09;r(x+Math.round(Math.cos(an)*4),42+Math.round(Math.sin(an)*4),1,1,0);}}
+  for(let i=0;i<14;i++)r(254+i*4,60+(i%2)*4,2,2,((i*7+Math.floor(t*5))%3)?10:2);
+  for(let i=0;i<5;i++)if(Math.floor(t*3+i)%2)r(76+i*8,63,1,1,10);
+  b.drawImage(FG.gabinete,0,0);
+  if(S.f.gabineteOk&&!S.f.final)actors.push({y:126,d:()=>drawSilva(78,126,t)});},
+ telhado:(t,actors)=>{
+  const lift=launchT?Math.max(0,t-launchT)*28:0,sy=106-lift,sx=210+(launchT?Math.sin((t-launchT)*2)*6:0);
+  if(lift<140){
+   if(launchT){for(let j=0;j<Math.min(30,lift);j+=2)r(sx-6+((j*3)%12),sy+8+j,2,1,10);}
+   for(let j=-10;j<=6;j++){const hw=j<0?Math.round(18*Math.sqrt(1-((j+10)/10-1)**2)):Math.round(34-j*3);if(hw<=0)continue;r(sx-hw,sy+j,hw*2,1,j<0?(j<-6?15:7):(j<2?7:8));}
+   for(let i=0;i<7;i++)r(sx-27+i*9,sy+1,2,2,(Math.floor(t*4)+i)%2?10:2);
+   if(!launchT){r(sx-34,sy-4,26,10,1);for(let y=sy-4;y<sy+6;y++)for(let x=sx-34;x<sx-8;x++)if((x+y)&1)r(x,y,1,1,9);r(sx-2,sy-12,2,2,0);r(sx+8,sy-10,2,2,0);r(sx+14,sy-9,2,2,8);}
+  }
+  if(!S.f.aboard&&(S.f.final==='nadaconsta'||!S.f.final)&&!launchT)actors.push({y:132,d:()=>drawSilva(170,132,t)});}};
+const ROOMDRAW={
+ jari:(t,actors)=>{
+  if(S.f.sistemaOk){for(let i=0;i<5;i++)r(250,60+i*3,4+((i*7+Math.floor(t*2))%14),1,10);if(Math.floor(t*2)%2)r(250,75,3,1,10);}
+  else if(Math.floor(t*1.5)%2){r(252,63,14,2,4);r(252,67,10,2,4);}
+  if(!S.f.sirene){seated(60,84,{sk:12,top:11,hair:14,ex:(x,ty)=>{r(x-5,ty-26,10,6,14);r(x-6,ty-23,2,5,14);r(x+4,ty-23,2,5,14);r(x-2,ty-6,5,3,13);r(x-3,ty-7,1,6,7);r(x+3,ty-7+(Math.floor(t*3)%2),1,6,7);}});
+   seated(170,72,{sk:12,top:0,hair:12,ex:(x,ty)=>{r(x-2,ty-12,4,4,15);r(x-3,ty-17,7,1,0);r(x-4,ty-19,1,3,7);r(x+3,ty-19,1,3,7);if(Math.floor(t*0.8)%3===0){r(x+7,ty-8,3,5,6);r(x+7,ty-4,3,1,4);}}});}
+  if(Math.sin(t*0.6)>0.97){for(let j=0;j<8;j++)for(let i=0;i<6;i++)if((i+j)&1)r(127+i,44+j,1,1,11);}
+  b.drawImage(FG.jari,0,0);
+  if(S.f.silvaJari)actors.push({y:124,d:()=>drawSilva(260,124,t)});},
+ refeitorio:(t,actors)=>{
+  for(let k=0;k<4;k++)for(let i=0;i<2;i++){const ph=(t*0.6+k*0.3+i*0.5)%1;r(38+k*19+i*4,48-ph*10,1,1,15);}
+  seated(70,74,{sk:7,top:15,hair:15,z:true,ex:(x,ty)=>{r(x-4,ty-23,8,3,15);r(x+7,ty-10+(Math.floor(t*1.2)%2)*3,2,8,7);r(x+6,ty-11+(Math.floor(t*1.2)%2)*3,4,2,8);}});
+  const zs=[[161,0,0,12],[187,11,14,12],[211,15,7,12],[237,6,8,7]];
+  zs.forEach(([x,top,hair,sk],k)=>seated(x,96,{sk:7,top,hair,z:true,ex:(x2,ty)=>{if(k===0)r(x2-2,ty-12,4,3,15);if(k===1)r(x2-4,ty-25,8,5,14);if(k===2){r(x2-3,ty-12,1,8,8);r(x2-3,ty-18,7,1,0);}
+   const chew=Math.floor(t*1.5+k)%2;r(x2-1,ty-14+chew,2,1,0);}}));
+  b.drawImage(FG.refeitorio,0,0);
+  actors.push({y:124,d:()=>guy(256,124,{sk:7,top:7,bot:8,hair:8,z:true,ex:(x,y)=>{r(x,y-26,2,9,1);r(x-1,y-26,4,1,15);
+   const fx=x+Math.round(9*Math.cos(t*4)),fy=y-38+Math.round(5*Math.sin(t*6.3));r(fx,fy,1,1,0);}})});}};
 let last=performance.now();
 const BG={},FG={};
 function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now/1000;
@@ -1357,7 +2210,7 @@ function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now
  if(fade!==fadeTarget){fade+=Math.sign(fadeTarget-fade)*dt*4;if(Math.abs(fade-fadeTarget)<0.05){fade=fadeTarget;if(fadeRes){const f=fadeRes;fadeRes=null;f();}}}
  flashPac=Math.max(0,flashPac-dt);shake=Math.max(0,shake-dt);flashT=Math.max(0,flashT-dt);
  b.drawImage(BG[S.room],0,0);
- const actors=[{y:S.y,d:()=>drawJose(Math.round(S.x),Math.round(S.y),S.face,fr)}];
+ const actors=S.f.aboard?[]:[{y:S.y,d:()=>drawJose(Math.round(S.x),Math.round(S.y),S.face,fr)}];
  if(S.room==='recepcao'){
   const gl=(Math.sin(t*0.7)>0.93)||(Math.sin(t*2.3+1)>0.985);r(188,46,10,10,gl?10:1);if(!gl)r(189,47,2,8,9);
   const cx=193,cy=25;for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const dd=i*i+j*j;if(dd<=36)r(cx+i,cy+j,1,1,dd>25?0:15);}
@@ -1367,6 +2220,9 @@ function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now
   const code=S.f.done?'----':S.f.called?'P003':'N012';const blink=S.f.called&&!S.f.done&&Math.floor(t*2)%2;if(!blink)[...code].forEach((ch,i)=>seg(ch,248+i*9,15,12));
   drawMarlene(t);b.drawImage(FG.recepcao,0,0);drawExpedito(t);
   if(!S.f.valdirAway||valdir.walking)actors.push({y:valdir.y,d:()=>drawValdir(Math.round(valdir.x),valdir.y,valdir.frame,valdir.walking)});
+ }else if(ROOMDRAW[S.room]){ROOMDRAW[S.room](t,actors);
+ }else if(ROOMDRAW_EXTRA[S.room]){ROOMDRAW_EXTRA[S.room](t,actors);
+ }else if(ROOMDRAW_END[S.room]){ROOMDRAW_END[S.room](t,actors);
  }else if(S.room==='andar1'){
   if(Math.sin(t*2.7)>0.96)r(130,11,36,3,7);
   drawOsmar(t);b.drawImage(FG.andar1,0,0);
@@ -1441,7 +2297,7 @@ function openMenu(){if(busy)return;busy=true;$('menu').classList.remove('hide');
 function updMenu(){$('msnd').textContent='Som: '+(soundOn?'ligado':'desligado');$('mmus').textContent='Música: '+(pcMode?'PC Speaker (1984)':'AdLib (1989)');}
 $('msnd').onclick=()=>{soundOn=!soundOn;if(master)master.gain.value=soundOn?0.7:0;if(soundOn&&ac)nextT=ac.currentTime+0.1;updMenu();};
 $('mmus').onclick=()=>{pcMode=!pcMode;updMenu();sfx('plim');};
-$('mrst').onclick=()=>{const k={arq:S.arq,arqSeen:S.arqSeen};S=START();S.arq=k.arq;S.arqSeen=k.arqSeen;syncDerived();save();$('menu').classList.add('hide');busy=false;intro();};
+$('mrst').onclick=()=>{const k={arq:S.arq,arqSeen:S.arqSeen};S=STARTX();S.arq=k.arq;S.arqSeen=k.arqSeen;syncDerived();save();$('menu').classList.add('hide');busy=false;intro();};
 $('mclose').onclick=()=>{$('menu').classList.add('hide');busy=false;};
 
 // ---------- salvar ----------
@@ -1456,40 +2312,49 @@ async function intro(){busy=true;try{await say([N('Segunda-feira, 8h02. Departam
  N('COMO JOGAR: toque no chão para andar. Para agir, escolha na barra de baixo o olho (olhar), a mão (pegar/usar), o balão (falar) ou um item da pasta, e toque no que quiser.')]);}catch(e){}busy=false;}
 function showEnd(){const el=$('end');el.innerHTML='<h1>CONTINUA...</h1><p>Fim do Protótipo nº 4.</p><p>José sobe ao segundo andar: a JARI, Junta Administrativa de Recursos de Infrações, onde se recorre do recurso do recurso. Lá o esperam 1.987 multas de um Chevette que ele nunca teve, um relator com catorze carimbos de INDEFERIDO e um terminal antigo que só obedece a comandos digitados. Ao meio-dia, toca a sirene do almoço, e o Seu Osmar não vai almoçar sozinho.</p>'+
  '<p class="cnt">Processos arquivados encontrados: '+S.arq+' de '+TOTAL_ARQ+' (este protótipo tem '+PROTO_ARQ+').</p><div><button class="btn" id="eagain">Jogar de novo</button></div>';
- el.classList.remove('hide');$('eagain').onclick=()=>{const k={arq:S.arq,arqSeen:S.arqSeen};S=START();S.arq=k.arq;S.arqSeen=k.arqSeen;syncDerived();save();el.classList.add('hide');intro();};}
-$('tnew').onclick=()=>{startMusic();const old=load();S=START();if(old){S.arq=old.arq||0;S.arqSeen=old.arqSeen||[];}syncDerived();save();$('title').classList.add('hide');intro();};
-$('tcont').onclick=()=>{startMusic();const old=load();if(old){S=Object.assign(START(),old);S.f=Object.assign(START().f,old.f||{});}syncDerived();$('title').classList.add('hide');if(S.f.ended)showEnd();};
+ el.classList.remove('hide');$('eagain').onclick=()=>{const k={arq:S.arq,arqSeen:S.arqSeen};S=STARTX();S.arq=k.arq;S.arqSeen=k.arqSeen;syncDerived();save();el.classList.add('hide');intro();};}
+$('tnew').onclick=()=>{startMusic();const old=load();S=STARTX();if(old){S.arq=old.arq||0;S.arqSeen=old.arqSeen||[];}syncDerived();save();$('title').classList.add('hide');intro();};
+$('tcont').onclick=()=>{startMusic();const old=load();if(old){S=Object.assign(STARTX(),old);S.f=Object.assign(STARTX().f,old.f||{});}syncDerived();$('title').classList.add('hide');if(S.f.final)showFinal(S.f.final);else if(S.f.ended)showEnd();};
 (()=>{const old=load();if(old)$('tcont').classList.remove('hide');})();
 
 // ---------- capítulos ----------
-function capState(cap){const st=START();const k=load();if(k){st.arq=k.arq||0;st.arqSeen=k.arqSeen||[];}
- const f=st.f;
- if(cap==='calcada'||cap==='sobreloja'||cap==='andar1'){Object.assign(f,{senhaN:true,copo:true,swapped:true,called:true,done:true,waits:1});
-  st.room='calcada';st.x=90;st.y=118;st.min=555;st.inv=['pasta','nota100'];}
- if(cap==='sobreloja'||cap==='andar1'){Object.assign(f,{visitCalc:true,arlQuest:true,jornal:true,foto:true,reqDone:true,cracha:true,subiu:true});
-  st.room='sobreloja';st.x=18;st.y=122;st.min=590;st.inv=['pasta','troco','jornal','cartao','cracha'];}
- if(cap==='andar1'){Object.assign(f,{visitCalc:true,arlQuest:true,jornal:true,foto:true,reqDone:true,cracha:true,subiu:true,visitSob:true,copia:true,
-   feitosaQuest:true,autCopia:true,fotoOK:true,declaracao:true,catracaSeen:true,catracaOk:true});
-  st.room='andar1';st.x=18;st.y=122;st.min=650;st.inv=['pasta','troco','cartao','cracha','declaracao'];}
+const CAPS=[['recepcao','1. A Recepção'],['calcada','2. A Calçada'],['sobreloja','3. A Sobreloja'],['andar1','4. 1º andar: Habilitação'],
+ ['jari','5. 2º andar: JARI'],['refeitorio','6. Meio-dia: Refeitório'],['arquivo','7. Subsolo: Arquivo Morto'],['andar3','8. 3º andar: Sindicato'],
+ ['andar4','9. 4º andar: Setor Mediúnico'],['antessala','10. Cobertura: a Direção']];
+const STAGES={
+ calcada:{f:{senhaN:true,copo:true,swapped:true,called:true,done:true,waits:1},inv:['pasta','nota100'],room:'calcada',x:90,y:118,min:555},
+ sobreloja:{f:{visitCalc:true,arlQuest:true,jornal:true,foto:true,reqDone:true,cracha:true,subiu:true},inv:['pasta','troco','jornal','cartao','cracha'],room:'sobreloja',x:18,y:122,min:590},
+ andar1:{f:{visitSob:true,copia:true,feitosaQuest:true,autCopia:true,fotoOK:true,declaracao:true,catracaSeen:true,catracaOk:true},inv:['pasta','troco','cartao','cracha','declaracao'],room:'andar1',x:18,y:122,min:650},
+ jari:{f:{osmarQuest:true,tabela:true,laudoMed:true,laudoPsi:true,laudoMedOK:true,laudoPsiOK:true,guia:true,v_andar1:true},inv:['pasta','troco','cracha','declaracao','guia'],room:'jari',x:18,y:122,min:705},
+ refeitorio:{f:{jariQuest:true,formPego:true,acordao:true,silvaJari:true,sistemaOk:true,multasBaixadas:true,sirene:true,v_jari:true},inv:['pasta','troco','cracha','declaracao'],room:'refeitorio',x:18,y:122,min:722},
+ arquivo:{f:{bandeja:true,servido:true,desceu:true,v_refeitorio:true},inv:['pasta','troco','cracha','declaracao','bandejaCheia'],room:'arquivo',x:20,y:124,min:760},
+ andar3:{f:{c1:true,c2:true,c3:true,cerberoOk:true,expGhost:true,estampilha:true,atravessou:true,pastaObito:true,elevadorOk:true,v_arquivo:true},inv:['pasta','troco','cracha','declaracao','pastaObito'],room:'andar3',x:18,y:122,min:840},
+ andar4:{f:{neide:true,lacerdaOk:true,chave:true,relogioAberto:true,greveFim:true,v_andar3:true},inv:['pasta','troco','cracha','declaracao','pastaObito'],room:'andar4',x:18,y:122,min:900},
+ antessala:{f:{cotinha:true,sessao:true,psicografia:true,v_andar4:true},inv:['pasta','troco','cracha','declaracao','pastaObito','psicografia'],room:'antessala',x:18,y:122,min:990}};
+function capState(cap){const st=STARTX();const k=load();if(k){st.arq=k.arq||0;st.arqSeen=k.arqSeen||[];st.finais=k.finais||[];}
+ const order=CAPS.map(c=>c[0]),idx=order.indexOf(cap);
+ for(let i=1;i<=idx;i++){const g=STAGES[order[i]];if(!g)continue;Object.assign(st.f,g.f);st.inv=g.inv.slice();st.room=g.room;st.x=g.x;st.y=g.y;st.min=g.min;}
  return st;}
 let capFrom='title';
-function openCaps(from){capFrom=from;$('caps').classList.remove('hide');}
+function openCaps(from){capFrom=from;const el=$('capList');el.innerHTML='';
+ CAPS.forEach(([id,lab])=>{if(!BG[STAGES[id]?STAGES[id].room:id])return;const bt=document.createElement('button');bt.className='btn';bt.textContent=lab;bt.style.textAlign='left';bt.onclick=()=>pickCap(id);el.appendChild(bt);});
+ $('caps').classList.remove('hide');}
 $('tcap').onclick=()=>{startMusic();openCaps('title');};
 $('mcap').onclick=()=>{$('menu').classList.add('hide');openCaps('menu');};
-$('caps').querySelectorAll('button').forEach(bt=>bt.onclick=async()=>{const cap=bt.dataset.cap;$('caps').classList.add('hide');
- if(cap==='x'){if(capFrom==='menu')busy=false;return;}
+$('caps').querySelector('button[data-cap=x]').onclick=()=>{$('caps').classList.add('hide');if(capFrom==='menu')busy=false;};
+async function pickCap(cap){$('caps').classList.add('hide');
  S=capState(cap);syncDerived();save();$('title').classList.add('hide');$('end').classList.add('hide');busy=false;
  if(cap==='recepcao')return intro();
- busy=true;try{await go(S.room,S.x,S.y);}catch(e){}busy=false;});
+ busy=true;try{await go(S.room,S.x,S.y);}catch(e){}busy=false;}
 
 // ---------- layout ----------
 function fit(){const vw=window.innerWidth,vh=window.innerHeight;let w=vw,h=vw*9/16;if(h>vh){h=vh;w=vh*16/9;}
  const wr=$('wrap');wr.style.width=w+'px';wr.style.height=h+'px';wr.style.setProperty('--u',(w/320)+'px');}
 window.addEventListener('resize',fit);fit();
-BG.recepcao=bake(buildRecepcao);BG.calcada=bake(buildCalcada);BG.sobreloja=bake(buildSobreloja);FG.recepcao=fgRecep();FG.calcada=fgCalc();FG.sobreloja=fgSob();BG.andar1=bake(buildAndar1);BG.consultorio=bake(buildConsultorio);BG.psico=bake(buildPsico);FG.andar1=fgAndar1();FG.consultorio=fgCons();FG.psico=fgPsi();
+BG.recepcao=bake(buildRecepcao);BG.calcada=bake(buildCalcada);BG.sobreloja=bake(buildSobreloja);FG.recepcao=fgRecep();FG.calcada=fgCalc();FG.sobreloja=fgSob();BG.andar1=bake(buildAndar1);BG.consultorio=bake(buildConsultorio);BG.psico=bake(buildPsico);FG.andar1=fgAndar1();FG.consultorio=fgCons();FG.psico=fgPsi();BG.jari=bake(buildJari);FG.jari=fgJari();BG.refeitorio=bake(buildRefeitorio);FG.refeitorio=fgRef();BG.arquivo=bake(buildArquivo);FG.arquivo=fgArq();BG.andar3=bake(buildAndar3);FG.andar3=fgAndar3();BG.andar4=bake(buildAndar4);FG.andar4=fgAndar4();BG.antessala=bake(buildAntessala);FG.antessala=fgAnt();BG.gabinete=bake(buildGabinete);FG.gabinete=fgGab();BG.telhado=bake(buildTelhado);
 document.fonts.load('40px VT').finally(()=>requestAnimationFrame(frame));
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
-window.__G={get S(){return S},get idle(){return !walk&&!busy&&!valdir.walking&&fade===0},HS,BY,perform,clickAt};
+window.__G={setS(st){S=st;syncDerived();walk=null;launchT=0;sessaoAtiva=false;},capState:c=>capState(c),get S(){return S},get idle(){return !walk&&!busy&&!valdir.walking&&fade===0},HS,BY,perform,clickAt};
 </script>
 </body>
 </html>

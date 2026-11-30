@@ -13,3 +13,16 @@ t2.py
 t3.py
 t4.py
 log3.txt
+patch5a.py
+patch5b.py
+patch5c.py
+t5.py
+t6.py
+t7.py
+tfull.py
+crawl.py
+qa.py
+log*.txt
+crawl.log
+__pycache__/
+nohup.out

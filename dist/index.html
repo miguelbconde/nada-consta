@@ -79,16 +79,25 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
    <button class="btn" id="msnd">Som: ligado</button>
    <button class="btn" id="mmus">Música: AdLib</button>
    <button class="btn" id="mrst">Recomeçar do início</button>
+   <button class="btn" id="mcap">Escolher capítulo</button>
    <p>O jogo salva sozinho a cada ação.<br>Toque no chão para andar. No computador, o botão direito troca a ação; no celular, segure o dedo na tela.</p>
    <button class="btn" id="mclose">Voltar ao jogo</button></div></div>
   <div id="arq" class="full hide"><div class="stamp">PROCESSO ARQUIVADO</div><div class="why"></div><div class="cnt"></div>
    <div><button class="btn" id="arec">RECORRER</button><button class="btn" id="arst">Recomeçar</button></div></div>
   <div id="end" class="full hide"></div>
+  <div id="caps" class="full hide" style="background:#0000AA;color:#fff;z-index:5">
+   <h2 style="font-weight:normal;color:#FFFF55;margin:0 0 calc(var(--u)*6)">ESCOLHER CAPÍTULO</h2>
+   <button class="btn" data-cap="recepcao">1. A Recepção (início do jogo)</button>
+   <button class="btn" data-cap="calcada">2. A Calçada (depois do "Consta óbito")</button>
+   <button class="btn" data-cap="sobreloja">3. A Sobreloja (com o crachá de visitante)</button>
+   <button class="btn" data-cap="x" style="margin-top:calc(var(--u)*6)">Voltar</button>
+  </div>
   <div id="title" class="full">
    <h1>NADA CONSTA</h1>
    <div class="sub">uma aventura burocrática · Protótipo nº 3: Térreo, Calçada e Sobreloja</div>
    <button class="btn" id="tnew">Abrir novo processo</button>
    <button class="btn hide" id="tcont">Continuar processo</button>
+   <button class="btn" id="tcap">Escolher capítulo</button>
    <div class="small">© 2026 · Todos os direitos reservados, indeferidos e arquivados.</div>
   </div>
  </div>
@@ -1192,6 +1201,24 @@ function showEnd(){const el=$('end');el.innerHTML='<h1>CONTINUA...</h1><p>Fim do
 $('tnew').onclick=()=>{startMusic();const old=load();S=START();if(old){S.arq=old.arq||0;S.arqSeen=old.arqSeen||[];}syncDerived();save();$('title').classList.add('hide');intro();};
 $('tcont').onclick=()=>{startMusic();const old=load();if(old){S=Object.assign(START(),old);S.f=Object.assign(START().f,old.f||{});}syncDerived();$('title').classList.add('hide');if(S.f.ended)showEnd();};
 (()=>{const old=load();if(old)$('tcont').classList.remove('hide');})();
+
+// ---------- capítulos ----------
+function capState(cap){const st=START();const k=load();if(k){st.arq=k.arq||0;st.arqSeen=k.arqSeen||[];}
+ const f=st.f;
+ if(cap==='calcada'||cap==='sobreloja'){Object.assign(f,{senhaN:true,copo:true,swapped:true,called:true,done:true,waits:1});
+  st.room='calcada';st.x=90;st.y=118;st.min=555;st.inv=['pasta','nota100'];}
+ if(cap==='sobreloja'){Object.assign(f,{visitCalc:true,arlQuest:true,jornal:true,foto:true,reqDone:true,cracha:true,subiu:true});
+  st.room='sobreloja';st.x=18;st.y=122;st.min=590;st.inv=['pasta','troco','jornal','cartao','cracha'];}
+ return st;}
+let capFrom='title';
+function openCaps(from){capFrom=from;$('caps').classList.remove('hide');}
+$('tcap').onclick=()=>{startMusic();openCaps('title');};
+$('mcap').onclick=()=>{$('menu').classList.add('hide');openCaps('menu');};
+$('caps').querySelectorAll('button').forEach(bt=>bt.onclick=async()=>{const cap=bt.dataset.cap;$('caps').classList.add('hide');
+ if(cap==='x'){if(capFrom==='menu')busy=false;return;}
+ S=capState(cap);syncDerived();save();$('title').classList.add('hide');$('end').classList.add('hide');busy=false;
+ if(cap==='recepcao')return intro();
+ busy=true;try{await go(S.room,S.x,S.y);}catch(e){}busy=false;});
 
 // ---------- layout ----------
 function fit(){const vw=window.innerWidth,vh=window.innerHeight;let w=vw,h=vw*9/16;if(h>vh){h=vh;w=vh*16/9;}

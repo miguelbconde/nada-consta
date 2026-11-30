@@ -1,5 +1,5 @@
 // Nada Consta: funciona offline depois da primeira visita.
-const CACHE = 'nada-consta-41b4e0ae56';
+const CACHE = 'nada-consta-047e308927';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

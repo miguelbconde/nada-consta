@@ -68,12 +68,19 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 #term .qk{display:flex;flex-wrap:wrap;justify-content:center;margin-top:calc(var(--u)*2)}
 #term .qk button{font:inherit;font-size:.75em;background:#000;color:#55FF55;border:calc(var(--u)*.6) solid #00AA00;margin:calc(var(--u)*1);padding:calc(var(--u)*1) calc(var(--u)*3);cursor:pointer}
 #term .qk button:hover{background:#00AA00;color:#000}
-#rot{position:fixed;left:0;right:0;top:0;padding:8px;text-align:center;font-family:"VT",monospace;font-size:20px;color:#FFFF55;background:#0000AA;display:none;z-index:9}
-@media (orientation:portrait){#rot{display:block}}
+#rot{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5vh;padding:8vw;text-align:center;font-family:"VT",monospace;color:#FFFFFF;background:#0000AA;z-index:99}
+#rot h2{margin:0;font-weight:normal;font-size:9vw;color:#FFFF55;line-height:1}
+#rot p{margin:0;font-size:6vw;line-height:1.15}
+#rot small{font-size:4.6vw;color:#55FFFF}
+#rot .cel{width:18vw;height:32vw;border:2.2vw solid #FFFFFF;border-radius:2.5vw;position:relative;animation:girar 2.4s steps(1) infinite}
+#rot .cel:before{content:"";position:absolute;inset:1.5vw;background:#55FFFF}
+#rot .cel:after{content:"";position:absolute;left:50%;bottom:-1.6vw;width:3vw;height:1vw;margin-left:-1.5vw;background:#0000AA}
+@keyframes girar{0%{transform:rotate(0)}40%{transform:rotate(-45deg)}55%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
 </style>
 </head>
 <body>
-<div id="rot">Gire o aparelho para jogar na horizontal ↻</div>
+<div id="rot"><div class="cel"></div><h2>GUICHÊ FECHADO</h2><p>Este guichê só atende na horizontal.<br>Deite o aparelho para continuar.</p><small>Dica: desative a trava de rotação do celular.</small></div>
 <div id="wrap">
  <canvas id="c" width="1280" height="720"></canvas>
  <div id="ov">
@@ -2333,6 +2340,10 @@ async function intro(){busy=true;try{await say([N('Segunda-feira, 8h02. Departam
 function showEnd(){const el=$('end');el.innerHTML='<h1>CONTINUA...</h1><p>Fim do Protótipo nº 4.</p><p>José sobe ao segundo andar: a JARI, Junta Administrativa de Recursos de Infrações, onde se recorre do recurso do recurso. Lá o esperam 1.987 multas de um Chevette que ele nunca teve, um relator com catorze carimbos de INDEFERIDO e um terminal antigo que só obedece a comandos digitados. Ao meio-dia, toca a sirene do almoço, e o Seu Osmar não vai almoçar sozinho.</p>'+
  '<p class="cnt">Processos arquivados encontrados: '+S.arq+' de '+TOTAL_ARQ+' (este protótipo tem '+PROTO_ARQ+').</p><div><button class="btn" id="eagain">Jogar de novo</button></div>';
  el.classList.remove('hide');$('eagain').onclick=()=>{const k={arq:S.arq,arqSeen:S.arqSeen};S=STARTX();S.arq=k.arq;S.arqSeen=k.arqSeen;syncDerived();save();el.classList.add('hide');intro();};}
+function deitar(){if(!matchMedia('(pointer:coarse)').matches)return;try{const d=document.documentElement,rf=d.requestFullscreen||d.webkitRequestFullscreen;
+ const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(e){}};
+ if(rf&&!document.fullscreenElement&&!document.webkitFullscreenElement){const r=rf.call(d,{navigationUI:'hide'});if(r&&r.then)r.then(lock).catch(()=>{});else lock();}else lock();}catch(e){}}
+$('title').addEventListener('click',e=>{if(e.target.closest('button'))deitar();},true);
 $('tnew').onclick=async()=>{startMusic();persist();const old=load();
  if(old&&!old.f.final&&emAndamento(old)){if(!await confirmBox('Já existe um processo em andamento ('+resumo(old)+'). Abrir um novo? O atual fica guardado em "Recuperar processo anterior".'))return;archivePrev();}S=STARTX();if(old){S.arq=old.arq||0;S.arqSeen=old.arqSeen||[];}syncDerived();save();$('title').classList.add('hide');intro();};
 $('tcont').onclick=()=>{startMusic();persist();const old=load();if(old){S=Object.assign(STARTX(),old);S.f=Object.assign(STARTX().f,old.f||{});}syncDerived();$('title').classList.add('hide');if(S.f.final)showFinal(S.f.final);else if(S.f.ended)showEnd();};

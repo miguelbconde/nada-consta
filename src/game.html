@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -16,7 +16,8 @@
 @font-face{font-family:"VT";src:url(data:font/woff2;base64,__FONT__) format("woff2");font-display:block}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none}
-#wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);--u:2px}
+#wrap{position:absolute;left:0;top:0;--u:2px}
+#sa{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #c{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:none}
 #ov{position:absolute;inset:0;font-family:"VT",monospace;font-size:calc(var(--u)*8.5);line-height:1.05;color:#000;pointer-events:none}
 #ov>*{pointer-events:auto}
@@ -81,6 +82,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 </head>
 <body>
 <div id="rot"><div class="cel"></div><h2>GUICHÊ FECHADO</h2><p>Este guichê só atende na horizontal.<br>Deite o aparelho para continuar.</p><small>Dica: desative a trava de rotação do celular.</small></div>
+<div id="sa"></div>
 <div id="wrap">
  <canvas id="c" width="1280" height="720"></canvas>
  <div id="ov">
@@ -2344,12 +2346,25 @@ function deitar(){if(!matchMedia('(pointer:coarse)').matches)return;try{const d=
  const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(e){}};
  if(rf&&!document.fullscreenElement&&!document.webkitFullscreenElement){const r=rf.call(d,{navigationUI:'hide'});if(r&&r.then)r.then(lock).catch(()=>{});else lock();}else lock();}catch(e){}}
 $('title').addEventListener('click',e=>{if(e.target.closest('button'))deitar();},true);
+// Diagnóstico: 5 toques no título mostram as medidas da tela.
+{let n=0,tm=null;$('title').querySelector('h1').style.cursor='pointer';$('title').querySelector('h1').addEventListener('pointerup',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>{n=0;},1500);if(n<5)return;n=0;
+ const pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(pr);
+ const cs=getComputedStyle(pr),sa=[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(v=>parseFloat(v)||0).join('/');pr.remove();
+ const v=window.visualViewport,wb=$('wrap').getBoundingClientRect(),de=document.documentElement,bd=document.body.getBoundingClientRect(),R=x=>Math.round(x);
+ let top='?';try{top=window.top===window?'não':'sim';}catch(e){top='sim';}
+ const t=['MEDIDAS DA TELA','janela: '+innerWidth+' x '+innerHeight,'documento: '+de.clientWidth+' x '+de.clientHeight,'corpo: '+R(bd.width)+' x '+R(bd.height)+' (topo '+R(bd.top)+')',
+  'visível: '+(v?R(v.width)+' x '+R(v.height)+' (desloc. '+R(v.offsetLeft)+','+R(v.offsetTop)+')':'n/d'),'aparelho: '+screen.width+' x '+screen.height+' · escala '+devicePixelRatio,
+  'jogo: '+R(wb.left)+','+R(wb.top)+' até '+R(wb.right)+','+R(wb.bottom),'margens seguras: '+sa,'dentro de outra página: '+top,'app instalado: '+(navigator.standalone||matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches?'sim':'não'),
+  (navigator.userAgent.match(/(iPhone|Android)[^;)]*/)||[''])[0]+(/Claude/i.test(navigator.userAgent)?' · app Claude':''),'','(toque para fechar)'];
+ const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.88);color:#55FF55;font:16px/1.35 monospace;padding:16px;white-space:pre-wrap;overflow:auto';
+ box.textContent=t.join('\n');box.onclick=()=>box.remove();document.body.appendChild(box);});}
 $('tnew').onclick=async()=>{startMusic();persist();const old=load();
  if(old&&!old.f.final&&emAndamento(old)){if(!await confirmBox('Já existe um processo em andamento ('+resumo(old)+'). Abrir um novo? O atual fica guardado em "Recuperar processo anterior".'))return;archivePrev();}S=STARTX();if(old){S.arq=old.arq||0;S.arqSeen=old.arqSeen||[];}syncDerived();save();$('title').classList.add('hide');intro();};
 $('tcont').onclick=()=>{startMusic();persist();const old=load();if(old){S=Object.assign(STARTX(),old);S.f=Object.assign(STARTX().f,old.f||{});}syncDerived();$('title').classList.add('hide');if(S.f.final)showFinal(S.f.final);else if(S.f.ended)showEnd();};
 (()=>{const old=load();if(old){$('tcont').classList.remove('hide');$('tcont').textContent='Continuar processo ('+resumo(old)+')';}
  try{const pv=JSON.parse(localStorage.getItem(KEY+'_anterior')||'null');if(valid(pv)){$('tprev').classList.remove('hide');$('tprev').textContent='Recuperar processo anterior ('+resumo(pv)+')';}}catch(e){}
- if(!DEV){$('tcap').classList.add('hide');$('mcap').classList.add('hide');}})();
+ if(!DEV){$('tcap').classList.add('hide');$('mcap').classList.add('hide');}
+ if(DEV){const sb=$('title').querySelector('.sub');sb.textContent+=' · TESTE 05/12 19h30';}})();
 $('tprev').onclick=async()=>{startMusic();persist();let pv=null;try{pv=JSON.parse(localStorage.getItem(KEY+'_anterior'));}catch(e){}if(!valid(pv))return;
  const cur=load();if(cur&&!cur.f.final&&emAndamento(cur)&&!await confirmBox('Trocar o processo atual ('+resumo(cur)+') pelo anterior ('+resumo(pv)+')? Os dois continuam guardados.'))return;
  try{if(cur)localStorage.setItem(KEY+'_anterior',JSON.stringify(cur));}catch(e){}
@@ -2386,9 +2401,17 @@ async function pickCap(cap){if(!DEV)return;$('caps').classList.add('hide');archi
  busy=true;try{await go(S.room,S.x,S.y);}catch(e){}busy=false;}
 
 // ---------- layout ----------
-function fit(){const vw=window.innerWidth,vh=window.innerHeight;let w=vw,h=vw*9/16;if(h>vh){h=vh;w=vh*16/9;}
- const wr=$('wrap');wr.style.width=w+'px';wr.style.height=h+'px';wr.style.setProperty('--u',(w/320)+'px');}
-window.addEventListener('resize',fit);fit();
+// A página passa a ter exatamente a altura da janela visível; assim o centro da tela é o centro de verdade
+// (no iPhone, "100%" de altura às vezes é maior que a janela, e o jogo descia e perdia a barra de baixo).
+// Margens seguras: a área que o aparelho reserva (barra do app do Claude, entalhe, barrinha do iPhone).
+function insets(){const cs=getComputedStyle($('sa'));return [cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(v=>parseFloat(v)||0);}
+function fit(){const W0=window.innerWidth,H0=window.innerHeight,[it,ir,ib,il]=insets();
+ const vw=Math.max(100,W0-il-ir),vh=Math.max(100,H0-it-ib);let w=vw,h=vw*9/16;if(h>vh){h=vh;w=vh*16/9;}w=Math.floor(w);h=Math.floor(h);
+ document.documentElement.style.height=H0+'px';document.body.style.height=H0+'px';
+ const wr=$('wrap');wr.style.width=w+'px';wr.style.height=h+'px';wr.style.left=Math.round(il+(vw-w)/2)+'px';wr.style.top=Math.round(it+(vh-h)/2)+'px';
+ wr.style.setProperty('--u',(w/320)+'px');}
+function refit(){fit();[150,500,1000].forEach(d=>setTimeout(fit,d));}
+window.addEventListener('resize',refit);window.addEventListener('orientationchange',refit);fit();
 BG.recepcao=bake(buildRecepcao);BG.calcada=bake(buildCalcada);BG.sobreloja=bake(buildSobreloja);FG.recepcao=fgRecep();FG.calcada=fgCalc();FG.sobreloja=fgSob();BG.andar1=bake(buildAndar1);BG.consultorio=bake(buildConsultorio);BG.psico=bake(buildPsico);FG.andar1=fgAndar1();FG.consultorio=fgCons();FG.psico=fgPsi();BG.jari=bake(buildJari);FG.jari=fgJari();BG.refeitorio=bake(buildRefeitorio);FG.refeitorio=fgRef();BG.arquivo=bake(buildArquivo);FG.arquivo=fgArq();BG.andar3=bake(buildAndar3);FG.andar3=fgAndar3();BG.andar4=bake(buildAndar4);FG.andar4=fgAndar4();BG.antessala=bake(buildAntessala);FG.antessala=fgAnt();BG.gabinete=bake(buildGabinete);FG.gabinete=fgGab();BG.telhado=bake(buildTelhado);
 document.fonts.load('40px VT').finally(()=>requestAnimationFrame(frame));
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}

@@ -38,7 +38,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 .full{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #title{background:#0000AA;color:#fff}
 #title h1{font-family:"VT",monospace;font-weight:normal;margin:0;font-size:calc(var(--u)*30);color:#FFFF55;letter-spacing:.06em;text-shadow:calc(var(--u)*2) calc(var(--u)*2) 0 #AA0000,calc(var(--u)*4) calc(var(--u)*4) 0 #000}
-#title .sub{color:#55FFFF;margin:calc(var(--u)*2) 0 calc(var(--u)*10)}
+#title .sub{color:#55FFFF;margin:calc(var(--u)*2) 0 calc(var(--u)*6)}
+#title .btn{margin:calc(var(--u)*1.5)}
 #title .small{position:absolute;bottom:calc(var(--u)*5);font-size:.7em;color:#AAAAAA;width:90%}
 .btn{font:inherit;background:#AAAAAA;color:#000;border:0;margin:calc(var(--u)*2);padding:calc(var(--u)*2) calc(var(--u)*8);cursor:pointer;
  box-shadow:inset calc(var(--u)*-1) calc(var(--u)*-1) 0 #555,inset calc(var(--u)*1) calc(var(--u)*1) 0 #fff}
@@ -47,7 +48,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 #arq .stamp{font-size:calc(var(--u)*22);color:#FF5555;border:calc(var(--u)*3) solid #FF5555;padding:0 calc(var(--u)*6);transform:rotate(-6deg);margin-bottom:calc(var(--u)*8);letter-spacing:.05em}
 #arq .why{max-width:78%;margin-bottom:calc(var(--u)*6)}
 #arq .cnt{color:#FFFF55;margin-bottom:calc(var(--u)*6)}
-#inv,#menu{position:absolute;left:8%;right:8%;top:8%;bottom:20%;background:#AAAAAA;padding:calc(var(--u)*4);
+#inv,#menu{position:absolute;left:8%;right:8%;top:6%;bottom:18%;background:#AAAAAA;padding:calc(var(--u)*4);
  box-shadow:0 0 0 calc(var(--u)*1) #000,inset calc(var(--u)*-1.5) calc(var(--u)*-1.5) 0 #555,inset calc(var(--u)*1.5) calc(var(--u)*1.5) 0 #fff;display:flex;flex-direction:column}
 #inv h2,#menu h2{font-weight:normal;margin:0 0 calc(var(--u)*3);font-size:1em;color:#0000AA;text-align:center}
 #items{display:flex;flex-wrap:wrap;gap:calc(var(--u)*3);justify-content:center}
@@ -56,8 +57,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 #items img{width:calc(var(--u)*20);height:calc(var(--u)*20);image-rendering:pixelated;display:block;margin:0 auto calc(var(--u)*1)}
 #idesc{flex:1;background:#fff;margin:calc(var(--u)*3) 0;padding:calc(var(--u)*3);font-size:.85em;overflow:auto}
 #inv .row,#menu .row{display:flex;justify-content:center;flex-wrap:wrap}
-#menu .col{display:flex;flex-direction:column;align-items:center;flex:1;justify-content:center}
-#menu p{font-size:.8em;margin:calc(var(--u)*2) calc(var(--u)*6);text-align:center}
+#menu .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 calc(var(--u)*2);flex:1;align-content:center}
+#menu .grid .btn{margin:calc(var(--u)*1.5) 0;padding:calc(var(--u)*2) calc(var(--u)*3)}
+#menu .grid .btn.wide{grid-column:1/3;justify-self:center;padding-left:calc(var(--u)*12);padding-right:calc(var(--u)*12)}
+#menu .grid .btn:disabled{color:#555;background:#AAAAAA;cursor:default}
+#bye{background:#000;color:#fff;padding:0 12%;z-index:6}
+#bye .stamp{font-size:calc(var(--u)*16);color:#FFFF55;border:calc(var(--u)*3) solid #FFFF55;padding:0 calc(var(--u)*6);transform:rotate(-4deg);margin-bottom:calc(var(--u)*8)}
+#bye p{margin:0 0 calc(var(--u)*6)}
+#menu p{font-size:.7em;margin:calc(var(--u)*1) calc(var(--u)*4);text-align:center;color:#000}
 #end{background:#000;color:#fff;padding:0 10%}
 #end h1{font-weight:normal;color:#FFFF55;font-size:calc(var(--u)*20);margin:0 0 calc(var(--u)*6)}
 #end p{margin:0 0 calc(var(--u)*4)}
@@ -92,16 +99,21 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
   <div id="term" class="full hide"><div class="scr" id="tscr"><pre id="tout"></pre><div class="ln">&gt; <input id="tin" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="send"></div></div><div class="qk" id="tqk"></div></div>
   <div id="inv" class="hide"><h2>PASTA DE DOCUMENTOS</h2><div id="items"></div><div id="idesc"></div>
    <div class="row"><button class="btn" id="iuse">Usar</button><button class="btn" id="iclose">Fechar</button></div></div>
-  <div id="menu" class="hide"><h2>MENU</h2><div class="col">
+  <div id="menu" class="hide"><h2>MENU</h2><div class="grid">
+   <button class="btn" id="msave">Salvar processo</button>
+   <button class="btn" id="mload">Carregar processo salvo</button>
    <button class="btn" id="msnd">Som: ligado</button>
    <button class="btn" id="mmus">Música: AdLib</button>
+   <button class="btn" id="mtit">Menu principal</button>
+   <button class="btn" id="mquit">Sair do jogo</button>
    <button class="btn" id="mrst">Recomeçar do início</button>
-   <button class="btn" id="mcap">Escolher capítulo</button>
-   <p>O jogo salva sozinho a cada ação.<br>Toque no chão para andar. No computador, o botão direito troca a ação; no celular, segure o dedo na tela.</p>
-   <button class="btn" id="mclose">Voltar ao jogo</button></div></div>
+   <button class="btn" id="mcap">Escolher capítulo</button></div>
+   <p>O jogo também salva sozinho a cada ação. No computador, o botão direito troca a ação; no celular, segure o dedo na tela.</p>
+   <div class="row"><button class="btn" id="mclose">Voltar ao jogo</button></div></div>
   <div id="arq" class="full hide"><div class="stamp">PROCESSO ARQUIVADO</div><div class="why"></div><div class="cnt"></div>
    <div><button class="btn" id="arec">RECORRER</button></div></div>
   <div id="end" class="full hide"></div>
+  <div id="bye" class="full hide"><div class="stamp">EXPEDIENTE ENCERRADO</div><p id="byetxt"></p><div><button class="btn" id="byeback">Reabrir o guichê</button></div></div>
   <div id="conf" class="full hide" style="background:rgba(0,0,0,.75);z-index:8"><div class="box" style="position:static;transform:none;max-width:80%;text-align:center"><div id="ctxt"></div>
    <div style="margin-top:calc(var(--u)*4)"><button class="btn" id="cyes">Sim</button><button class="btn" id="cno">Não</button></div></div></div>
   <div id="caps" class="full hide" style="background:#0000AA;color:#fff;z-index:5;font-size:.8em">
@@ -114,6 +126,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
    <div class="sub">uma aventura burocrática · versão 1.0 beta · o jogo completo</div>
    <button class="btn" id="tnew">Abrir novo processo</button>
    <button class="btn hide" id="tcont">Continuar processo</button>
+   <button class="btn hide" id="tload">Carregar processo salvo</button>
    <button class="btn hide" id="tprev">Recuperar processo anterior</button>
    <button class="btn" id="tcap">Escolher capítulo</button>
    <div class="small">© 2026 · Todos os direitos reservados, indeferidos e arquivados.</div>
@@ -582,9 +595,11 @@ const ARQ={
 const TOTAL_ARQ=40,PROTO_ARQ=Object.keys(ARQ).length;
 
 // ================= ÁUDIO =================
-let ac=null,master,musG,sfxG,soundOn=true,pcMode=false,musicStarted=false,loops=0;
+let ac=null,master,musG,sfxG,soundOn=true,pcMode=false,musMode=0,musicStarted=false,loops=0; // musMode: 0 AdLib, 1 PC Speaker, 2 desligada
+{try{const c=JSON.parse(localStorage.getItem('nadaconsta_cfg')||'{}');if(c.som===false)soundOn=false;if(c.mus===1||c.mus===2)musMode=c.mus;pcMode=musMode===1;}catch(e){}}
+function saveCfg(){try{localStorage.setItem('nadaconsta_cfg',JSON.stringify({som:soundOn,mus:musMode}));}catch(e){}}
 function initAudio(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
- master=ac.createGain();master.gain.value=0.7;master.connect(ac.destination);musG=ac.createGain();musG.gain.value=0.22;musG.connect(master);sfxG=ac.createGain();sfxG.gain.value=0.5;sfxG.connect(master);}
+ master=ac.createGain();master.gain.value=soundOn?0.7:0;master.connect(ac.destination);musG=ac.createGain();musG.gain.value=musMode===2?0:MUS_VOL;musG.connect(master);sfxG=ac.createGain();sfxG.gain.value=0.5;sfxG.connect(master);}
 function mtof(m){return 440*Math.pow(2,(m-69)/12);}
 function env(g,t,v,d){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.012);g.gain.exponentialRampToValueAtTime(v*0.45,t+Math.min(0.25,d*0.5));g.gain.exponentialRampToValueAtTime(0.0001,t+d);}
 function fm(t,f,d,v,ratio,idx,dest,det){if(!ac)return;const c=ac.createOscillator(),m=ac.createOscillator(),mg=ac.createGain(),g=ac.createGain();
@@ -613,19 +628,116 @@ const SFX={
  beep(){const t=ac.currentTime;sq(t,1200,.04,.04,sfxG);},
  ring(){const t=ac.currentTime;for(let i=0;i<8;i++)sq(t+i*0.05,i%2?900:1100,.05,.03,sfxG);}};
 function sfx(n){if(ac&&soundOn)try{SFX[n]();}catch(e){}}
-// "Tema da espera": bossa de elevador que desafina a cada repetição
-const MEL=[[69,1],[67,.5],[65,.5],[67,1],[62,1],[64,1.5],[65,.5],[67,2],[69,1],[70,.5],[69,.5],[67,1],[65,1],[64,1],[62,1],[60,2],
- [62,1],[64,.5],[65,.5],[67,1],[72,1],[70,1.5],[69,.5],[67,2],[65,1],[67,.5],[65,.5],[64,1],[62,1],[60,3],[0,1]];
-const ROOTS=[41,43,45,48,50,43,48,41],CH=[[57,60,64],[58,62,65],[60,64,67],[58,64,67],[57,60,65],[58,62,65],[58,64,67],[57,60,64]];
-const BEAT=60/104;let nextT=0,mi=0,mBeat=0;
-function schedMusic(){if(!ac||!soundOn||!musicStarted)return;const ahead=ac.currentTime+0.25;
- while(nextT<ahead){const [n,d]=MEL[mi];const spread=Math.min(70,loops*9),det=()=>(Math.random()*2-1)*spread*0.5+loops*3;
-  if(n){if(pcMode)sq(nextT,mtof(n+12),d*BEAT*0.85,.045,musG,'square',det());else fm(nextT,mtof(n+12),d*BEAT*0.95,.32,2,1.1,musG,det());}
-  for(let bb=Math.ceil(mBeat*2)/2;bb<mBeat+d-0.001;bb+=0.5){const pos=bb%4,bar=Math.floor(bb/4)%8,tt=nextT+(bb-mBeat)*BEAT;
-   if(!pcMode){if(pos===0)fm(tt,mtof(ROOTS[bar]),BEAT*1.4,.5,1,0.8,musG,det());if(pos===1.5||pos===2)fm(tt,mtof(ROOTS[bar]+7),BEAT*0.45,.38,1,0.8,musG,det());
-    if(pos===0.5||pos===2.5)CH[bar].forEach(cn=>fm(tt,mtof(cn),BEAT*0.4,.09,1,2.5,musG,det()));}
-   else if(pos===0)sq(tt,mtof(ROOTS[bar]+12),BEAT*0.3,.03,musG,'square');}
-  nextT+=d*BEAT;mBeat+=d;mi++;if(mi>=MEL.length){mi=0;mBeat=0;loops++;}}}
+// ================= TRILHA SONORA =================
+// Uma música por ambiente. Ao trocar de sala, a música atual some aos poucos e a nova entra.
+// Entre uma repetição e outra há um "respiro" de silêncio, para a música não cansar.
+// Formato: mel = [nota MIDI, duração em tempos] (0 = pausa); roots = baixo de cada compasso; ch = acorde de cada compasso.
+const TEMAS={
+ // Abertura: "Hino da Repartição", marcha pomposa e um pouco solene demais
+ abertura:{bpm:96,bpb:4,st:'hino',lead:[2,1.3,.3],rest:2,
+  mel:[[67,1],[72,1.5],[72,.5],[74,1],[76,2],[72,1],[0,1],[77,1],[76,1],[74,1],[72,1],[74,3],[0,1],
+       [67,1],[72,1.5],[72,.5],[74,1],[76,1.5],[77,.5],[79,2],[81,1],[79,1],[77,1],[74,1],[72,3],[0,1]],
+  roots:[48,48,41,43,48,45,41,48],ch:[[60,64,67],[60,64,67],[60,65,69],[59,62,67],[60,64,67],[60,64,69],[62,65,69],[60,64,67]]},
+ // Recepção: "Tema da espera", a bossa de elevador que desafina a cada repetição
+ espera:{bpm:104,bpb:4,st:'bossa',lead:[2,1.1,.32],detune:true,rest:4,
+  mel:[[69,1],[67,.5],[65,.5],[67,1],[62,1],[64,1.5],[65,.5],[67,2],[69,1],[70,.5],[69,.5],[67,1],[65,1],[64,1],[62,1],[60,2],
+       [62,1],[64,.5],[65,.5],[67,1],[72,1],[70,1.5],[69,.5],[67,2],[65,1],[67,.5],[65,.5],[64,1],[62,1],[60,3],[0,1]],
+  roots:[41,43,45,48,50,43,48,41],ch:[[57,60,64],[58,62,65],[60,64,67],[58,64,67],[57,60,65],[58,62,65],[58,64,67],[57,60,64]]},
+ // Final: o mesmo tema da espera, finalmente afinado
+ fim:{bpm:96,bpb:4,st:'bossa',lead:[2,1.1,.32],rest:4,ref:'espera'},
+ // Calçada: chorinho de rua, com tamborim
+ calcada:{bpm:112,bpb:4,st:'samba',lead:[1,1.6,.26],rest:4,
+  mel:[[71,.5],[74,.5],[79,.5],[78,.5],[79,1],[74,1],[76,.5],[80,.5],[83,.5],[81,.5],[80,1],[76,1],
+       [81,.5],[79,.5],[76,.5],[72,.5],[76,1],[0,1],[74,.5],[78,.5],[81,.5],[84,.5],[83,.5],[81,.5],[78,1],
+       [79,.75],[79,.25],[79,.5],[83,.5],[81,.5],[79,.5],[74,1],[77,.5],[79,.5],[83,.5],[86,.5],[84,1],[83,1],
+       [84,.5],[83,.5],[81,.5],[79,.5],[76,.5],[79,.5],[81,1],[78,.5],[81,.5],[74,.5],[78,.5],[79,2]],
+  roots:[43,40,45,50,43,43,48,50],ch:[[59,62,67],[56,62,64],[57,60,64],[57,60,66],[59,62,67],[59,65,67],[60,64,67],[57,60,66]]},
+ // Sobreloja: valsa de cartório, 1949
+ sobreloja:{bpm:138,bpb:3,st:'valsa',lead:[3.5,.9,.26],rest:3,
+  mel:[[69,2],[72,1],[77,2],[76,1],[74,2],[70,1],[72,3],[76,1],[74,1],[72,1],[69,2],[65,1],[67,1],[69,1],[70,1],[65,3],
+       [72,2],[74,1],[77,2],[81,1],[79,2],[74,1],[76,3],[79,1],[77,1],[76,1],[74,2],[70,1],[67,1],[72,1],[76,1],[77,3]],
+  roots:[41,41,46,48,48,41,48,41,45,45,46,48,46,46,48,41],
+  ch:[[57,60,65],[57,60,65],[58,62,65],[58,60,64],[58,60,64],[57,60,65],[58,60,64],[57,60,65],
+      [57,61,64],[57,60,65],[58,62,65],[58,60,64],[58,62,67],[58,62,65],[58,60,64],[57,60,65]]},
+ // 1º andar (Habilitação, consultório, psicotécnico): música de sala de espera clínica
+ clinica:{bpm:84,bpb:4,st:'arpejo',lead:[3.5,1,.24],rest:4,
+  mel:[[76,2],[72,1],[69,1],[74,3],[0,1],[71,1],[74,1],[79,1],[77,1],[76,3],[0,1],[77,2],[76,1],[74,1],[71,2],[68,1],[71,1],[72,1],[71,1],[69,1],[72,1],[71,3],[0,1]],
+  roots:[45,50,43,48,41,40,45,40],ch:[[57,60,64],[57,62,65],[59,62,67],[60,64,67],[57,60,65],[56,62,64],[57,60,64],[56,62,64]]},
+ // JARI: órgão de tribunal
+ jari:{bpm:66,bpb:4,st:'coral',lead:[1,.5,.22],rest:4,
+  mel:[[74,2],[72,1],[74,1],[77,2],[74,2],[70,2],[74,2],[73,3],[0,1],[77,2],[76,1],[74,1],[79,2],[77,1],[74,1],[76,1],[73,1],[76,1],[79,1],[74,3],[0,1]],
+  roots:[38,46,43,45,38,43,45,38],ch:[[57,62,65],[58,62,65],[58,62,67],[57,61,67],[57,62,65],[58,62,67],[57,61,67],[57,62,65]]},
+ // Refeitório: o almoço dos zumbis, um swing arrastado
+ zumbi:{bpm:80,bpb:4,st:'zumbi',lead:[1.5,2,.26],rest:4,
+  mel:[[64,.5],[0,.5],[67,.5],[0,.5],[70,1],[69,1],[67,.5],[66,.5],[64,1],[0,2],[69,.5],[0,.5],[72,.5],[0,.5],[75,1],[74,1],[71,2],[0,2],
+       [76,.5],[75,.5],[74,.5],[73,.5],[72,1],[71,1],[70,1],[67,1],[64,2],[63,.5],[66,.5],[69,.5],[71,.5],[72,1],[71,1],[64,3],[0,1]],
+  roots:[40,40,45,47,40,48,47,40],ch:[[59,64,67],[59,64,67],[57,60,64],[57,63,66],[59,64,67],[58,64,67],[57,63,66],[59,64,67]]},
+ // Subsolo: o Arquivo Morto, um vento grave e sinos distantes
+ arquivo:{bpm:56,bpb:4,st:'drone',lead:[3.5,1.4,.2],rest:2,
+  mel:[[74,4],[75,2],[74,2],[72,4],[70,2],[69,2],[74,3],[77,1],[75,4],[74,2],[70,2],[69,4]],
+  roots:[38,39,36,33,38,39,34,33],ch:[[50,53,57],[51,55,58],[48,51,55],[45,49,52],[50,53,57],[51,55,58],[46,50,53],[45,49,52]]},
+ // 3º andar: a marcha da greve
+ greve:{bpm:108,bpb:4,st:'marcha',lead:[1,1.8,.28],rest:4,
+  mel:[[69,.75],[69,.25],[72,.75],[72,.25],[76,2],[74,.75],[72,.25],[71,1],[69,2],[74,.75],[74,.25],[77,.75],[77,.25],[81,2],[80,.75],[76,.25],[74,1],[71,2],
+       [76,1],[76,.75],[74,.25],[72,1],[74,1],[77,2],[76,1],[74,1],[71,.75],[74,.25],[76,1],[80,1],[76,1],[81,2],[69,1],[0,1]],
+  roots:[45,45,50,40,45,41,40,45],ch:[[57,60,64],[57,60,64],[57,62,65],[56,59,64],[57,60,64],[57,60,65],[56,62,64],[57,60,64]]},
+ // 4º andar: Setor Mediúnico, harmonia flutuante
+ mistico:{bpm:70,bpb:4,st:'arpejo',lead:[3.5,.8,.2],rest:2,arp:[3.5,.6],
+  mel:[[76,2],[80,2],[78,2],[82,2],[83,3],[0,1],[81,2],[77,2],[79,2],[75,2],[77,2],[74,2],[76,1],[80,1],[84,2],[83,3],[0,1]],
+  roots:[48,50,48,46,44,46,48,48],ch:[[60,64,68],[62,66,70],[60,64,67,71],[58,62,65,69],[56,60,63,67],[58,62,65,69],[60,64,68],[60,64,67,71]]},
+ // Cobertura: antessala e gabinete, um relógio e uma espera tensa
+ suspense:{bpm:60,bpb:4,st:'pulso',lead:[2,1,.24],rest:2,
+  mel:[[0,2],[69,1],[68,1],[66,4],[0,2],[69,1],[71,1],[73,3],[0,1],[0,1],[78,1],[76,1],[73,1],[74,2],[73,2],[71,2],[74,2],[73,4]],
+  roots:[42,42,38,37,42,38,35,37],ch:[[57,61,66],[57,61,66],[57,62,66],[56,59,65],[57,61,66],[57,62,66],[59,62,66],[56,59,65]]},
+ // Telhado: a nave
+ cosmico:{bpm:120,bpb:4,st:'cosmico',lead:[1,2.2,.26],rest:2,
+  mel:[[76,2],[79,1],[83,1],[84,2],[83,1],[79,1],[81,2],[78,1],[74,1],[75,4],[76,1],[79,1],[83,1],[88,1],[88,2],[86,1],[84,1],[86,1],[84,1],[83,1],[81,1],[83,4]],
+  roots:[40,48,50,47,40,48,50,47],ch:[[64,67,71],[64,67,72],[62,66,69],[63,66,71],[64,67,71],[64,67,72],[62,66,69],[63,66,71]]}};
+for(const k in TEMAS){const t=TEMAS[k];if(t.ref){const r=TEMAS[t.ref];t.mel=r.mel;t.roots=r.roots;t.ch=r.ch;}}
+const TEMA_SALA={recepcao:'espera',calcada:'calcada',sobreloja:'sobreloja',andar1:'clinica',consultorio:'clinica',psico:'clinica',jari:'jari',
+ refeitorio:'zumbi',arquivo:'arquivo',andar3:'greve',andar4:'mistico',antessala:'suspense',gabinete:'suspense',telhado:'cosmico'};
+const MUS_VOL=0.22;
+let tema=null,trocando=false,nextT=0,mi=0,mBeat=0;
+let NB=null;function noiseBuf(){if(!NB){const n=ac.sampleRate;NB=ac.createBuffer(1,n,n);const a=NB.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;}return NB;}
+function mNoise(t,d,v,freq,q){const s=ac.createBufferSource();s.buffer=noiseBuf();const fl=ac.createBiquadFilter();fl.type='bandpass';fl.frequency.value=freq;fl.Q.value=q||1;
+ const g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(fl);fl.connect(g);g.connect(musG);s.start(t,Math.random()*0.5,d+0.05);}
+function temaDesejado(){if(!$('title').classList.contains('hide')||!$('bye').classList.contains('hide'))return 'abertura';if(!$('end').classList.contains('hide'))return 'fim';return TEMA_SALA[S.room]||'espera';}
+// Acompanhamento: chamado a cada 1/4 de tempo (pos = posição no compasso; bar = compasso; B = duração de um tempo em segundos)
+function acomp(T,tt,pos,bar,B,det){const r=T.roots[bar%T.roots.length],ch=T.ch[bar%T.ch.length],on=x=>Math.abs(pos-x)<0.01;
+ if(pcMode){if(on(0))sq(tt,mtof(r+12),B*0.3,.03,musG,'square');if(T.st==='valsa'&&(on(1)||on(2)))sq(tt,mtof(ch[1]),B*0.15,.015,musG,'square');return;}
+ switch(T.st){
+ case 'bossa':if(on(0))fm(tt,mtof(r),B*1.4,.5,1,0.8,musG,det());if(on(1.5)||on(2))fm(tt,mtof(r+7),B*0.45,.38,1,0.8,musG,det());
+  if(on(.5)||on(2.5))ch.forEach(c=>fm(tt,mtof(c),B*0.4,.09,1,2.5,musG,det()));break;
+ case 'hino':if(on(0)||on(2))fm(tt,mtof(on(0)?r:r+7),B*0.9,.5,1,0.9,musG);if(on(1)||on(3))ch.forEach(c=>fm(tt,mtof(c),B*0.35,.1,1,1.8,musG));
+  if(on(3.5))mNoise(tt,.08,.12,1800,.8);if(on(0)&&bar%4===0)mNoise(tt,.3,.18,120,.6);break;
+ case 'samba':if(on(0))fm(tt,mtof(r),B*0.9,.45,1,0.7,musG);if(on(2))fm(tt,mtof(r+7),B*0.9,.45,1,0.7,musG);
+  if(on(0.5)||on(1.5)||on(2.75)||on(3.5))ch.forEach(c=>fm(tt,mtof(c+12),B*0.22,.06,1,2,musG));
+  if(Math.round(pos*4)%2===1||on(1)||on(3))mNoise(tt,.04,on(1)||on(3)?.09:.05,4200,3);break;
+ case 'valsa':if(on(0))fm(tt,mtof(r),B*0.9,.5,1,0.8,musG);if(on(1)||on(2))ch.forEach(c=>fm(tt,mtof(c),B*0.3,.08,1,1.6,musG));break;
+ case 'arpejo':{if(on(0))fm(tt,mtof(r),B*3.6,.42,1,0.6,musG);const A=T.arp||[1,1.4];
+  if(Math.round(pos*4)%2===0){const k=Math.round(pos*2),n=ch[k%ch.length]+(k>=ch.length?12:0);fm(tt,mtof(n),B*0.9,.07,A[0],A[1],musG);}break;}
+ case 'coral':if(on(0)){fm(tt,mtof(r),B*4,.5,1,0.3,musG);ch.forEach(c=>fm(tt,mtof(c),B*4,.11,1,0.35,musG));fm(tt,mtof(r+12),B*4,.18,2,0.4,musG);}break;
+ case 'zumbi':if(Math.round(pos*4)%4===0){const walk=[0,-1,-2,-1][Math.round(pos)];fm(tt,mtof(r+walk),B*0.45,.45,1,1,musG);}
+  if(on(1.5)||on(3.5))ch.forEach(c=>fm(tt,mtof(c),B*0.18,.09,1,3,musG));if(on(1)||on(3))mNoise(tt,.12,.08,900,1.5);break;
+ case 'drone':if(on(0)&&bar%2===0){fm(tt,mtof(r),B*8,.35,1,0.4,musG);fm(tt,mtof(r+7),B*8,.12,1,0.3,musG);}
+  if(on(0))ch.forEach((c,i)=>fm(tt+i*B*0.5,mtof(c+12),B*3,.04,3.5,1.2,musG));if(on(2)&&bar%2===1)mNoise(tt,B*2,.05,300,0.4);break;
+ case 'marcha':if(on(0)||on(2))fm(tt,mtof(on(0)?r:r+7),B*0.7,.5,1,0.9,musG);if(on(1)||on(3))ch.forEach(c=>fm(tt,mtof(c),B*0.25,.09,1,2,musG));
+  if(on(1)||on(3))mNoise(tt,.12,.16,1500,.7);if(on(3.5)||on(3.75))mNoise(tt,.06,.07,1500,.7);break;
+ case 'pulso':if(Math.round(pos*4)%2===0)fm(tt,mtof(r),B*0.3,.32,1,0.7,musG);if(Math.round(pos*4)%4===0)mNoise(tt,.03,on(0)?.16:.1,on(0)||on(2)?5200:3800,6);
+  if(on(0))ch.forEach(c=>fm(tt,mtof(c),B*3.5,.04,1,0.4,musG));break;
+ case 'cosmico':{if(on(0)||on(2))fm(tt,mtof(r),B*1.8,.4,1,1,musG);const k=Math.round(pos*4),n=ch[k%ch.length]+12*((k>>2)%2);fm(tt,mtof(n),B*0.22,.05,1,2.4,musG);break;}}}
+function schedMusic(){if(!ac||!soundOn||!musicStarted||musMode===2)return;
+ const want=temaDesejado();
+ if(want!==tema){if(trocando)return;if(tema===null){tema=want;mi=0;mBeat=0;loops=0;nextT=ac.currentTime+0.1;}
+  else{trocando=true;const t=ac.currentTime;musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(musG.gain.value,t);musG.gain.linearRampToValueAtTime(0.0001,t+0.7);
+   setTimeout(()=>{tema=temaDesejado();mi=0;mBeat=0;loops=0;const t2=ac.currentTime;nextT=t2+0.15;musG.gain.cancelScheduledValues(t2);musG.gain.setValueAtTime(0.0001,t2);musG.gain.linearRampToValueAtTime(MUS_VOL,t2+0.4);trocando=false;},750);return;}}
+ if(trocando)return;const T=TEMAS[tema],B=60/T.bpm,ahead=ac.currentTime+0.25;
+ if(nextT<ac.currentTime-1)nextT=ac.currentTime+0.05; // o app ficou em segundo plano: não tenta "recuperar" notas atrasadas
+ while(nextT<ahead){const [n,d]=T.mel[mi];const L=T.detune?loops:0,spread=Math.min(50,L*8),det=()=>(Math.random()*2-1)*spread*0.5+Math.min(L,6)*3;
+  if(n){if(pcMode)sq(nextT,mtof(n+12),d*B*0.85,.045,musG,'square',det());else fm(nextT,mtof(n+12),d*B*0.95,T.lead[2],T.lead[0],T.lead[1],musG,det());}
+  for(let bb=Math.ceil(mBeat*4)/4;bb<mBeat+d-0.001;bb+=0.25){const pos=bb%T.bpb,bar=Math.floor(bb/T.bpb),tt=nextT+(bb-mBeat)*B;acomp(T,tt,pos,bar,B,det);}
+  nextT+=d*B;mBeat+=d;mi++;
+  if(mi>=T.mel.length){mi=0;mBeat=0;loops++;nextT+=(T.rest||0)*T.bpb*B;}}} // respiro de silêncio entre as repetições
 setInterval(schedMusic,60);
 function startMusic(){initAudio();if(!ac)return;if(ac.state==='suspended')ac.resume();if(!musicStarted){musicStarted=true;nextT=ac.currentTime+0.1;}}
 
@@ -2307,9 +2419,17 @@ $('iuse').onclick=()=>{if(invSel){S.sel=invSel;S.verb='item';}$('inv').classList
 $('iclose').onclick=()=>{$('inv').classList.add('hide');busy=false;};
 // ---------- menu ----------
 function openMenu(){if(busy)return;busy=true;$('menu').classList.remove('hide');updMenu();}
-function updMenu(){$('msnd').textContent='Som: '+(soundOn?'ligado':'desligado');$('mmus').textContent='Música: '+(pcMode?'PC Speaker (1984)':'AdLib (1989)');}
-$('msnd').onclick=()=>{soundOn=!soundOn;if(master)master.gain.value=soundOn?0.7:0;if(soundOn&&ac)nextT=ac.currentTime+0.1;updMenu();};
-$('mmus').onclick=()=>{pcMode=!pcMode;updMenu();sfx('plim');};
+function updMenu(){$('msnd').textContent='Som: '+(soundOn?'ligado':'desligado');$('mmus').textContent='Música: '+['AdLib (1989)','PC Speaker (1984)','desligada'][musMode];
+ const m=loadManual();$('mload').disabled=!m;$('mload').textContent=m?'Carregar processo salvo':'Nenhum processo salvo';}
+$('msnd').onclick=()=>{soundOn=!soundOn;if(master)master.gain.value=soundOn?0.7:0;if(soundOn&&ac)nextT=ac.currentTime+0.1;saveCfg();updMenu();};
+$('mmus').onclick=()=>{startMusic();musMode=(musMode+1)%3;pcMode=musMode===1;
+ if(musG&&ac){const t=ac.currentTime;musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(musMode===2?0:MUS_VOL,t);nextT=t+0.1;}saveCfg();updMenu();sfx('plim');};
+$('msave').onclick=async()=>{saveManual();sfx('stamp');await alertBox('PROTOCOLADO. Processo salvo: '+resumo(S)+'. Para voltar a este ponto, use "Carregar processo salvo", aqui no menu ou na tela de abertura.');updMenu();};
+$('mload').onclick=async()=>{const m=loadManual();if(!m)return;
+ if(!await confirmBox('Voltar ao processo salvo ('+resumo(m)+', salvo '+quando(m)+')? O ponto atual ('+resumo(S)+') fica guardado em "Recuperar processo anterior", na tela de abertura.'))return;
+ archivePrev();useState(m);$('menu').classList.add('hide');busy=false;sfx('door');if(S.f.final)showFinal(S.f.final);};
+$('mtit').onclick=()=>{save();$('menu').classList.add('hide');busy=false;showTitle();};
+$('mquit').onclick=()=>{save();$('menu').classList.add('hide');busy=false;sair();};
 $('mrst').onclick=async()=>{if(!await confirmBox('Recomeçar do início? O processo atual ('+resumo(S)+') fica guardado em "Recuperar processo anterior", na tela de abertura.'))return;archivePrev();const k={arq:S.arq,arqSeen:S.arqSeen};S=STARTX();S.arq=k.arq;S.arqSeen=k.arqSeen;syncDerived();save();$('menu').classList.add('hide');busy=false;intro();};
 $('mclose').onclick=()=>{$('menu').classList.add('hide');busy=false;};
 
@@ -2331,6 +2451,21 @@ window.addEventListener('pagehide',saveSafe);
 function persist(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(e){}}
 function confirmBox(msg){return new Promise(res=>{$('ctxt').textContent=msg;$('conf').classList.remove('hide');
  $('cyes').onclick=()=>{$('conf').classList.add('hide');res(true);};$('cno').onclick=()=>{$('conf').classList.add('hide');res(false);};});}
+function alertBox(msg){return new Promise(res=>{$('ctxt').textContent=msg;$('cno').classList.add('hide');$('cyes').textContent='OK';$('conf').classList.remove('hide');
+ $('cyes').onclick=()=>{$('conf').classList.add('hide');$('cno').classList.remove('hide');$('cyes').textContent='Sim';res(true);};});}
+// Salvamento manual ("Salvar processo"): um ponto fixo, que só muda quando o jogador salva de novo.
+function saveManual(){try{const o=JSON.parse(JSON.stringify(S));o.salvoEm=Date.now();localStorage.setItem(KEY+'_manual',JSON.stringify(o));}catch(e){}}
+function loadManual(){try{const o=JSON.parse(localStorage.getItem(KEY+'_manual')||'null');return valid(o)?o:null;}catch(e){return null;}}
+function quando(o){if(!o.salvoEm)return '';const d=new Date(o.salvoEm),p=n=>String(n).padStart(2,'0');return 'em '+p(d.getDate())+'/'+p(d.getMonth()+1)+' às '+p(d.getHours())+'h'+p(d.getMinutes());}
+// Carrega um estado salvo sem perder os Processos Arquivados já encontrados (eles contam para o jogo todo).
+function useState(o){const seen=Array.from(new Set([...(S.arqSeen||[]),...(o.arqSeen||[])]));S=Object.assign(STARTX(),JSON.parse(JSON.stringify(o)));S.f=Object.assign(STARTX().f,o.f||{});
+ delete S.salvoEm;S.arqSeen=seen;S.arq=Math.max(seen.length,S.arq||0);walk=null;syncDerived();save();}
+function showTitle(){$('end').classList.add('hide');$('arq').classList.add('hide');$('bye').classList.add('hide');refreshTitle();$('title').classList.remove('hide');}
+function sair(){const r=resumo(S);$('byetxt').innerHTML='Seu processo foi salvo ('+r+').<br>A repartição reabre amanhã, a partir das 8h. Ou agora mesmo, se você quiser.<br><br><span style="color:#AAAAAA;font-size:.8em">Pode fechar o aplicativo com tranquilidade. No celular, deslize o app para cima na lista de apps abertos.</span>';
+ $('bye').classList.remove('hide');if(ac&&musG){const t=ac.currentTime;musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(musG.gain.value,t);musG.gain.linearRampToValueAtTime(0.0001,t+1.2);
+  setTimeout(()=>{if(!$('bye').classList.contains('hide'))try{ac.suspend();}catch(e){}},1300);}
+ setTimeout(()=>{try{window.close();}catch(e){}},1500);}
+$('byeback').onclick=()=>{startMusic();if(musG&&ac&&musMode!==2){const t=ac.currentTime;musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(MUS_VOL,t);}showTitle();};
 const SALA={recepcao:'Recepção',calcada:'Calçada',sobreloja:'Sobreloja',andar1:'1º andar',consultorio:'1º andar',psico:'1º andar',jari:'JARI',refeitorio:'Refeitório',arquivo:'Subsolo',andar3:'3º andar',andar4:'4º andar',antessala:'Cobertura',gabinete:'Cobertura',telhado:'Telhado'};
 function resumo(o){const h=Math.floor(o.min/60),m=o.min%60;return SALA[o.room]+', '+String(h).padStart(2,'0')+'h'+String(m).padStart(2,'0');}
 
@@ -2361,10 +2496,16 @@ $('title').addEventListener('click',e=>{if(e.target.closest('button'))deitar();}
 $('tnew').onclick=async()=>{startMusic();persist();const old=load();
  if(old&&!old.f.final&&emAndamento(old)){if(!await confirmBox('Já existe um processo em andamento ('+resumo(old)+'). Abrir um novo? O atual fica guardado em "Recuperar processo anterior".'))return;archivePrev();}S=STARTX();if(old){S.arq=old.arq||0;S.arqSeen=old.arqSeen||[];}syncDerived();save();$('title').classList.add('hide');intro();};
 $('tcont').onclick=()=>{startMusic();persist();const old=load();if(old){S=Object.assign(STARTX(),old);S.f=Object.assign(STARTX().f,old.f||{});}syncDerived();$('title').classList.add('hide');if(S.f.final)showFinal(S.f.final);else if(S.f.ended)showEnd();};
-(()=>{const old=load();if(old){$('tcont').classList.remove('hide');$('tcont').textContent='Continuar processo ('+resumo(old)+')';}
- try{const pv=JSON.parse(localStorage.getItem(KEY+'_anterior')||'null');if(valid(pv)){$('tprev').classList.remove('hide');$('tprev').textContent='Recuperar processo anterior ('+resumo(pv)+')';}}catch(e){}
- if(!DEV){$('tcap').classList.add('hide');$('mcap').classList.add('hide');}
- if(DEV){const sb=$('title').querySelector('.sub');sb.textContent+=' · TESTE 05/12 19h30';}})();
+function refreshTitle(){const old=load();$('tcont').classList.toggle('hide',!old);if(old)$('tcont').textContent='Continuar processo ('+resumo(old)+')';
+ const m=loadManual();$('tload').classList.toggle('hide',!m);if(m)$('tload').textContent='Carregar processo salvo ('+resumo(m)+')';
+ $('tprev').classList.add('hide');try{const pv=JSON.parse(localStorage.getItem(KEY+'_anterior')||'null');if(valid(pv)){$('tprev').classList.remove('hide');$('tprev').textContent='Recuperar processo anterior ('+resumo(pv)+')';}}catch(e){}}
+(()=>{refreshTitle();
+ if(!DEV){$('tcap').classList.add('hide');$('mcap').classList.add('hide');$('mrst').classList.add('wide');}
+ if(DEV){const sb=$('title').querySelector('.sub');sb.textContent+=' · TESTE 19/12';}})();
+$('title').addEventListener('pointerdown',startMusic);
+$('tload').onclick=async()=>{startMusic();persist();const m=loadManual();if(!m)return;const cur=load();
+ if(cur&&!cur.f.final&&emAndamento(cur)&&JSON.stringify(cur)!==JSON.stringify(Object.assign({},m,{salvoEm:undefined}))&&!await confirmBox('Carregar o processo salvo ('+resumo(m)+')? O processo em andamento ('+resumo(cur)+') fica guardado em "Recuperar processo anterior".'))return;
+ archivePrev();useState(m);$('title').classList.add('hide');if(S.f.final)showFinal(S.f.final);};
 $('tprev').onclick=async()=>{startMusic();persist();let pv=null;try{pv=JSON.parse(localStorage.getItem(KEY+'_anterior'));}catch(e){}if(!valid(pv))return;
  const cur=load();if(cur&&!cur.f.final&&emAndamento(cur)&&!await confirmBox('Trocar o processo atual ('+resumo(cur)+') pelo anterior ('+resumo(pv)+')? Os dois continuam guardados.'))return;
  try{if(cur)localStorage.setItem(KEY+'_anterior',JSON.stringify(cur));}catch(e){}

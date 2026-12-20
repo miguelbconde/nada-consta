@@ -19,16 +19,20 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 #wrap{position:absolute;left:0;top:0;--u:2px}
 #sa{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #c{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:none}
-#ov{position:absolute;inset:0;font-family:"VT",monospace;font-size:calc(var(--u)*8.5);line-height:1.05;color:#000;pointer-events:none}
+#ov{--f:1.3;--fm:1.15;position:absolute;inset:0;font-family:"VT",monospace;font-size:calc(var(--u)*8.5*var(--fm));line-height:1.05;color:#000;pointer-events:none}
 #ov>*{pointer-events:auto}
+/* Tamanho da letra: --f vale para o texto de leitura (falas, escolhas, descrições); --fm para botões e menus, que crescem menos para continuar cabendo. */
+.box,#choices,#idesc,#arq .why,#end p,#bye p,#term{font-size:calc(var(--u)*8.5*var(--f));line-height:1.12}
+#ov.clara{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+#ov.clara .box,#ov.clara #choices,#ov.clara #idesc,#ov.clara #arq .why,#ov.clara #end p,#ov.clara #bye p{line-height:1.25}
 .hide{display:none!important}
 #catch{position:absolute;inset:0;cursor:pointer}
-.box{position:absolute;left:50%;transform:translateX(-50%);background:#fff;max-width:74%;min-width:30%;padding:calc(var(--u)*4) calc(var(--u)*6);
+.box{position:absolute;left:50%;transform:translateX(-50%);background:#fff;max-width:min(92%,calc(74% + (var(--f) - 1) * 32%));overflow:auto;min-width:30%;padding:calc(var(--u)*4) calc(var(--u)*6);
  border:calc(var(--u)*1.5) solid #AA0000;box-shadow:0 0 0 calc(var(--u)*1) #000,inset 0 0 0 calc(var(--u)*1) #fff,inset 0 0 0 calc(var(--u)*2) #0000AA}
 .box .who{font-size:.95em;margin-bottom:calc(var(--u)*2);letter-spacing:.04em}
 .box .more{position:absolute;right:calc(var(--u)*3);bottom:calc(var(--u)*1);font-size:.8em;color:#AA0000;animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:0}}
-#choices{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--u)*34);width:84%;background:#fff;padding:calc(var(--u)*3);
+#choices{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--u)*30);width:90%;max-height:calc(100% - var(--u)*34);overflow:auto;background:#fff;padding:calc(var(--u)*3);
  border:calc(var(--u)*1.5) solid #0000AA;box-shadow:0 0 0 calc(var(--u)*1) #000}
 #choices .t{color:#0000AA;margin:0 0 calc(var(--u)*2) calc(var(--u)*2)}
 #choices button{display:block;width:100%;text-align:left;font:inherit;background:#fff;color:#000;border:0;padding:calc(var(--u)*1.5) calc(var(--u)*3);cursor:pointer}
@@ -48,14 +52,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 #arq .stamp{font-size:calc(var(--u)*22);color:#FF5555;border:calc(var(--u)*3) solid #FF5555;padding:0 calc(var(--u)*6);transform:rotate(-6deg);margin-bottom:calc(var(--u)*8);letter-spacing:.05em}
 #arq .why{max-width:78%;margin-bottom:calc(var(--u)*6)}
 #arq .cnt{color:#FFFF55;margin-bottom:calc(var(--u)*6)}
-#inv,#menu{position:absolute;left:8%;right:8%;top:6%;bottom:18%;background:#AAAAAA;padding:calc(var(--u)*4);
+#inv,#menu{position:absolute;left:6%;right:6%;top:4%;bottom:16%;overflow:auto;background:#AAAAAA;padding:calc(var(--u)*4);
  box-shadow:0 0 0 calc(var(--u)*1) #000,inset calc(var(--u)*-1.5) calc(var(--u)*-1.5) 0 #555,inset calc(var(--u)*1.5) calc(var(--u)*1.5) 0 #fff;display:flex;flex-direction:column}
 #inv h2,#menu h2{font-weight:normal;margin:0 0 calc(var(--u)*3);font-size:1em;color:#0000AA;text-align:center}
 #items{display:flex;flex-wrap:wrap;gap:calc(var(--u)*3);justify-content:center}
-#items div{width:calc(var(--u)*34);background:#fff;padding:calc(var(--u)*2);text-align:center;font-size:.7em;cursor:pointer;box-shadow:0 0 0 calc(var(--u)*.7) #555}
+#items div{width:calc(var(--u)*40);overflow-wrap:anywhere;background:#fff;padding:calc(var(--u)*2);text-align:center;font-size:.8em;cursor:pointer;box-shadow:0 0 0 calc(var(--u)*.7) #555}
 #items div.on{background:#FFFF55;box-shadow:0 0 0 calc(var(--u)*1) #AA0000}
 #items img{width:calc(var(--u)*20);height:calc(var(--u)*20);image-rendering:pixelated;display:block;margin:0 auto calc(var(--u)*1)}
-#idesc{flex:1;background:#fff;margin:calc(var(--u)*3) 0;padding:calc(var(--u)*3);font-size:.85em;overflow:auto}
+#idesc{flex:1;background:#fff;margin:calc(var(--u)*3) 0;padding:calc(var(--u)*3);overflow:auto}
 #inv .row,#menu .row{display:flex;justify-content:center;flex-wrap:wrap}
 #menu .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 calc(var(--u)*2);flex:1;align-content:center}
 #menu .grid .btn{margin:calc(var(--u)*1.5) 0;padding:calc(var(--u)*2) calc(var(--u)*3)}
@@ -104,6 +108,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
    <button class="btn" id="mload">Carregar processo salvo</button>
    <button class="btn" id="msnd">Som: ligado</button>
    <button class="btn" id="mmus">Música: AdLib</button>
+   <button class="btn" id="mtam">Letra: grande</button>
+   <button class="btn" id="mfon">Fonte: pixel</button>
    <button class="btn" id="mtit">Menu principal</button>
    <button class="btn" id="mquit">Sair do jogo</button>
    <button class="btn" id="mrst">Recomeçar do início</button>
@@ -596,8 +602,16 @@ const TOTAL_ARQ=40,PROTO_ARQ=Object.keys(ARQ).length;
 
 // ================= ÁUDIO =================
 let ac=null,master,musG,sfxG,soundOn=true,pcMode=false,musMode=0,musicStarted=false,loops=0; // musMode: 0 AdLib, 1 PC Speaker, 2 desligada
-{try{const c=JSON.parse(localStorage.getItem('nadaconsta_cfg')||'{}');if(c.som===false)soundOn=false;if(c.mus===1||c.mus===2)musMode=c.mus;pcMode=musMode===1;}catch(e){}}
-function saveCfg(){try{localStorage.setItem('nadaconsta_cfg',JSON.stringify({som:soundOn,mus:musMode}));}catch(e){}}
+let tamLetra=1,fonteClara=false; // tamLetra: 0 normal, 1 grande (padrão), 2 enorme
+{try{const c=JSON.parse(localStorage.getItem('nadaconsta_cfg')||'{}');if(c.som===false)soundOn=false;if(c.mus===1||c.mus===2)musMode=c.mus;pcMode=musMode===1;
+ if(c.tam===0||c.tam===2)tamLetra=c.tam;if(c.clara)fonteClara=true;}catch(e){}}
+function saveCfg(){try{localStorage.setItem('nadaconsta_cfg',JSON.stringify({som:soundOn,mus:musMode,tam:tamLetra,clara:fonteClara}));}catch(e){}}
+const TAMS=[[1,1],[1.3,1.15],[1.6,1.25]],NOMES_TAM=['normal','grande','enorme'];
+function aplicarLetra(){const ov=document.getElementById('ov'),[f,fm]=TAMS[tamLetra],k=fonteClara?0.85:1; // a fonte clara é visualmente maior: compensa
+ ov.style.setProperty('--f',f*k);ov.style.setProperty('--fm',fm*k);ov.classList.toggle('clara',fonteClara);const tb=document.getElementById('tb');if(tb&&!tb.classList.contains('hide'))encaixar(tb);}
+// Se a caixa de fala passar da barra de ações, sobe a caixa; se nem assim couber, ela ganha rolagem.
+function encaixar(el){const ov=document.getElementById('ov').getBoundingClientRect(),lim=ov.height*0.83,r=el.getBoundingClientRect(),top=r.top-ov.top;
+ if(top+r.height>lim){const nt=Math.max(ov.height*0.02,lim-r.height);el.style.top=nt+'px';if(r.height>lim-ov.height*0.02)el.style.maxHeight=(lim-ov.height*0.02)+'px';}}
 function initAudio(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
  master=ac.createGain();master.gain.value=soundOn?0.7:0;master.connect(ac.destination);musG=ac.createGain();musG.gain.value=musMode===2?0:MUS_VOL;musG.connect(master);sfxG=ac.createGain();sfxG.gain.value=0.5;sfxG.connect(master);}
 function mtof(m){return 440*Math.pow(2,(m-69)/12);}
@@ -756,7 +770,7 @@ let advance=null;
 function say(lines){if(!Array.isArray(lines))lines=[lines];return new Promise(async res=>{
  for(const l of lines){await new Promise(r2=>{
   const tb=$('tb');const c=COL[l.w];const who=tb.querySelector('.who');who.textContent=c?c[0]:'';who.style.color=c?c[1]:'';who.style.display=c?'':'none';
-  tb.querySelector('.txt').textContent=c?'“'+l.t+'”':l.t;tb.style.top=c?'8%':'26%';tb.classList.remove('hide');$('catch').classList.remove('hide');
+  tb.querySelector('.txt').textContent=c?'“'+l.t+'”':l.t;tb.style.top=c?'8%':'26%';tb.style.maxHeight='';tb.classList.remove('hide');encaixar(tb);$('catch').classList.remove('hide');
   advance=()=>{tb.classList.add('hide');$('catch').classList.add('hide');advance=null;r2();};});}
  res();});}
 $('catch').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(advance)advance();});
@@ -2419,11 +2433,13 @@ $('iuse').onclick=()=>{if(invSel){S.sel=invSel;S.verb='item';}$('inv').classList
 $('iclose').onclick=()=>{$('inv').classList.add('hide');busy=false;};
 // ---------- menu ----------
 function openMenu(){if(busy)return;busy=true;$('menu').classList.remove('hide');updMenu();}
-function updMenu(){$('msnd').textContent='Som: '+(soundOn?'ligado':'desligado');$('mmus').textContent='Música: '+['AdLib (1989)','PC Speaker (1984)','desligada'][musMode];
+function updMenu(){$('mtam').textContent='Letra: '+NOMES_TAM[tamLetra];$('mfon').textContent='Fonte: '+(fonteClara?'clara':'pixel');$('msnd').textContent='Som: '+(soundOn?'ligado':'desligado');$('mmus').textContent='Música: '+['AdLib (1989)','PC Speaker (1984)','desligada'][musMode];
  const m=loadManual();$('mload').disabled=!m;$('mload').textContent=m?'Carregar processo salvo':'Nenhum processo salvo';}
 $('msnd').onclick=()=>{soundOn=!soundOn;if(master)master.gain.value=soundOn?0.7:0;if(soundOn&&ac)nextT=ac.currentTime+0.1;saveCfg();updMenu();};
 $('mmus').onclick=()=>{startMusic();musMode=(musMode+1)%3;pcMode=musMode===1;
  if(musG&&ac){const t=ac.currentTime;musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(musMode===2?0:MUS_VOL,t);nextT=t+0.1;}saveCfg();updMenu();sfx('plim');};
+$('mtam').onclick=()=>{tamLetra=(tamLetra+1)%3;aplicarLetra();saveCfg();updMenu();sfx('beep');};
+$('mfon').onclick=()=>{fonteClara=!fonteClara;aplicarLetra();saveCfg();updMenu();sfx('beep');};
 $('msave').onclick=async()=>{saveManual();sfx('stamp');await alertBox('PROTOCOLADO. Processo salvo: '+resumo(S)+'. Para voltar a este ponto, use "Carregar processo salvo", aqui no menu ou na tela de abertura.');updMenu();};
 $('mload').onclick=async()=>{const m=loadManual();if(!m)return;
  if(!await confirmBox('Voltar ao processo salvo ('+resumo(m)+', salvo '+quando(m)+')? O ponto atual ('+resumo(S)+') fica guardado em "Recuperar processo anterior", na tela de abertura.'))return;
@@ -2499,7 +2515,7 @@ $('tcont').onclick=()=>{startMusic();persist();const old=load();if(old){S=Object
 function refreshTitle(){const old=load();$('tcont').classList.toggle('hide',!old);if(old)$('tcont').textContent='Continuar processo ('+resumo(old)+')';
  const m=loadManual();$('tload').classList.toggle('hide',!m);if(m)$('tload').textContent='Carregar processo salvo ('+resumo(m)+')';
  $('tprev').classList.add('hide');try{const pv=JSON.parse(localStorage.getItem(KEY+'_anterior')||'null');if(valid(pv)){$('tprev').classList.remove('hide');$('tprev').textContent='Recuperar processo anterior ('+resumo(pv)+')';}}catch(e){}}
-(()=>{refreshTitle();
+(()=>{refreshTitle();aplicarLetra();
  if(!DEV){$('tcap').classList.add('hide');$('mcap').classList.add('hide');$('mrst').classList.add('wide');}
  if(DEV){const sb=$('title').querySelector('.sub');sb.textContent+=' · TESTE 19/12';}})();
 $('title').addEventListener('pointerdown',startMusic);

@@ -917,7 +917,7 @@ const HS=[
   talk:talkMarlene,
   take:()=>say(N('Você não pode levar a Dona Marlene. Ela é patrimônio imaterial.')),
   item:{senhaN:talkMarlene,senhaP:talkMarlene,
-   pasta:()=>say(M('Documento só depois da senha.')),
+   pasta:()=>say(M(S.f.done?'Documento de falecido é com a Direção. Último andar.':'Documento só depois da senha.')),
    requerimento:()=>say(M('Requerimento é com o segurança. Eu só emito óbitos.')),
    foto:()=>say([M('Foto 3x4 é na sobreloja.'),N('Ela não olhou a foto. Ela nunca olha nada.')]),
    cafe:async()=>{await say([N('Você oferece à Dona Marlene, através do vidro, o café dela mesma.'),N('Ela não levanta os olhos. Mas as narinas dela registram a afronta.')]);await arquivar('devolucao');}}},
@@ -1050,7 +1050,7 @@ const HS=[
  // ---- 1º ANDAR: CORREDOR ----
  {id:'desce1',room:'andar1',n:'Porta da escada (descer)',rect:()=>[2,32,24,60],walk:[18,122],exit:['sobreloja',282,126],
   look:()=>say(N('A escada de volta à sobreloja, ao cartório e à Dona Célia.'))},
- {id:'osmar',room:'andar1',n:'Seu Osmar',rect:()=>[56,38,30,36],walk:[70,122],
+ {id:'osmar',room:'andar1',n:'Seu Osmar',rect:()=>S.f.sirene?null:[56,38,30,36],walk:[70,122],
   look:()=>say([N('Seu Osmar, do Protocolo. Pele cor de papel reciclado, olheiras de três gerações, gravata torta desde 1987.'),N('Uma mosca dá voltas em torno da cabeça dele com a dedicação de um satélite. Ele não pisca. Talvez não precise.')]),
   talk:talkOsmar,
   take:async()=>{await say(N('Você estica o braço por cima do balcão e sacode o Seu Osmar pelo ombro, para apressá-lo...'));await say(N('Ouve-se um "crec". Você fica com alguma coisa na mão.'));await arquivar('osmar');},
@@ -1061,8 +1061,8 @@ const HS=[
    cola:()=>say(Os('Es...sa... le...tra... é... mi...nha. Nun...ca... me... vi.')),
    pasta:()=>say(Os('Do...cu...men...tos... de...pois. Pri...mei...ro... os... e...xa...mes.'))}},
  {id:'protocolo',room:'andar1',n:'Guichê do Protocolo',rect:()=>[36,20,68,58],walk:[70,122],
-  look:()=>say(N('Guichê do Protocolo. Atrás do vidro, torres de processos amarrados com barbante, algumas tão antigas que já viraram arquitetura.')),
-  talk:()=>talkOsmar(),take:()=>say(N('Os processos são do Estado. Até a poeira deles é do Estado.'))},
+  look:()=>say(N(S.f.sirene?'Guichê do Protocolo, vazio. Na cadeira, um cartaz escrito à mão: "SAÍ PARA ALMOÇAR. VOLTO".':'Guichê do Protocolo. Atrás do vidro, torres de processos amarrados com barbante, algumas tão antigas que já viraram arquitetura.')),
+  talk:()=>S.f.sirene?say(N('Ninguém responde. O Seu Osmar está no refeitório, com os outros.')):talkOsmar(),take:()=>say(N('Os processos são do Estado. Até a poeira deles é do Estado.'))},
  {id:'banco',room:'andar1',n:'Banco de espera',rect:()=>[108,90,44,24],walk:[128,122],
   look:()=>say(N('Um banco de madeira com o assento côncavo de tanto ser esperado.')),
   take:async()=>{S.min+=15;await say(N('Você se senta. Nada acontece por quinze minutos, com grande competência.'));}},
@@ -1093,13 +1093,13 @@ const HS=[
  {id:'esqueleto',room:'consultorio',n:'Esqueleto',rect:()=>[120,26,20,80],walk:[134,124],
   look:()=>say(N('Um esqueleto didático pendurado num suporte. Etiqueta de patrimônio: "SERVIDOR APOSENTADO — NÃO REMOVER". Você prefere acreditar que é de plástico.')),
   talk:()=>say([J('Bom dia.'),N('O maxilar do esqueleto estala uma vez. Pode ter sido a corrente de ar. Não há corrente de ar.')]),
-  take:()=>say(Ru('Não mexe no Teodoro! Ele está aqui há mais tempo que eu.'))},
+  take:()=>say(S.f.sirene?N('Você ergue a mão do Teodoro. Ela acena de volta, sozinha. Você a solta, com educação.'):Ru('Não mexe no Teodoro! Ele está aqui há mais tempo que eu.'))},
  {id:'armario',room:'consultorio',n:'Armário de remédios',rect:()=>[150,40,30,50],walk:[165,122],
   look:()=>say(N('Armário de vidro com frascos de mercurocromo, éter e um vidro sem rótulo cheio de uma luz verde, muito tênue.')),
-  take:()=>say(Ru('Isso aí é controlado, rapaz. Inclusive por mim.'))},
+  take:()=>say(S.f.sirene?N('Trancado. Na porta, um bilhete: "Saí para almoçar. Não mexa no vidro verde. — R."'):Ru('Isso aí é controlado, rapaz. Inclusive por mim.'))},
  {id:'diplomaRu',room:'consultorio',n:'Diploma',rect:()=>[210,30,26,16],
   look:()=>say(N('Diploma de medicina, 1961. Especialização: Medicina do Tráfego. Abaixo, a caneta: "Curso livre de Perícia em Falecidos (1987)".'))},
- {id:'rubens',room:'consultorio',n:'Dr. Rubens',rect:()=>[220,48,26,36],walk:[230,124],
+ {id:'rubens',room:'consultorio',n:'Dr. Rubens',rect:()=>S.f.sirene?null:[220,48,26,36],walk:[230,124],
   look:()=>say(N('Dr. Rubens, médico perito. Jaleco, estetoscópio, óculos na testa e um biscoito de polvilho em permanente estado de quase ser mordido.')),
   talk:talkRubens,take:()=>say(Ru('Exame físico é com o senhor, não comigo.')),
   item:{carimbo:()=>say(hmm()),laudoMed:()=>say(Ru('Já está apto, rapaz. Leve isso ao Protocolo.')),
@@ -1111,7 +1111,7 @@ const HS=[
   take:async()=>{await say(N('Você pega o carimbo "APTO" e pensa, por um segundo glorioso, em se aprovar sozinho...'));sfx('stamp');await arquivar('carimbo');}},
  {id:'biscoito',room:'consultorio',n:'Pacote de biscoito',rect:()=>[242,75,14,9],walk:[246,122],
   look:()=>say(N('Biscoito de polvilho. O pacote diz "validade: indeterminada".')),
-  take:()=>say([Ru('Pode pegar um.'),N('Você morde. É como morder uma nuvem de 1987.')])},
+  take:()=>say(S.f.sirene?N('O pacote está vazio. O Dr. Rubens levou o resto para o almoço.'):[Ru('Pode pegar um.'),N('Você morde. É como morder uma nuvem de 1987.')])},
  // ---- PSICOTÉCNICO ----
  {id:'saiPsi',room:'psico',n:'Porta (corredor)',rect:()=>[2,32,24,60],walk:[18,122],exit:['andar1',219,120],look:()=>say(N('A porta de volta ao corredor.'))},
  {id:'diva',room:'psico',n:'Divã',rect:()=>[34,74,68,26],walk:[70,122],
@@ -1245,7 +1245,8 @@ const HS=[
  // ---- 3º ANDAR ----
  {id:'elev3',room:'andar3',n:'Elevador',rect:()=>[4,28,24,64],walk:[24,124],
   look:()=>say(N('O elevador do Seu Lauro, parado de portas abertas.')),
-  take:()=>say(L('Pra baixo, só com ordem de serviço. Pra cima, só depois da greve. Eu sou sindicalizado, moço.')),talk:()=>say(L('Terceiro andar. Corregedoria à esquerda, greve à direita.'))},
+  take:()=>say(L(S.f.greveFim?'Greve acabou, moço! Mas daqui pra cima o poço não vai. É escada. E pra baixo, só com ordem de serviço.':'Pra baixo, só com ordem de serviço. Pra cima, só depois da greve. Eu sou sindicalizado, moço.')),
+  talk:()=>say(L(S.f.greveFim?'Terceiro andar. Corregedoria à esquerda, e a greve... acabou! Trinta e nove anos! Daqui pra cima é escada, moço.':'Terceiro andar. Corregedoria à esquerda, greve à direita.'))},
  {id:'lacerda',room:'andar3',n:'Dr. Lacerda',rect:()=>[58,46,28,32],walk:[72,122],
   look:()=>say(N('Dr. Lacerda, corregedor. Terno impecável, lupa no bolso do paletó e o olhar de quem desconfia até da própria sombra, e tem razão.')),
   talk:talkLacerda,take:()=>say(Lc('Toque em mim e eu abro sindicância. Contra a sua mão.')),
@@ -1258,7 +1259,7 @@ const HS=[
   take:abrirRelogio,item:{chave:abrirRelogio}},
  {id:'faixa',room:'andar3',n:'Faixas da greve',rect:()=>[160,20,124,32],
   look:()=>say(N('"GREVE — DESDE 1987". E, menor: "PONTO DE SAÍDA JÁ". A tinta da primeira faixa já desbotou duas vezes e foi repintada três.'))},
- {id:'silva3',room:'andar3',n:'Técnico Silva',rect:()=>[196,84,16,42],walk:[188,126],
+ {id:'silva3',room:'andar3',n:'Técnico Silva',rect:()=>S.f.greveFim?null:[196,84,16,42],walk:[188,126],
   look:()=>say(N('O Técnico Silva, de braço dado com o piquete. Usa um adesivo do sindicato no boné e cantarola as palavras de ordem com um leve sotaque de outra galáxia.')),
   talk:talkSilva3,take:()=>say(Si('Por favor, não mexa no boné. Já tivemos essa conversa. Em outra vida. Quer dizer, em outro andar.'))},
  {id:'neide',room:'andar3',n:'Companheira Neide',rect:()=>S.f.greveFim?null:[222,84,16,42],walk:[214,126],
@@ -1370,19 +1371,23 @@ async function talkValdir(){
  await say(V(S.f.cracha?'Já tá com o crachá, seu falecido. Pode subir.':'Bom dia, cidadão. Crachá?'));
  const asked=new Set();
  while(true){
-  const opts=[{id:'cr',t:'Que crachá? Eu sou do público.'},{id:'seu',t:'E o seu crachá, cadê?'},{id:'como',t:'Como eu faço para ser atendido?'},
-   {id:'exp',t:'Aquele senhor dormindo ali está bem?'},{id:'turno',t:'Longo o seu turno, hein?'}].filter(o=>!asked.has(o.id));
+  const opts=[S.f.cracha?null:{id:'cr',t:'Que crachá? Eu sou do público.'},{id:'seu',t:'E o seu crachá, cadê?'},S.f.done?null:{id:'como',t:'Como eu faço para ser atendido?'},
+   {id:'exp',t:'Aquele senhor dormindo ali está bem?'},{id:'turno',t:'Longo o seu turno, hein?'}].filter(o=>o&&!asked.has(o.id));
   if(S.f.done&&!S.f.cracha&&!asked.has('subir'))opts.unshift({id:'subir',t:'Preciso subir até a Direção, no último andar.'});
+  if(S.inv.includes('requerimento'))opts.unshift({id:'req',t:'Trouxe o requerimento do Seu Arlindo.'});
   if(S.pac<=2)opts.push({id:'sabe',t:'Você sabe com quem está falando?!',tag:'perder a paciência'});
   opts.push({id:'bye',t:'Nada, não. Obrigado.'});
   const o=await choose(opts);asked.add(o.id);
   if(o.id==='bye'){await say([J(o.t),V('Circulando, cidadão. Mas devagar, que o piso é escorregadio e o processo é lento.')]);return;}
+  if(o.id==='req')return crachaValdir();
   await say(J(o.t));
   if(o.id==='cr')await say(V('Público não tem crachá. É por isso que eu fico de olho no público.'));
   if(o.id==='seu')await say([V('Eu não preciso de crachá. Todo mundo sabe que eu sou o Valdir.'),V('Isso, no fundo, é o crachá mais alto que existe.')]);
   if(o.id==='como')await say([V('Pega a senha no totem e aguarda ser chamado. É simples.'),V('Eu tô aqui há onze anos e nunca vi ninguém ser chamado. Mas é simples.')]);
-  if(o.id==='exp')await say([V('O Seu Expedito? Tá ótimo. Tá aí desde antes de eu chegar. Desde antes de pintarem o prédio.'),V('Não mexe nele, não, que ele é preferencial. O único do recinto.')]);
-  if(o.id==='turno')await say([V('Onze horas em pé, sem um café.'),V('Café é só pra servidor. Terceirizado não é servidor. Terceirizado é paisagem.')]);
+  if(o.id==='exp')await say(S.f.swapped?[V('O Seu Expedito? Tá até sorrindo. Trocou de senha e nem acordou.'),V('Agora é normal, que nem todo mundo. Coitado. Ou sortudo. Sei lá.')]:
+   [V('O Seu Expedito? Tá ótimo. Tá aí desde antes de eu chegar. Desde antes de pintarem o prédio.'),V('Não mexe nele, não, que ele é preferencial. O único do recinto.')]);
+  if(o.id==='turno')await say(S.f.done?[V('Onze horas em pé. Mas hoje teve café, graças ao senhor.'),V('Forte demais. Passei a manhã conhecendo o banheiro dos servidores. Muito bonito, aliás.')]:
+   [V('Onze horas em pé, sem um café.'),V('Café é só pra servidor. Terceirizado não é servidor. Terceirizado é paisagem.')]);
   if(o.id==='subir')await say([V('Subir? Com que crachá?'),J('Eu não tenho crachá.'),V('Então não sobe. Crachá de visitante, só com requerimento protocolado. Requerimento, só com despachante.'),
    V('Fala com o Arlindo, lá fora, debaixo do guarda-sol. Diz que fui eu que mandei, que ele cobra menos.'),V('Mentira. Cobra igual.')]);
   if(o.id==='sabe'){await say(V('Sei, sim: com o cidadão que vai ser retirado do recinto se levantar a voz de novo.'));await lose(1);}
@@ -1415,6 +1420,7 @@ async function escada(){
  if(!S.f.valdirAway)return say(V(S.f.done?'Somente funcionários. Ou visitante com crachá, cidadão.':'Somente funcionários, cidadão.'));
  await say(N('Trancada. Mesmo sem segurança, a porta faz a segurança de si mesma.'));}
 async function talkExpedito(){
+ if(S.f.expGhost)return say([N('Você chama baixinho. O corpo do Seu Expedito continua aqui, sorrindo, com a senha N-847 na mão.'),N('O resto dele, você sabe, está lá embaixo, no Arquivo Morto, onde é mais fresco.')]);
  if(S.f.swapped)return say([E('...N-847... que número bonito...'),E('...agora sim... só mais umas décadas...')]);
  await say([J('Seu Expedito? Bom dia...'),E('...zzz... P-zero-zero-três... já vão chamar...'),J('O senhor está esperando há muito tempo?'),
   E('...desde que o sistema caiu... oitenta e sete... caiu com um barulhão... uma luz verde lá no telhado...'),E('...zzz...'),
@@ -1449,8 +1455,9 @@ async function talkMarlene(){
  if(o.id==='grita'){await say(N('Ecoa pelo saguão um silêncio de repartição. Até o ar-condicionado para de pingar.'));await arquivar('desacato');}}
 async function finale(){
  sfx('type');await say([M('Senha.'),J('P-003!'),M('P-003. Preferencial.'),M('O senhor tem mais de sessenta anos?')]);
+ let jaImp=false;
  while(true){const o=await choose([{id:'94',t:'Sim. Tenho noventa e quatro.',tag:'mentir'},{id:'dentro',t:'Por dentro, sim. Por fora, tenho 44.',tag:'filosofar'},
-   {id:'juro',t:'Não, mas esta senha é minha, eu juro.',tag:'chorar'},{id:'imp',t:'Isso importa?'}]);
+   {id:'juro',t:'Não, mas esta senha é minha, eu juro.',tag:'chorar'},{id:'imp',t:'Isso importa?'}].filter(o=>!(o.id==='imp'&&jaImp)));if(o.id==='imp')jaImp=true;
   await say(J(o.t));
   if(o.id==='94'){await say([N('Ela não levanta os olhos para conferir.'),M('Ok.')]);break;}
   if(o.id==='dentro'){await say(M('O sistema só considera o de dentro.'));break;}
@@ -1473,10 +1480,12 @@ async function finale(){
 
 // ---------- roteiros: calçada ----------
 async function talkNonato(){
- await say(Pm('Bom dia, chefe! Pamonha? Oito reais. Doce ou salgada.'));
- const o=await choose([{id:'troco',t:'O senhor tem troco para cem?'},{id:'hoje',t:'É feita hoje mesmo?'},{id:'arl',t:'O senhor conhece o despachante ali?'},{id:'no',t:'Agora não, obrigado.'}]);
+ const comprou=!S.inv.includes('nota100');
+ await say(Pm(comprou?'Opa, chefe! Mais uma? Agora o senhor tem trocado. Muito trocado.':'Bom dia, chefe! Pamonha? Oito reais. Doce ou salgada.'));
+ const o=await choose([comprou?{id:'moeda',t:'Quanta moeda, Seu Nonato! Meu bolso não fecha.'}:{id:'troco',t:'O senhor tem troco para cem?'},{id:'hoje',t:'É feita hoje mesmo?'},{id:'arl',t:'O senhor conhece o despachante ali?'},{id:'no',t:'Agora não, obrigado.'}]);
  await say(J(o.t));
  if(o.id==='troco')await say(Pm('Pra cem? Só se o senhor levar uma pamonha. Aí o troco vem junto, de brinde.'));
+ if(o.id==='moeda')await say(Pm('Moeda de cinco é dinheiro sério, chefe. Lá dentro do prédio, tudo se paga em moeda pequena.'));
  if(o.id==='hoje')await say(Pm('Hoje, chefe. Todo dia é hoje, aqui nessa calçada. A gravação é que é de 1987.'));
  if(o.id==='arl')await say([Pm('O Arlindo? Todo mundo conhece. Ele resolve tudo, menos a vida dele.'),Pm('E o Tião, do retrato, só aceita pagamento em pamonha. Por isso eu gosto dele.')]);
  if(o.id==='no')await say(Pm('Tô aqui, chefe. Sempre tô.'));}
@@ -1486,7 +1495,8 @@ async function pagarPamonha(){
   Pm('Ó o troco: noventa e dois. Uma de cinquenta, uma de vinte, uma de dez, uma de dois e o resto em moeda de cinco centavos, que eu juntei a semana inteira.'),
   N('Seu bolso agora pesa como a vaquinha de aniversário de um escritório inteiro.')]);}
 async function talkBene(){
- await say([Bn('Jornal, revista, figurinha, chip pré-pago, carregador, raspadinha, guarda-chuva...'),J('Quanto é o jornal de hoje?'),Bn('Cinco. Trocado, que aqui não tem maquininha.')]);
+ if(S.f.jornal)await say(Bn('Voltou, doutor? O jornal de hoje o senhor já tem. O de amanhã é igual, mas só sai amanhã.'));
+ else await say([Bn('Jornal, revista, figurinha, chip pré-pago, carregador, raspadinha, guarda-chuva...'),J('Quanto é o jornal de hoje?'),Bn('Cinco. Trocado, que aqui não tem maquininha.')]);
  const o=await choose([{id:'man',t:'Qual é a manchete de hoje?'},{id:'tiao',t:'O senhor conhece o fotógrafo lambe-lambe?'},{id:'no',t:'Obrigado.'}]);
  await say(J(o.t));
  if(o.id==='man')await say([Bn('"Detran promete sistema novo para 1988."'),J('Mil novecentos e oitenta e oito?'),Bn('É a mesma manchete todo dia, doutor. Só muda a data em cima. O pessoal gosta, dá estabilidade.')]);
@@ -1498,13 +1508,15 @@ async function comprarJornal(){
  await say([N('Você paga com moedinhas de cinco centavos, uma por uma, sob o olhar paciente do Bené.'),Bn('...noventa e oito, noventa e nove, cem. Cinco reais certinho.'),
   Bn('O senhor é o primeiro que compra jornal em três anos. O pessoal hoje só lê a manchete por cima do ombro, no ônibus.')]);}
 async function talkTiao(){
- await say([Ti('Retrato, moço? Três por quatro, documento, lembrança, prova de vida, prova de morte...'),J('Prova de morte?'),Ti('Tem gente que precisa das duas.')]);
+ if(S.f.foto)await say(Ti('E aí, moço? Gostou do retrato? O jornal saiu ótimo.'));
+ else await say([Ti('Retrato, moço? Três por quatro, documento, lembrança, prova de vida, prova de morte...'),J('Prova de morte?'),Ti('Tem gente que precisa das duas.')]);
  const asked=new Set();
- while(true){const opts=[{id:'preco',t:'Quanto custa uma foto?'},{id:'prova',t:'Preciso de uma foto minha segurando o jornal de hoje.'},{id:'desde',t:'O senhor está aqui desde 1952 mesmo?'}].filter(o=>!asked.has(o.id));
+ while(true){const opts=[S.f.foto?{id:'saiu',t:'Por que eu não saí na foto?'}:{id:'preco',t:'Quanto custa uma foto?'},S.f.foto?null:{id:'prova',t:'Preciso de uma foto minha segurando o jornal de hoje.'},{id:'desde',t:'O senhor está aqui desde 1952 mesmo?'}].filter(o=>o&&!asked.has(o.id));
   opts.push({id:'no',t:'Obrigado. Outra hora.'});const o=await choose(opts);asked.add(o.id);await say(J(o.t));
   if(o.id==='no'){await say(Ti('Outra hora, moço. Hora é o que não falta por aqui.'));return;}
   if(o.id==='preco')await say([Ti('Dinheiro eu não pego mais, moço. Dinheiro muda de nome toda hora: cruzeiro, cruzado, cruzado novo, cruzeiro de novo, cruzeiro real...'),
    Ti('Eu aceito coisa que dura. Comida, por exemplo. Uma pamonha do Nonato paga um retrato.')]);
+  if(o.id==='saiu')await say([Ti('A câmera é velha, moço. Só pega o que consta.'),Ti('Se o senhor não saiu, é porque em algum papel o senhor não consta. Vai ver no prédio. Lá dentro tem papel pra tudo.')]);
   if(o.id==='prova')await say(Ti('Prova de vida, sei. Traz o jornal do dia e o pagamento, que eu faço na hora.'));
   if(o.id==='desde')await say([Ti('Desde 52, na Praça Tiradentes. Vim pra cá em 87, na noite em que caiu aquela luz verde. Desde então, não envelheço muito.'),
    Ti('O retrato também não. Retrato de lambe-lambe é que nem gente de repartição: não muda nunca.')]);}}
@@ -1518,6 +1530,7 @@ async function fotoTiao(){
   N('Na foto, em preto e branco, o jornal de hoje flutua sozinho diante da fachada do Detran, segurado por ninguém.'),Ti('Acontece, moço. Acontece cada vez mais, aqui nessa calçada.')]);
  S.f.foto=true;addItem('foto');S.sel='foto';S.verb='item';}
 async function talkArlindo(){
+ if(S.f.guia){await say([A('E aí, doutor? O Osmar aceitou o meu cartão?'),J('Aceitou. Mas me mandou para a JARI.'),A('Pistolão abre porta, doutor. Não diz o que tem atrás dela.')]);return;}
  if(S.f.reqDone){await say(A(S.f.cracha?'Vai com Deus, doutor. E com crachá, que é mais garantido.':'Leva o requerimento pro Valdir, doutor. Protocolo esfria.'));return;}
  if(S.f.done&&!S.f.arlQuest){S.f.arlQuest=true;
   await say([A('Ih, doutor. Tá com cara de quem descobriu que morreu.'),J('Como é que o senhor sabe?!'),A('Pela cor. Morto de repartição fica dessa cor de papel almaço.'),
@@ -1548,7 +1561,8 @@ async function fotoArlindo(){
 
 // ---------- roteiros: sobreloja ----------
 async function talkCelia(){
- await say([Ce('Xerox, impressão, encadernação, plastificação. Cinquenta centavos a cópia.'),Ce('Mas hoje não tem. Acabou o papel.')]);
+ if(S.f.copia)await say(Ce('Papel, que é bom, continua acabado, meu filho. Depois do seu jornal, nem guardanapo apareceu mais.'));
+ else await say([Ce('Xerox, impressão, encadernação, plastificação. Cinquenta centavos a cópia.'),Ce('Mas hoje não tem. Acabou o papel.')]);
  const asked=new Set();
  while(true){const opts=[{id:'desde',t:'Acabou desde quando?'},{id:'qual',t:'Serve qualquer papel?'},{id:'maq',t:'E a máquina, funciona?'}].filter(o=>!asked.has(o.id));
   opts.push({id:'no',t:'Obrigado, Dona Célia.'});const o=await choose(opts);asked.add(o.id);await say(J(o.t));
@@ -1609,9 +1623,14 @@ async function talkFeitosa(){
  while(true){
   const opts=[S.f.feitosaQuest?{id:'req',t:'O que é mesmo que o senhor precisa?'}:{id:'vida',t:'Preciso de um documento que prove que eu estou vivo.'}];
   opts.push(...[{id:'mortos',t:'O senhor reconhece firma de qualquer pessoa?'},{id:'tempo',t:'Há quanto tempo o senhor trabalha aqui?'}].filter(o=>!asked.has(o.id)));
+  if(S.f.feitosaQuest&&S.inv.includes('copiaRG'))opts.unshift({id:'dCopia',t:'Trouxe a cópia do meu RG.'});
+  if(S.f.feitosaQuest&&S.inv.includes('foto3x4'))opts.unshift({id:'dFoto',t:'Trouxe a minha foto 3x4 de hoje.'});
   if(S.f.feitosaQuest)opts.push({id:'assina',t:'E se eu assinar de novo aqui, igualzinho? Olha só.',tag:'improvisar'});
   opts.push({id:'no',t:'Passar bem, doutor.'});
-  const o=await choose(opts);asked.add(o.id);await say(J(o.t));
+  const o=await choose(opts);asked.add(o.id);
+  if(o.id==='dCopia'){await feitosaCopia();if(S.f.declaracao)return;continue;}
+  if(o.id==='dFoto'){await feitosaFoto();if(S.f.declaracao)return;continue;}
+  await say(J(o.t));
   if(o.id==='no'){await say(Fe('Passar bem. Ou, no seu caso, passar.'));return;}
   if(o.id==='vida'){S.f.feitosaQuest=true;await say([Fe('Uma declaração de vida. Pois não.'),
     Fe('O senhor declara de próprio punho que está vivo, assina, e eu reconheço a firma por semelhança, com a sua ficha de assinaturas.'),
@@ -1680,10 +1699,13 @@ async function talkOsmar(){
    Os('Sem... e...xa...mes... o... pro...ces...so... não... so...be.')]);}
  const asked=new Set();
  while(true){const opts=[];
+  for(const L of ['laudoMed','laudoPsi'])if(S.inv.includes(L))opts.unshift({id:L,t:L==='laudoMed'?'Trouxe o laudo do médico.':'Trouxe o laudo do psicotécnico.'});
   if(S.f.laudoMedOK&&S.f.laudoPsiOK&&!asked.has('agora'))opts.push({id:'agora',t:'Já entreguei os dois laudos. Pode protocolar agora?'});
   opts.push(...[{id:'bem',t:'O senhor está se sentindo bem?'},{id:'mes',t:'O senhor é o servidor do mês, não é?'},{id:'rapido',t:'Não tem como acelerar o protocolo?'}].filter(o=>!asked.has(o.id)));
   opts.push({id:'no',t:'Obrigado, Seu Osmar.'});
-  const o=await choose(opts);asked.add(o.id);await say(J(o.t));
+  const o=await choose(opts);asked.add(o.id);
+  if(o.id==='laudoMed'||o.id==='laudoPsi'){await say(J(o.t));S.sel=o.id;await entregaLaudo();continue;}
+  await say(J(o.t));
   if(o.id==='no'){await say(Os('Vol...te... a...ma...nhã.'));return;}
   if(o.id==='bem')await say([Os('Nun...ca... es...ti...ve... tão... es...tá...vel.'),N('Uma mosca pousa no ombro dele. Ele não se mexe. A mosca, depois de pensar, também não.')]);
   if(o.id==='mes')await say([Os('Des...de... mar...ço... de... oi...ten...ta... e... se...te.'),Os('Nin...guém... mais... se... can...di...da...ta.'),Os('Não... sei... por... quê.')]);
@@ -1750,7 +1772,8 @@ async function entregaGuia(){delItem('guia');S.sel=null;S.verb='take';S.f.jariQu
   Zu('Preenche este formulário e entrega ao relator. Ele julga na hora.'),N('Ela lhe entrega um formulário de recurso, em três vias, com carbono no meio.')]);
  S.f.formPego=true;addItem('formRecurso');S.sel='formRecurso';S.verb='item';}
 async function talkZuleide(){
- if(!S.f.jariQuest&&S.inv.includes('guia'))return say([Zu('Boa tarde, meu bem. Tem guia de encaminhamento?'),N('Ela olha para a sua pasta com a intuição de quem farejaria uma guia a dez metros.')]);
+ if(!S.f.jariQuest&&S.inv.includes('guia')){await say([Zu('Boa tarde, meu bem. Tem guia de encaminhamento?'),N('Ela olha para a sua pasta com a intuição de quem farejaria uma guia a dez metros.')]);
+  const o=await choose([{id:'g',t:'Tenho, sim. Aqui está a guia do Seu Osmar.'},{id:'no',t:'Um momento.'}]);if(o.id==='g'){await say(J(o.t));return entregaGuia();}return;}
  const asked=new Set();
  while(true){const opts=[{id:'relator',t:'Como é o relator?'},{id:'deferiu',t:'Alguém já ganhou um recurso aqui?'},{id:'sistema',t:'E se o sistema estiver fora do ar?'}].filter(o=>!asked.has(o.id));
   if(S.f.jariQuest&&!S.inv.includes('formRecurso')&&!S.f.acordao)opts.unshift({id:'outro',t:'Pode me dar outro formulário?'});
@@ -1762,6 +1785,8 @@ async function talkZuleide(){
    N('Você, por outro lado, começa a entender alguma coisa.')]);
   if(o.id==='sistema')await say([Zu('Aí só o Técnico Silva. Ele aparece quando o sistema cai.'),Zu('É só ligar pro ramal 1987, no meu telefone. Ele chega antes de desligar. Às vezes antes de tocar.')]);}}
 async function talkDeodoro(){
+ if(!S.f.acordao&&S.inv.includes('formRecurso')){await say(De('Recurso?'));const o=await choose([{id:'f',t:'Sim, doutor. O formulário, preenchido.'},{id:'no',t:'Ainda não, doutor.'}]);
+  if(o.id==='f'){await say(J(o.t));return julgarRecurso();}return say([J(o.t),De('INDEFERIDO. Por antecipação.')]);}
  if(S.f.acordao)return say([De('O senhor me fez deferir. Em trinta e nove anos.'),De('Vou precisar de uma licença médica. Indeferida, naturalmente.')]);
  await say([De('Recurso?'),J('Boa tarde, doutor. Eu gostaria de recorrer de...'),De('INDEFERIDO.'),N('PLÁ. Um dos catorze carimbos desce sobre um papel qualquer, que talvez fosse o cardápio.')]);
  const o=await choose([{id:'leu',t:'Mas o senhor nem leu!'},{id:'nunca',t:'O senhor já deferiu alguma coisa na vida?'},{id:'no',t:'Volto quando tiver o formulário.'}]);await say(J(o.t));
@@ -1880,6 +1905,7 @@ async function checkCerbero(){if(S.f.cerberoOk||!(S.f.c1&&S.f.c2&&S.f.c3))return
  await say([N('As três cabeças carimbam ao mesmo tempo, em perfeita sincronia, pela primeira vez desde 1987.'),Cb('Protocolado. O senhor pode atravessar. Se tiver estampilha.')]);}
 async function talkZefa(){
  if(S.f.estampilha)return say(Zf('Obrigada pelo almoço, meu filho. Não comemos, claro. Mas cheirar já é muito.'));
+ if(S.inv.includes('bandejaCheia')){await say([Zf('Que cheiro é esse, meu filho? É... é arroz com feijão?'),J('Trouxe o almoço do Arquivo, Dona Zefa.')]);return almocoZefa();}
  await say([Zf('Bem-vindo à Associação dos Moradores do Arquivo Morto! Fundada em 1962, por mim, no dia em que cheguei.')]);
  const asked=new Set();
  while(true){const opts=[{id:'quem',t:'Quem mora aqui?'},{id:'rio',t:'Como eu atravesso o rio?'},{id:'fome',t:'A senhora parece com fome.'}].filter(o=>!asked.has(o.id));
@@ -1901,6 +1927,7 @@ async function talkExpGhost(){
   Eg('Tome de volta. Aqui embaixo, no guichê do meio, pedem senha. Eu já não preciso: já fui atendido.')]);
  S.f.expGhost=true;addItem('senhaN');S.sel='senhaN';S.verb='item';}
 async function talkCaronte(){
+ if(!S.f.atravessou&&S.f.cerberoOk&&S.inv.includes('estampilha')){await say([Cr('Travessia?'),J('Tenho a estampilha e o protocolo do Cérbero.')]);return atravessar();}
  if(S.f.atravessou){const o=await choose([{id:'volta',t:'Pode me levar de volta para a outra margem?'},{id:'no',t:'Nada, obrigado.'}]);
   if(o.id==='no')return;await say([J(o.t),Cr('Volta é de graça. Ninguém volta, mesmo.')]);await fadeTo(1);S.f.atravessou=false;S.x=140;S.y=124;await fadeTo(0);return;}
  await say([Cr('Travessia?'),J('Eu preciso chegar à estante de 1987.'),Cr('Todo mundo precisa. Uma estampilha. E o protocolo do Cérbero.')]);
@@ -1972,6 +1999,8 @@ async function talkSilva3(){
   N('Lá embaixo, no refeitório e no protocolo, você imagina outros cartões sendo batidos. CLUNC. CLUNC.'),
   Si('Pronto. A escada está livre. Eu vou subir pelo meu caminho. Nos vemos lá em cima.')]);}
 async function talkNeide(){
+ if(S.f.relogioAberto)return say([Ne('Abriu o relógio, companheiro?! Então só falta a peça.'),Ne('Fala com o Silva. Ele sabe alguma coisa sobre aquele brilho verde. Sempre soube.')]);
+ if(S.f.chave)return say([Ne('A chave do Lacerda?! Companheiro, você conseguiu o que o sindicato tenta há trinta e nove anos!'),Ne('Abre esse relógio. Rápido, antes que ele abra outra sindicância.')]);
  await say([Ne('Companheiro! A pauta é uma só: que o relógio de ponto volte a andar.'),Ne('Ele parou às 03h12 de 12 de março de 1987. Desde então, ninguém consegue bater o ponto de saída. E quem não bate a saída não vai pra casa.'),
   Ne('Tem gente aqui que nem lembra mais que morreu, companheiro. Só lembra que não pode sair.')]);
  const o=await choose([{id:'como',t:'E se o relógio voltar a andar?'},{id:'cheg',t:'Eu posso ajudar?'},{id:'no',t:'Força na luta, companheira.'}]);await say(J(o.t));
@@ -2286,7 +2315,7 @@ const ROOMDRAW_EXTRA={
   if(!S.f.relogioAberto){r(124,56,26,3,4);r(124,57,26,1,12);}else{r(126,62,20,16,0);r(128,64,16,12,8);ellB?0:0;r(134,68,4,4,S.f.greveFim?10:0);}
   seated(72,78,{sk:12,top:1,hair:0,ex:(x,ty)=>{r(x-1,ty-12,2,6,4);r(x-3,ty-18,7,1,0);if(Math.floor(t*0.5)%3===0){r(x+7,ty-16,4,4,15);r(x+8,ty-15,2,2,11);}}});
   b.drawImage(FG.andar3,0,0);
-  actors.push({y:126,d:()=>drawSilva(204,126,t)});
+  if(!S.f.greveFim)actors.push({y:126,d:()=>drawSilva(204,126,t)}); // depois da greve, o Silva sobe "pelo caminho dele"
   if(!S.f.greveFim){
    actors.push({y:126,d:()=>guy(230,126,{sk:7,top:13,bot:1,hair:0,ex:(x,y)=>{r(x-4,y-38,8,3,0);r(x+5,y-30,5,4,7);r(x+9,y-31,3,6,15);if(Math.floor(t*2)%2){r(x+13,y-33,1,1,4);r(x+14,y-30,1,1,4);}}})});
    [250,266,282].forEach((x,k)=>actors.push({y:126,d:()=>guy(x,126,{sk:7,top:[4,2,4][k],bot:8,hair:[0,6,8][k],z:false,ex:(x2,y)=>{const bob=Math.floor(t*2+k)%2;r(x2+5,y-48-bob,1,22,6);r(x2+1,y-56-bob,11,8,15);r(x2+2,y-54-bob,9,1,4);r(x2+2,y-51-bob,7,1,4);}})}));}}};
@@ -2364,9 +2393,9 @@ function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now
  }else if(ROOMDRAW_END[S.room]){ROOMDRAW_END[S.room](t,actors);
  }else if(S.room==='andar1'){
   if(Math.sin(t*2.7)>0.96)r(130,11,36,3,7);
-  drawOsmar(t);b.drawImage(FG.andar1,0,0);
+  if(!S.f.sirene)drawOsmar(t);b.drawImage(FG.andar1,0,0);
  }else if(S.room==='consultorio'){
-  drawSkeleton(t);drawRubens(t);b.drawImage(FG.consultorio,0,0);
+  drawSkeleton(t);if(!S.f.sirene)drawRubens(t);b.drawImage(FG.consultorio,0,0);
  }else if(S.room==='psico'){
   for(const [x,y] of BLOTS[S.f.rorsch||0]){r(128-x,42+y,1,1,0);r(129+x,42+y,1,1,0);}
   drawIvete(t);b.drawImage(FG.psico,0,0);
